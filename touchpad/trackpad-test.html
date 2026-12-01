@@ -260,6 +260,24 @@ gtag("consent", "default", {
       <a class="btn" href="/blog/trackpad/mac-trackpad-not-working">Mac fixes</a>
     </div>
 
+    <h2>What a browser can and cannot see from a trackpad</h2>
+    <p>This is the one tool on the site where the gap between what you do and what the page receives is wide enough to change how you should read the result &mdash; so it is worth being precise about it.</p>
+    <p>On a phone or a touchscreen, each finger is a separate pointer: the browser fires <code>pointerdown</code> with its own <code>pointerId</code> and a <code>pointerType</code> of <code>"touch"</code>, and a page can track four fingers independently. A laptop trackpad almost never works that way. Windows precision touchpads and Apple trackpads are handled by the operating system, which interprets your gestures and then reports the <em>result</em> as ordinary mouse input. By the time the browser is involved, two fingers moving upward are no longer two fingers &mdash; they are a <code>wheel</code> event with a <code>deltaY</code>, carrying a <code>pointerType</code> of <code>"mouse"</code>.</p>
+    <p>So the multi-pointer trail you see on the canvas above appears on a touchscreen and generally does not on a trackpad, however many fingers you use. That is not a fault in your hardware and not a bug in the test; it is the operating system doing its job one layer below the browser.</p>
+
+    <h3>How gestures arrive instead</h3>
+    <p>Each gesture surfaces in its own disguise, and the readout above shows which one fired:</p>
+    <ul>
+      <li><strong>Two-finger scroll</strong> arrives as <code>wheel</code> events with <code>deltaX</code> and <code>deltaY</code>. Diagonal motion populates both at once, which a notched mouse wheel can never do &mdash; so a non-zero <code>deltaX</code> is itself decent evidence a trackpad is in use.</li>
+      <li><strong>Pinch to zoom</strong> is the strange one. There is no standard pinch event, so browsers signal it by firing a <code>wheel</code> event with <code>ctrlKey</code> set to true &mdash; as though you were holding Control and scrolling. No key is actually down. This test reads that flag to detect a pinch, which is why pinching registers but holding Control and scrolling registers as a pinch too. Safari additionally fires non-standard <code>gesturestart</code> and <code>gesturechange</code> events carrying a real <code>scale</code> value, and the readout prefers that when it is available because it is the honest measurement.</li>
+      <li><strong>Tap, click and drag</strong> come through as normal pointer events. A tap is distinguished from a drag by distance and duration: under 6&nbsp;pixels of movement and under 500&nbsp;ms counts as a click, anything further counts as a drag. Those thresholds are the test's own, not the operating system's.</li>
+      <li><strong>Momentum scrolling</strong> keeps <code>wheel</code> events arriving for up to a second after you lift your fingers, because the OS is still decelerating the gesture it decided you made. If the readout keeps moving after you stop, that is inertia, not a stuck trackpad.</li>
+    </ul>
+
+    <h3>What this means when something does not register</h3>
+    <p>Because the OS sits in the middle, a gesture that fails here has two quite different possible causes, and they need opposite fixes. If the trackpad surface itself is faulty, <em>nothing</em> works &mdash; no movement, no tap, no scroll. If a single gesture is missing while the others are fine, the hardware is almost certainly healthy and the gesture is switched off, remapped, or being swallowed in your system settings. Three-finger gestures in particular are frequently bound to window management by the OS and never forwarded to any application, so their absence here says nothing about your trackpad at all.</p>
+    <p>One corollary worth knowing: because <code>pointerType</code> reports what the OS claims rather than what you touched, this page can tell you a touchscreen is a touchscreen with confidence, but it cannot prove a trackpad is a trackpad. If the readout says <code>mouse</code> while your fingers are on a trackpad, that is the expected result.</p>
+
     <h2>FAQ</h2>
     <div class="faq-accordion">
       <details class="faq-item">

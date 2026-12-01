@@ -1,0 +1,63 @@
+<figure class="figure">
+  <svg viewBox="0 0 680 330" role="img" aria-labelledby="dgm-chatter-t dgm-chatter-d">
+    <title id="dgm-chatter-t">Oscilloscope-style comparison of a healthy key switch closing once and a worn switch bouncing past the firmware debounce window</title>
+    <desc id="dgm-chatter-d">Two logic traces on the same 50-millisecond time axis. The healthy switch drops from open to closed with one brief bounce that settles inside the shaded 5-millisecond debounce window, so the firmware reports a single keypress. The worn switch keeps bouncing for about 8.5 milliseconds; the bounces that land after the debounce window has closed are each counted as a fresh keypress, which is what produces repeated letters.</desc>
+
+    <!-- 10 px = 1 ms. Plot spans 0-50 ms from x=115 to x=615. -->
+
+    <!-- Debounce window: 5 ms from the first falling edge at 8 ms. -->
+    <rect x="195" y="42" width="50" height="196" fill="var(--accent-dim)"></rect>
+    <line x1="245" y1="42" x2="245" y2="238" class="d-grid" stroke-dasharray="3 3"></line>
+    <text x="220" y="34" class="d-mono" text-anchor="middle" fill="var(--accent)">5 ms debounce</text>
+
+    <!-- Row A: healthy switch -->
+    <text x="100" y="74" class="d-label" text-anchor="end">Healthy</text>
+    <text x="100" y="90" class="d-sub" text-anchor="end">switch</text>
+
+    <line x1="115" y1="58" x2="615" y2="58" class="d-grid"></line>
+    <line x1="115" y1="103" x2="615" y2="103" class="d-grid"></line>
+    <text x="628" y="62" class="d-mono">open</text>
+    <text x="628" y="107" class="d-mono">closed</text>
+
+    <path class="d-trace" d="M115 58 H195 V103 H199 V58 H203 V103 H495 V58 H615"></path>
+
+    <circle cx="199" cy="58" r="3" class="d-accent"></circle>
+    <text x="256" y="78" class="d-sub">one bounce, settles inside the window</text>
+
+    <!-- Row B: worn switch -->
+    <text x="100" y="184" class="d-label" text-anchor="end">Worn</text>
+    <text x="100" y="200" class="d-sub" text-anchor="end">switch</text>
+
+    <line x1="115" y1="168" x2="615" y2="168" class="d-grid"></line>
+    <line x1="115" y1="213" x2="615" y2="213" class="d-grid"></line>
+    <text x="628" y="172" class="d-mono">open</text>
+    <text x="628" y="217" class="d-mono">closed</text>
+
+    <path class="d-trace-bad" d="M115 168 H195 V213 H202 V168 H210 V213 H220 V168 H232 V213 H244 V168 H256 V213 H268 V168 H280 V213 H495 V168 H615"></path>
+
+    <!-- The two bounces that clear the debounce window are the extra presses. -->
+    <circle cx="256" cy="168" r="3.5" class="d-warn"></circle>
+    <circle cx="280" cy="168" r="3.5" class="d-warn"></circle>
+    <path d="M262 150 L262 134 H330" class="d-axis" stroke="var(--warn)"></path>
+    <text x="336" y="138" class="d-sub" fill="var(--warn)">counted as 2 more keypresses</text>
+
+    <!-- Time axis -->
+    <line x1="115" y1="262" x2="615" y2="262" class="d-axis"></line>
+    <g class="d-mono" text-anchor="middle">
+      <line x1="115" y1="262" x2="115" y2="268" class="d-axis"></line><text x="115" y="282">0</text>
+      <line x1="215" y1="262" x2="215" y2="268" class="d-axis"></line><text x="215" y="282">10</text>
+      <line x1="315" y1="262" x2="315" y2="268" class="d-axis"></line><text x="315" y="282">20</text>
+      <line x1="415" y1="262" x2="415" y2="268" class="d-axis"></line><text x="415" y="282">30</text>
+      <line x1="515" y1="262" x2="515" y2="268" class="d-axis"></line><text x="515" y="282">40</text>
+      <line x1="615" y1="262" x2="615" y2="268" class="d-axis"></line><text x="615" y="282">50</text>
+    </g>
+    <text x="365" y="302" class="d-sub" text-anchor="middle">milliseconds from first contact</text>
+
+    <!-- What the OS receives -->
+    <text x="115" y="322" class="d-mono">Reported: 1 keydown  &#8594;  "h"</text>
+    <text x="365" y="322" class="d-mono" fill="var(--warn)">Reported: 3 keydown  &#8594;  "hhh"</text>
+  </svg>
+  <figcaption>
+    <b>Why one keypress becomes three.</b> A mechanical switch never closes cleanly &mdash; the contacts physically bounce for a few milliseconds. Firmware hides this by ignoring any state change for a fixed window after the first edge, typically 5&nbsp;ms. A healthy switch settles well inside that window. As the contacts oxidise and wear, the bouncing outlasts the window, and every bounce that arrives after it closes looks like a brand-new press. That is key chatter, and it is why the fix is cleaning or replacing the switch, or raising the debounce time in firmware &mdash; not changing anything in Windows.
+  </figcaption>
+</figure>

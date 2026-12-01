@@ -254,6 +254,122 @@ gtag("consent", "default", {
   <div class="article">
     <h2>What this actually tests</h2>
     <p>The browser sees mouse buttons as numbered inputs, not physical parts — button 0 is left, 2 is right, 1 is the wheel, and 3/4 are the thumb buttons. This page reports what actually arrives at that level, so a button that never registers here has failed somewhere between the switch and the driver, not in your software.</p>
+    <!-- DIAGRAM_POLLING:START -->
+<figure class="figure">
+  <svg viewBox="0 0 640 390" role="img" aria-labelledby="dgm-poll-t dgm-poll-d">
+    <title id="dgm-poll-t">The same 50 milliseconds of a mouse flick reconstructed from 1000 Hz reports and from 125 Hz reports</title>
+    <desc id="dgm-poll-d">Two plots of pointer displacement over one 50 millisecond flick that snaps to a target, overshoots back, then makes a small correction. At 1000 hertz the mouse reports every millisecond and all 51 samples trace the movement exactly. At 125 hertz it reports every 8 milliseconds, giving only 7 samples, and the straight lines between them cut both sharp turns: the peak of the flick at 21 milliseconds is never reported, and neither is the lowest point of the overshoot at 27 milliseconds. The cursor is also working from a position up to 8 milliseconds out of date throughout.</desc>
+
+    <text x="100" y="60" class="d-label" text-anchor="end">1000 Hz</text>
+    <text x="100" y="76" class="d-sub" text-anchor="end">1 ms / report</text>
+    <text x="100" y="90" class="d-sub" text-anchor="end">51 samples</text>
+
+    <line x1="115" y1="118" x2="615" y2="118" class="d-grid"></line>
+    <path class="d-trace" d="M115.0 118.0 L125.0 118.0 L135.0 118.0 L145.0 118.0 L155.0 118.0 L165.0 118.0 L175.0 118.0 L185.0 118.0 L195.0 118.0 L205.0 111.7 L215.0 105.4 L225.0 99.1 L235.0 92.8 L245.0 86.5 L255.0 80.2 L265.0 73.8 L275.0 67.5 L285.0 61.2 L295.0 54.9 L305.0 48.6 L315.0 42.3 L325.0 36.0 L335.0 47.6 L345.0 59.2 L355.0 70.8 L365.0 82.5 L375.0 94.1 L385.0 105.7 L395.0 103.4 L405.0 101.1 L415.0 98.9 L425.0 96.6 L435.0 94.3 L445.0 92.0 L455.0 89.8 L465.0 87.5 L475.0 85.2 L485.0 85.5 L495.0 85.8 L505.0 86.1 L515.0 86.4 L525.0 86.7 L535.0 87.0 L545.0 87.2 L555.0 87.5 L565.0 87.8 L575.0 88.1 L585.0 88.4 L595.0 88.7 L605.0 89.0 L615.0 89.3"></path>
+    <circle cx="115.0" cy="118.0" r="1.5" class="d-accent"></circle>
+    <circle cx="125.0" cy="118.0" r="1.5" class="d-accent"></circle>
+    <circle cx="135.0" cy="118.0" r="1.5" class="d-accent"></circle>
+    <circle cx="145.0" cy="118.0" r="1.5" class="d-accent"></circle>
+    <circle cx="155.0" cy="118.0" r="1.5" class="d-accent"></circle>
+    <circle cx="165.0" cy="118.0" r="1.5" class="d-accent"></circle>
+    <circle cx="175.0" cy="118.0" r="1.5" class="d-accent"></circle>
+    <circle cx="185.0" cy="118.0" r="1.5" class="d-accent"></circle>
+    <circle cx="195.0" cy="118.0" r="1.5" class="d-accent"></circle>
+    <circle cx="205.0" cy="111.7" r="1.5" class="d-accent"></circle>
+    <circle cx="215.0" cy="105.4" r="1.5" class="d-accent"></circle>
+    <circle cx="225.0" cy="99.1" r="1.5" class="d-accent"></circle>
+    <circle cx="235.0" cy="92.8" r="1.5" class="d-accent"></circle>
+    <circle cx="245.0" cy="86.5" r="1.5" class="d-accent"></circle>
+    <circle cx="255.0" cy="80.2" r="1.5" class="d-accent"></circle>
+    <circle cx="265.0" cy="73.8" r="1.5" class="d-accent"></circle>
+    <circle cx="275.0" cy="67.5" r="1.5" class="d-accent"></circle>
+    <circle cx="285.0" cy="61.2" r="1.5" class="d-accent"></circle>
+    <circle cx="295.0" cy="54.9" r="1.5" class="d-accent"></circle>
+    <circle cx="305.0" cy="48.6" r="1.5" class="d-accent"></circle>
+    <circle cx="315.0" cy="42.3" r="1.5" class="d-accent"></circle>
+    <circle cx="325.0" cy="36.0" r="1.5" class="d-accent"></circle>
+    <circle cx="335.0" cy="47.6" r="1.5" class="d-accent"></circle>
+    <circle cx="345.0" cy="59.2" r="1.5" class="d-accent"></circle>
+    <circle cx="355.0" cy="70.8" r="1.5" class="d-accent"></circle>
+    <circle cx="365.0" cy="82.5" r="1.5" class="d-accent"></circle>
+    <circle cx="375.0" cy="94.1" r="1.5" class="d-accent"></circle>
+    <circle cx="385.0" cy="105.7" r="1.5" class="d-accent"></circle>
+    <circle cx="395.0" cy="103.4" r="1.5" class="d-accent"></circle>
+    <circle cx="405.0" cy="101.1" r="1.5" class="d-accent"></circle>
+    <circle cx="415.0" cy="98.9" r="1.5" class="d-accent"></circle>
+    <circle cx="425.0" cy="96.6" r="1.5" class="d-accent"></circle>
+    <circle cx="435.0" cy="94.3" r="1.5" class="d-accent"></circle>
+    <circle cx="445.0" cy="92.0" r="1.5" class="d-accent"></circle>
+    <circle cx="455.0" cy="89.8" r="1.5" class="d-accent"></circle>
+    <circle cx="465.0" cy="87.5" r="1.5" class="d-accent"></circle>
+    <circle cx="475.0" cy="85.2" r="1.5" class="d-accent"></circle>
+    <circle cx="485.0" cy="85.5" r="1.5" class="d-accent"></circle>
+    <circle cx="495.0" cy="85.8" r="1.5" class="d-accent"></circle>
+    <circle cx="505.0" cy="86.1" r="1.5" class="d-accent"></circle>
+    <circle cx="515.0" cy="86.4" r="1.5" class="d-accent"></circle>
+    <circle cx="525.0" cy="86.7" r="1.5" class="d-accent"></circle>
+    <circle cx="535.0" cy="87.0" r="1.5" class="d-accent"></circle>
+    <circle cx="545.0" cy="87.2" r="1.5" class="d-accent"></circle>
+    <circle cx="555.0" cy="87.5" r="1.5" class="d-accent"></circle>
+    <circle cx="565.0" cy="87.8" r="1.5" class="d-accent"></circle>
+    <circle cx="575.0" cy="88.1" r="1.5" class="d-accent"></circle>
+    <circle cx="585.0" cy="88.4" r="1.5" class="d-accent"></circle>
+    <circle cx="595.0" cy="88.7" r="1.5" class="d-accent"></circle>
+    <circle cx="605.0" cy="89.0" r="1.5" class="d-accent"></circle>
+    <circle cx="615.0" cy="89.3" r="1.5" class="d-accent"></circle>
+    <text x="333" y="40" class="d-sub" fill="var(--ok)">every turn captured</text>
+    <path d="M325 46 V31" stroke="var(--ok)" stroke-width="1.2" fill="none"></path>
+
+    <text x="100" y="210" class="d-label" text-anchor="end">125 Hz</text>
+    <text x="100" y="226" class="d-sub" text-anchor="end">8 ms / report</text>
+    <text x="100" y="240" class="d-sub" text-anchor="end">7 samples</text>
+
+    <line x1="115" y1="268" x2="615" y2="268" class="d-grid"></line>
+    <path d="M115.0 268.0 L120.0 268.0 L125.0 268.0 L130.0 268.0 L135.0 268.0 L140.0 268.0 L145.0 268.0 L150.0 268.0 L155.0 268.0 L160.0 268.0 L165.0 268.0 L170.0 268.0 L175.0 268.0 L180.0 268.0 L185.0 268.0 L190.0 268.0 L195.0 268.0 L200.0 264.8 L205.0 261.7 L210.0 258.5 L215.0 255.4 L220.0 252.2 L225.0 249.1 L230.0 245.9 L235.0 242.8 L240.0 239.6 L245.0 236.5 L250.0 233.3 L255.0 230.2 L260.0 227.0 L265.0 223.8 L270.0 220.7 L275.0 217.5 L280.0 214.4 L285.0 211.2 L290.0 208.1 L295.0 204.9 L300.0 201.8 L305.0 198.6 L310.0 195.5 L315.0 192.3 L320.0 189.2 L325.0 186.0 L330.0 191.8 L335.0 197.6 L340.0 203.4 L345.0 209.2 L350.0 215.0 L355.0 220.8 L360.0 226.7 L365.0 232.5 L370.0 238.3 L375.0 244.1 L380.0 249.9 L385.0 255.7 L390.0 254.6 L395.0 253.4 L400.0 252.3 L405.0 251.1 L410.0 250.0 L415.0 248.9 L420.0 247.7 L425.0 246.6 L430.0 245.4 L435.0 244.3 L440.0 243.2 L445.0 242.0 L450.0 240.9 L455.0 239.8 L460.0 238.6 L465.0 237.5 L470.0 236.3 L475.0 235.2 L480.0 235.3 L485.0 235.5 L490.0 235.6 L495.0 235.8 L500.0 235.9 L505.0 236.1 L510.0 236.2 L515.0 236.4 L520.0 236.5 L525.0 236.7 L530.0 236.8 L535.0 237.0 L540.0 237.1 L545.0 237.2 L550.0 237.4 L555.0 237.5 L560.0 237.7 L565.0 237.8 L570.0 238.0 L575.0 238.1 L580.0 238.3 L585.0 238.4 L590.0 238.6 L595.0 238.7 L600.0 238.9 L605.0 239.0 L610.0 239.2 L615.0 239.3" stroke="var(--border)" stroke-width="1.5" fill="none" stroke-dasharray="4 3"></path>
+    <path class="d-trace-bad" d="M115.0 268.0 L195.0 268.0 L275.0 217.5 L355.0 220.8 L435.0 244.3 L515.0 236.4 L595.0 238.7"></path>
+    <circle cx="115.0" cy="268.0" r="3.4" class="d-warn"></circle>
+    <circle cx="195.0" cy="268.0" r="3.4" class="d-warn"></circle>
+    <circle cx="275.0" cy="217.5" r="3.4" class="d-warn"></circle>
+    <circle cx="355.0" cy="220.8" r="3.4" class="d-warn"></circle>
+    <circle cx="435.0" cy="244.3" r="3.4" class="d-warn"></circle>
+    <circle cx="515.0" cy="236.4" r="3.4" class="d-warn"></circle>
+    <circle cx="595.0" cy="238.7" r="3.4" class="d-warn"></circle>
+
+    <path d="M325 186 V220" stroke="var(--warn)" stroke-width="1.5" stroke-dasharray="2 2"></path>
+    <circle cx="325" cy="186" r="2.5" fill="var(--text-dim)"></circle>
+    <text x="317" y="180" class="d-sub" fill="var(--warn)" text-anchor="end">peak never reported</text>
+
+    <path d="M385 230 V256" stroke="var(--warn)" stroke-width="1.5" stroke-dasharray="2 2"></path>
+    <circle cx="385" cy="256" r="2.5" fill="var(--text-dim)"></circle>
+    <text x="395" y="260" class="d-sub" fill="var(--warn)">overshoot never reported</text>
+
+    <text x="610" y="196" class="d-sub" text-anchor="end">dashed = the real movement</text>
+
+    <line x1="115" y1="286" x2="615" y2="286" class="d-axis"></line>
+    <line x1="115.0" y1="286" x2="115.0" y2="295" stroke="var(--warn)" stroke-width="2"></line>
+    <line x1="195.0" y1="286" x2="195.0" y2="295" stroke="var(--warn)" stroke-width="2"></line>
+    <line x1="275.0" y1="286" x2="275.0" y2="295" stroke="var(--warn)" stroke-width="2"></line>
+    <line x1="355.0" y1="286" x2="355.0" y2="295" stroke="var(--warn)" stroke-width="2"></line>
+    <line x1="435.0" y1="286" x2="435.0" y2="295" stroke="var(--warn)" stroke-width="2"></line>
+    <line x1="515.0" y1="286" x2="515.0" y2="295" stroke="var(--warn)" stroke-width="2"></line>
+    <line x1="595.0" y1="286" x2="595.0" y2="295" stroke="var(--warn)" stroke-width="2"></line>
+    <g class="d-mono" text-anchor="middle">
+      <text x="115" y="310">0</text><text x="195" y="310">8</text><text x="275" y="310">16</text>
+      <text x="355" y="310">24</text><text x="435" y="310">32</text><text x="515" y="310">40</text>
+      <text x="595" y="310">48</text>
+    </g>
+    <text x="365" y="330" class="d-sub" text-anchor="middle">milliseconds &#8212; the ticks are the only moments a 125 Hz mouse speaks</text>
+
+    <line x1="115" y1="356" x2="282" y2="356" stroke="var(--text-dim)" stroke-width="1.2"></line>
+    <line x1="115" y1="351" x2="115" y2="361" stroke="var(--text-dim)" stroke-width="1.2"></line>
+    <line x1="282" y1="351" x2="282" y2="361" stroke="var(--text-dim)" stroke-width="1.2"></line>
+    <text x="115" y="378" class="d-mono">one 60 Hz frame (16.7 ms) = 2 reports at 125 Hz, 17 at 1000 Hz</text>
+  </svg>
+  <figcaption>
+    <b>What polling rate actually changes.</b> Polling rate is how often the mouse is allowed to tell the computer where it is &mdash; 125&nbsp;Hz means once every 8&nbsp;ms, 1000&nbsp;Hz once every 1&nbsp;ms. It does not make the sensor more precise; it decides how much of a fast movement survives the trip. Smooth, slow motion samples almost perfectly at either rate, which is why polling rate is invisible on the desktop. The flick above is where it shows: both sharp turns fall between 125&nbsp;Hz reports, so the computer draws straight lines through them and the peak of the flick is never reported at all. Between reports the cursor is also working from a position up to 8&nbsp;ms stale. Past roughly 1000&nbsp;Hz the reports arrive faster than a 60 or 144&nbsp;Hz display can show them, which is why 4000&nbsp;Hz feels far less different than 125&nbsp;Hz to 1000&nbsp;Hz does.
+  </figcaption>
+</figure>
+<!-- DIAGRAM_POLLING:END -->
 
     <h2>If a button doesn't respond</h2>
     <ol>
@@ -267,6 +383,24 @@ gtag("consent", "default", {
       <p>Clicking twice when you click once?</p>
       <a class="btn" href="/mouse-double-click-test">Double-click test</a>
     </div>
+
+    <h2>How the readout is built</h2>
+    <p>Everything above comes from Pointer Events &mdash; the modern API that unified mouse, pen and touch input behind one set of events. The page listens for <code>pointerdown</code>, <code>pointermove</code>, <code>pointerup</code> and <code>wheel</code>, and reads four things off each one: which button changed, where the pointer was, how far it has travelled since the press, and how much the wheel turned.</p>
+
+    <h3>Buttons are numbers, and two of them fight the browser</h3>
+    <p>A pointer event reports the button that changed as <code>e.button</code>: <code>0</code> for left, <code>1</code> for middle, <code>2</code> for right, then <code>3</code> and <code>4</code> for the side buttons most mice map to Back and Forward. That is the mapping the zones above light up from, which is why the test can tell a dead middle-click from a dead right-click without knowing anything about your particular mouse.</p>
+    <p>Two of those would normally be taken by the browser itself: right-click opens the context menu, and middle-click opens a link in a new tab or starts autoscroll. This page cancels both &mdash; <code>contextmenu</code> and <code>auxclick</code> are suppressed inside the test area &mdash; so you can press them and see the result instead of losing the page. It is also why right-clicking works normally again the moment your pointer leaves the box.</p>
+    <p>The side buttons are the least reliable to test anywhere, and not because of the mouse. Many mice send Back and Forward not as buttons 3 and 4 but as the keyboard shortcuts for browser navigation, configured that way in the manufacturer's software. If yours does, pressing them navigates your history and no button event ever arrives &mdash; the <a href="/blog/mouse/mouse-side-buttons-not-working">side-buttons guide</a> covers telling those two cases apart.</p>
+
+    <h3>Why a drag keeps working outside the box</h3>
+    <p>When you press down, the page calls <code>setPointerCapture</code>, which routes every subsequent event for that pointer to the test area until you release &mdash; even if the cursor travels well outside it. Without that, a drag would silently stop being tracked at the edge and a perfectly good mouse would look like it had a drag fault. It is the same mechanism that keeps a slider working when your hand wanders off it.</p>
+
+    <h3>What the coordinates are, and what they are not</h3>
+    <p>The position shown is in CSS pixels, relative to the top-left of the test area. That is a deliberate but real limitation: a browser is never told how far your mouse physically moved. It is told where the cursor ended up, after the sensor's counts have been scaled by your DPI setting, then by the operating system's pointer speed and any acceleration curve, then by the page's zoom level and the display's device pixel ratio. Those layers are not reversible from inside a page.</p>
+    <p>The practical consequence is worth stating plainly, because plenty of sites claim otherwise: <strong>no browser tool can read your mouse's DPI or its polling rate.</strong> It can observe how often events arrive and how far the cursor moved between them, and infer something approximate from that &mdash; but inference is not measurement, and both figures are better read from your mouse's own software. What this page <em>can</em> establish, definitively, is whether each button registers, whether movement is reported continuously, and whether the wheel reports in both axes.</p>
+
+    <h3>Movement events are batched to your frame rate</h3>
+    <p>One more thing that surprises people: a 1000&nbsp;Hz mouse does not produce 1000 <code>pointermove</code> events per second. Browsers coalesce pointer movement, delivering roughly one event per animation frame &mdash; about 60 a second on a 60&nbsp;Hz display &mdash; because firing a thousand handlers a second would wreck page performance for no visual benefit. The intermediate samples are not thrown away; they are retrievable through <code>getCoalescedEvents()</code>, which exists precisely because drawing and gesture-recognition code needs the full path. This page reads the delivered events as they arrive and does not unpack them, which is all a pass/fail check needs &mdash; and it is the second reason a browser's view of polling rate is indirect rather than measured.</p>
 
     <h2>FAQ</h2>
     <div class="faq-accordion">

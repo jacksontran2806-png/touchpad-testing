@@ -67,7 +67,59 @@ gtag("consent", "default", {
       "isPartOf": {
         "@id": "https://hardwaretesthub.net/#website"
       },
-      "inLanguage": "en-US"
+      "inLanguage": "en-US",
+      "mainEntity": {
+        "@id": "https://hardwaretesthub.net/#person"
+      },
+      "about": {
+        "@id": "https://hardwaretesthub.net/#person"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://hardwaretesthub.net/#person",
+      "name": "Jackson Tran",
+      "url": "https://hardwaretesthub.net/about",
+      "mainEntityOfPage": {
+        "@id": "https://hardwaretesthub.net/about#webpage"
+      },
+      "alternateName": "Tran Ha Lam",
+      "jobTitle": "Developer, Hardware Test Hub",
+      "description": "Jackson Tran is an IT student at Queensland University of Technology and the developer behind Hardware Test Hub, including the browser-based mouse, keyboard, trackpad and display testers the site runs on. These guides come out of the same work — tracing why an input device misbehaves, from switch bounce and polling gaps to driver and accessibility settings.",
+      "email": "em.sun2019@gmail.com",
+      "sameAs": [
+        "https://github.com/jacksontran2806-png"
+      ],
+      "affiliation": {
+        "@type": "EducationalOrganization",
+        "name": "Queensland University of Technology",
+        "url": "https://www.qut.edu.au/"
+      },
+      "knowsAbout": [
+        "Computer keyboards",
+        "Computer mice",
+        "Trackpads",
+        "Input device troubleshooting",
+        "Mechanical keyboard switches"
+      ],
+      "worksFor": {
+        "@id": "https://hardwaretesthub.net/#organization"
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://hardwaretesthub.net/#organization",
+      "name": "Hardware Test Hub",
+      "url": "https://hardwaretesthub.net/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://hardwaretesthub.net/icon-512.png",
+        "width": 512,
+        "height": 512
+      },
+      "founder": {
+        "@id": "https://hardwaretesthub.net/#person"
+      }
     },
     {
       "@type": "BreadcrumbList",
@@ -135,11 +187,32 @@ gtag("consent", "default", {
     <h2>What's here</h2>
     <p>Mouse, keyboard, and trackpad testers for the basics — clicks, keys, and gestures — plus more specific tools for double-click misfires, scroll consistency, keyboard rollover, click speed, and reaction time. Each tool page also explains what it's actually measuring and what to do if something looks wrong, and the guides section covers the most common fixes in depth.</p>
 
+    <h2>Who runs this</h2>
+    <p>Hardware Test Hub is built and maintained by one person &mdash; me, Jackson Tran (Tran Ha Lam), an IT student at <a href="https://www.qut.edu.au/" rel="nofollow noopener" target="_blank">Queensland University of Technology</a>. I wrote the code behind every tool on the site and every guide in the <a href="/#guides">guides section</a>. There is no editorial team, no syndicated articles, and nothing here is reposted from somewhere else. If a page is wrong, it is my mistake to fix, and the <a href="/contact">contact page</a> is the fastest way to tell me.</p>
+    <p>I build these tools because I keep needing them. Most of what is written here started as a problem on my own desk &mdash; a switch that chattered, a wheel that scrolled backwards, a keyboard that dropped the third simultaneous key &mdash; and the diagrams in the guides are drawn from working out what was actually happening at each stage, from the switch contacts to the browser event.</p>
+
+    <h2>What these tools cannot do</h2>
+    <p>Worth being straight about the limits, because they shape how you should read a result. A web page sits at the very end of the input chain: it sees the event your browser hands it, after your keyboard's firmware, the USB protocol, and your operating system have each had a turn. So these tools can tell you whether a press or a click <em>survived</em> that journey, and they can time it precisely &mdash; but they cannot look inside your keyboard or mouse.</p>
+    <p>In practice that means: a key that registers here is electrically fine, and a key that does not could be the switch, the controller, the cable, a driver, or an accessibility setting, and the guides exist to help you work out which. Browsers also deliberately withhold some things &mdash; a few key combinations are reserved by the operating system and never reach a web page, and polling rate can only be <em>estimated</em> from the spacing of the events that arrive, not read from the device. Where a number on this site is an estimate rather than a measurement, the page says so.</p>
+
     <h2>Site and ads</h2>
     <p>Hardware Test Hub is free to use and supported by advertising. See the <a href="/privacy-policy">Privacy Policy</a> for details on cookies and third-party ads.</p>
 
     <h2>Feedback</h2>
-    <p>Found a bug, or a device behavior these tools don't explain well? Details are in the <a href="/privacy-policy">Privacy Policy</a> for how to reach us.</p>
+    <p>Found a bug, or a device behavior these tools don't explain well? The <a href="/contact">contact page</a> has my email address, and a short note about what to include so I can reproduce the problem. I read everything that arrives there.</p>
+    <!-- AUTHOR_BIO:START -->
+<aside class="author-box">
+  <div class="author-box-head">
+    <span class="author-avatar" aria-hidden="true">JT</span>
+    <div>
+      <p class="author-name">Written by <span>Jackson Tran</span></p>
+      <p class="author-role">Developer, Hardware Test Hub</p>
+    </div>
+  </div>
+  <p class="author-bio">Jackson Tran is an IT student at Queensland University of Technology and the developer behind Hardware Test Hub, including the browser-based mouse, keyboard, trackpad and display testers the site runs on. These guides come out of the same work — tracing why an input device misbehaves, from switch bounce and polling gaps to driver and accessibility settings.</p>
+  <p class="author-links"><a href="/contact">Contact</a> &middot; <a href="https://github.com/jacksontran2806-png" rel="me noopener" target="_blank">github.com</a></p>
+</aside>
+<!-- AUTHOR_BIO:END -->
   </div>
 </main>
 

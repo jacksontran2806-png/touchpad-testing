@@ -40,6 +40,68 @@ const publisher = {
   },
 }
 
+// A one-person site: naming the founder on the Organization is the link
+// between the brand and the human, which is the pair raters look for.
+if (data.author && data.author.name) {
+  publisher.founder = { "@id": `${data.siteUrl}/#person` }
+}
+
+// The named author, or null while seo-data.js has no name set. Everything
+// downstream is guarded on this being non-null, so an unconfigured author
+// leaves the graph exactly as it was before: Organization as the author.
+const person = data.author && data.author.name
+  ? (() => {
+      const node = {
+        "@type": "Person",
+        "@id": `${data.siteUrl}/#person`,
+        name: data.author.name,
+        url: `${data.siteUrl}/about`,
+        mainEntityOfPage: { "@id": `${data.siteUrl}/about#webpage` },
+      }
+      if (data.author.alternateName) node.alternateName = data.author.alternateName
+      if (data.author.jobTitle) node.jobTitle = data.author.jobTitle
+      if (data.author.bio) node.description = data.author.bio
+      if (data.author.email) node.email = data.author.email
+      if (data.author.sameAs && data.author.sameAs.length) node.sameAs = data.author.sameAs
+      if (data.author.affiliation) {
+        node.affiliation = {
+          "@type": "EducationalOrganization",
+          name: data.author.affiliation.name,
+          url: data.author.affiliation.url,
+        }
+      }
+      // What the person is credibly knowledgeable about. Scoped to the
+      // subject matter the site actually covers, not a keyword list.
+      node.knowsAbout = [
+        "Computer keyboards",
+        "Computer mice",
+        "Trackpads",
+        "Input device troubleshooting",
+        "Mechanical keyboard switches",
+      ]
+      node.worksFor = { "@id": `${data.siteUrl}/#organization` }
+      return node
+    })()
+  : null
+
+// A language-specific copy of the Person node, so the description in a Spanish
+// page's JSON-LD is the Spanish bio rather than the English one. Same @id in
+// every language: it is one person, described in the language of the page.
+function personFor(lang) {
+  if (!person) return null
+  const over = (data.author.i18n && data.author.i18n[lang]) || {}
+  if (!over.bio && !over.jobTitle) return person
+  const node = Object.assign({}, person)
+  if (over.bio) node.description = over.bio
+  if (over.jobTitle) node.jobTitle = over.jobTitle
+  return node
+}
+
+// Guides are authored by the person when there is one, by the brand otherwise.
+const authorRef = person
+  ? { "@id": `${data.siteUrl}/#person` }
+  : { "@id": `${data.siteUrl}/#organization` }
+
 const website = {
   "@type": "WebSite",
   "@id": `${data.siteUrl}/#website`,
@@ -158,6 +220,8 @@ function schemaFor(rel, html) {
         url: i18n.urlFor(lang, `${slug}.html`),
       })),
     })
+    // publisher.founder points at #person, so the node has to travel with it.
+    if (person) graph.push(personFor(lang))
     return graph
   }
 
@@ -173,7 +237,7 @@ function schemaFor(rel, html) {
       datePublished: published,
       dateModified: modified,
       image: `${data.siteUrl}${data.ogImage}`,
-      author: { "@id": `${data.siteUrl}/#organization` },
+      author: authorRef,
       publisher: { "@id": `${data.siteUrl}/#organization` },
       isPartOf: { "@id": `${data.siteUrl}/#website` },
       inLanguage,
@@ -186,6 +250,7 @@ function schemaFor(rel, html) {
       ])
     )
 
+    if (person) graph.push(personFor(lang))
     pushFaq(graph, canonical, html, `${canonical}#article`)
     return graph
   }
@@ -221,7 +286,7 @@ function schemaFor(rel, html) {
   }
 
   // about, privacy-policy, and anything else with a canonical.
-  graph.push({
+  const webpage = {
     "@type": "WebPage",
     "@id": `${canonical}#webpage`,
     url: canonical,
@@ -229,7 +294,15 @@ function schemaFor(rel, html) {
     description,
     isPartOf: { "@id": `${data.siteUrl}/#website` },
     inLanguage,
-  })
+  }
+  // /about is where the Person is introduced, so the page is *about* them —
+  // that `mainEntity` pairing is what ties the name to a real profile page.
+  if (base === "about.html" && person) {
+    webpage.mainEntity = { "@id": `${data.siteUrl}/#person` }
+    webpage.about = { "@id": `${data.siteUrl}/#person` }
+  }
+  graph.push(webpage)
+  if (base === "about.html" && person) graph.push(personFor(lang), publisher)
   graph.push(
     breadcrumb([home, { name: headline || title, url: canonical }])
   )

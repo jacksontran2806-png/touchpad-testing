@@ -222,6 +222,26 @@ gtag("consent", "default", {
       <li>A wired mouse and a wired or low-latency display will read faster than a laggy wireless setup, independent of your actual reflexes.</li>
     </ol>
 
+    <h2>Where the milliseconds actually come from</h2>
+    <p>The number this test reports is the gap between two timestamps, both taken with <code>performance.now()</code> &mdash; a monotonic clock measured from when the page loaded, with sub-millisecond resolution, which does not jump if the system clock is corrected mid-test. The first timestamp is written at the instant the box is <em>told</em> to turn green. The second is written when your click handler runs. The difference is your score.</p>
+    <p>That is an honest measurement of a round trip. It is not quite the same thing as your biological reaction time, and the gap between the two is worth understanding before you compare a score here against one from anywhere else.</p>
+
+    <h3>The box is not green yet when the clock starts</h3>
+    <p>Setting a CSS class does not light a pixel. The browser still has to recalculate style, repaint the element, and hand the finished frame to the compositor; the compositor passes it to the GPU; and your monitor only shows it at its next refresh. On a 60&nbsp;Hz panel those refreshes are 16.7&nbsp;ms apart, so the green actually becomes visible somewhere in a window of roughly 5 to 25&nbsp;ms <em>after</em> the clock has already started counting. Every bit of that lands in your score.</p>
+
+    <h3>Your click is late arriving, too</h3>
+    <p>The return trip adds its own delay, and the stages are the same ones the mouse tools on this site measure: the switch closes and its contacts settle, the firmware debounces, the mouse waits for its next report slot &mdash; 1&nbsp;ms at 1000&nbsp;Hz, up to 8&nbsp;ms at 125&nbsp;Hz &mdash; then the operating system routes the report and the browser dispatches the event. Add both ends together and a browser-based reaction test generally reads something like 20 to 50&nbsp;ms slower than laboratory equipment wired directly to a photodiode and the switch.</p>
+
+    <h3>Which makes it a good tool for one job and a poor one for another</h3>
+    <p>That overhead is roughly <em>constant</em> for a given computer, display and mouse. So it is close to meaningless for comparing your score against a stranger's &mdash; their 180&nbsp;ms on a 240&nbsp;Hz panel and a wired mouse may well be a slower reflex than your 205&nbsp;ms on a 60&nbsp;Hz laptop. For comparing you against yourself, on the same machine, it is reliable: run it today and again next week and the difference you see is mostly you, because everything else held still. It is also a fair way to measure what changing <em>one</em> thing does &mdash; swap the wireless mouse for a wired one, or turn off a display's post-processing, and the shift in your average is that change, isolated.</p>
+
+    <h3>Why the wait before green is random</h3>
+    <p>Each round holds for a random interval between 1.5 and 4.5 seconds. A fixed delay would be worse than useless: after two rounds you would be timing a rhythm rather than responding to a stimulus, and the scores would collapse toward zero as you learned to click slightly early. The randomness makes anticipation a losing strategy. Clicking before the box turns green is detected and that round is restarted rather than scored, so an early click costs you a round but never flatters your average.</p>
+    <p>Five rounds are recorded. Of the two figures reported, the <strong>best</strong> is the cleaner one &mdash; it is the round where your attention happened to be fully on the box. The <strong>average</strong> includes any round where it was not, and a single lapse of 400&nbsp;ms drags a five-round mean by 30&nbsp;ms or so. If the two numbers are far apart, that is a consistency problem rather than a speed problem, and it responds to rest more than to practice.</p>
+
+    <h3>Reading your result against human limits</h3>
+    <p>Simple visual reaction time &mdash; see a change, make one prepared movement &mdash; sits around 200 to 250&nbsp;ms for most adults, with trained competitive players often averaging 150 to 200&nbsp;ms. The signal travels from retina to visual cortex in about 50&nbsp;ms and the motor command back out to the finger takes another 50 to 100&nbsp;ms, so roughly 100&nbsp;ms is a floor imposed by nerve conduction, not by skill. A score consistently below that was not a reaction; it was a prediction that happened to land well.</p>
+
     <h2>FAQ</h2>
     <div class="faq-accordion">
       <details class="faq-item">

@@ -94,6 +94,101 @@ function applyLanguageLinks(rel, html) {
   return html.replace(/(<link rel="canonical"[^>]*>)/, `$1\n${block}`);
 }
 
+// The visible author byline + bio box, generated rather than kept as a static
+// partial because its text lives in seo-data.js (one place to set the name).
+//
+// Pages opt in by carrying <!-- AUTHOR_BIO:START --><!-- AUTHOR_BIO:END -->.
+// With no name configured the markers are emptied, not left half-filled, so
+// an unconfigured site shows no byline at all rather than a blank box.
+const AUTHOR_MARKER = /<!-- AUTHOR_BIO:START -->[\s\S]*?<!-- AUTHOR_BIO:END -->/;
+
+// Per-language label for the byline. Guides are English-only today, but the
+// About page carries a byline in every language.
+const BYLINE_LABELS = {
+  en: { by: "Written by", more: "More about the author", contact: "Contact" },
+  es: { by: "Escrito por", more: "Más sobre el autor", contact: "Contacto" },
+  de: { by: "Geschrieben von", more: "Mehr über den Autor", contact: "Kontakt" },
+};
+
+function escapeAttr(s) {
+  return String(s)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+// "Jackson Tran" -> "JT". Used for the little avatar chip, so the box has a
+// visual anchor without needing a photo file.
+function initialsOf(name) {
+  return name
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((w) => w[0].toUpperCase())
+    .join("");
+}
+
+// The author's prose fields in a given language, falling back to English.
+function authorText(lang) {
+  const a = data.author;
+  const over = (a.i18n && a.i18n[lang]) || {};
+  return {
+    bio: over.bio || a.bio,
+    jobTitle: over.jobTitle || a.jobTitle,
+  };
+}
+
+// `onAboutPage` drops the "more about the author" link, which would otherwise
+// point the reader at the page they are already reading.
+function authorBox(lang, onAboutPage) {
+  const a = data.author;
+  if (!a || !a.name) return "";
+  const t = BYLINE_LABELS[lang] || BYLINE_LABELS.en;
+  const txt = authorText(lang);
+  const aboutHref = i18n.pathFor(lang, "about.html");
+  const contactHref = i18n.pathFor(lang, "contact.html");
+
+  const role = txt.jobTitle
+    ? `\n      <p class="author-role">${escapeAttr(txt.jobTitle)}</p>`
+    : "";
+  const bio = txt.bio
+    ? `\n  <p class="author-bio">${escapeAttr(txt.bio)}</p>`
+    : "";
+  const links = a.sameAs && a.sameAs.length
+    ? a.sameAs
+        .map((u) => ` &middot; <a href="${escapeAttr(u)}" rel="me noopener" target="_blank">${escapeAttr(hostOf(u))}</a>`)
+        .join("")
+    : "";
+
+  return `<aside class="author-box">
+  <div class="author-box-head">
+    <span class="author-avatar" aria-hidden="true">${escapeAttr(initialsOf(a.name))}</span>
+    <div>
+      <p class="author-name">${t.by} <span>${escapeAttr(a.name)}</span></p>${role}
+    </div>
+  </div>${bio}
+  <p class="author-links">${onAboutPage ? "" : `<a href="${aboutHref}">${t.more}</a> &middot; `}<a href="${contactHref}">${t.contact}</a>${links}</p>
+</aside>`;
+}
+
+function hostOf(url) {
+  try {
+    return new URL(url).hostname.replace(/^www\./, "");
+  } catch {
+    return url;
+  }
+}
+
+function applyAuthorBox(rel, html) {
+  if (!AUTHOR_MARKER.test(html)) return html;
+  const box = authorBox(i18n.langOf(rel), i18n.basePath(rel) === "about.html");
+  return html.replace(
+    AUTHOR_MARKER,
+    `<!-- AUTHOR_BIO:START -->${box ? "\n" + box + "\n" : ""}<!-- AUTHOR_BIO:END -->`
+  );
+}
+
 let changedCount = 0;
 
 for (const rel of TARGET_GLOBS) {
@@ -114,6 +209,7 @@ for (const rel of TARGET_GLOBS) {
   }
 
   output = applyLanguageLinks(rel, output);
+  output = applyAuthorBox(rel, output);
 
   if (output !== original) {
     fs.writeFileSync(filePath, output);

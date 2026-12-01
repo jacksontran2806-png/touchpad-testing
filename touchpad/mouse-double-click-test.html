@@ -215,6 +215,71 @@ gtag("consent", "default", {
   <div class="article">
     <h2>What this actually tests</h2>
     <p>A human physically cannot release and press a mouse button again in under about 30-50ms — that's faster than the fastest competitive clickers. So when two "click" events arrive that close together from what was one press, the cause is almost always a worn or dirty microswitch inside the mouse making brief, unwanted contact ("switch bounce" or "chatter") rather than anything you did.</p>
+    <!-- DIAGRAM_DOUBLECLICK:START -->
+<figure class="figure">
+  <svg viewBox="0 0 640 340" role="img" aria-labelledby="dgm-dbl-t dgm-dbl-d">
+    <title id="dgm-dbl-t">Why a worn mouse button produces unwanted double-clicks: the operating system only checks whether two clicks fall inside its threshold, not whether a human could have made them</title>
+    <desc id="dgm-dbl-d">Two timelines over 600 milliseconds, both starting with a click at 30 milliseconds. On the first, a deliberate second click lands 180 milliseconds later. On the second, a worn button bounces and sends a second click just 12 milliseconds later. Both pairs fall inside the 500 millisecond double-click threshold, so the operating system calls both a double-click. Only the 12 millisecond gap is physically impossible for a human, which is the signal a tester can use to tell a hardware fault from an intentional click.</desc>
+
+    <!-- 0.8333 px = 1 ms. The 600 ms window spans x=115..615. -->
+
+    <text x="365" y="26" class="d-mono" text-anchor="middle" fill="var(--accent)">500 ms double-click threshold (Windows default)</text>
+
+    <!-- Row A: a real double-click -->
+    <text x="100" y="92" class="d-label" text-anchor="end">Real</text>
+    <text x="100" y="108" class="d-sub" text-anchor="end">double-click</text>
+
+    <rect x="140" y="62" width="417" height="56" fill="var(--accent-dim)"></rect>
+    <line x1="557" y1="62" x2="557" y2="118" class="d-grid" stroke-dasharray="3 3"></line>
+    <line x1="115" y1="118" x2="615" y2="118" class="d-axis"></line>
+
+    <path class="d-trace" d="M140 118 V74"></path>
+    <circle cx="140" cy="74" r="4" class="d-accent"></circle>
+    <path class="d-trace" d="M290 118 V74"></path>
+    <circle cx="290" cy="74" r="4" class="d-accent"></circle>
+
+    <path d="M140 134 H290" fill="none" stroke="var(--text-dim)" stroke-width="1.2"></path>
+    <path d="M140 130 V138 M290 130 V138" fill="none" stroke="var(--text-dim)" stroke-width="1.2"></path>
+    <text x="298" y="138" class="d-sub">180 ms apart &#8212; a normal deliberate interval</text>
+
+    <text x="115" y="158" class="d-mono" fill="var(--ok)">Verdict: double-click &#8212; and that is what you meant</text>
+
+    <!-- Row B: one physical click, reported as two -->
+    <text x="100" y="212" class="d-label" text-anchor="end">Worn</text>
+    <text x="100" y="228" class="d-sub" text-anchor="end">button</text>
+
+    <rect x="140" y="182" width="417" height="56" fill="var(--warn-bg)"></rect>
+    <line x1="557" y1="182" x2="557" y2="238" class="d-grid" stroke-dasharray="3 3"></line>
+    <line x1="115" y1="238" x2="615" y2="238" class="d-axis"></line>
+
+    <path class="d-trace-bad" d="M140 238 V194"></path>
+    <circle cx="140" cy="194" r="4" class="d-warn"></circle>
+    <path class="d-trace-bad" d="M150 238 V194"></path>
+    <circle cx="150" cy="194" r="4" class="d-warn"></circle>
+
+    <path d="M156 196 H176" fill="none" stroke="var(--warn)" stroke-width="1.2"></path>
+    <text x="182" y="200" class="d-sub" fill="var(--warn)">12 ms apart &#8212; no hand can click this fast</text>
+
+    <text x="115" y="278" class="d-mono" fill="var(--warn)">Verdict: double-click &#8212; but you pressed once</text>
+
+    <!-- Time axis -->
+    <line x1="115" y1="296" x2="615" y2="296" class="d-axis"></line>
+    <g class="d-mono" text-anchor="middle">
+      <line x1="115" y1="296" x2="115" y2="302" class="d-axis"></line><text x="115" y="316">0</text>
+      <line x1="198" y1="296" x2="198" y2="302" class="d-axis"></line><text x="198" y="316">100</text>
+      <line x1="282" y1="296" x2="282" y2="302" class="d-axis"></line><text x="282" y="316">200</text>
+      <line x1="365" y1="296" x2="365" y2="302" class="d-axis"></line><text x="365" y="316">300</text>
+      <line x1="448" y1="296" x2="448" y2="302" class="d-axis"></line><text x="448" y="316">400</text>
+      <line x1="532" y1="296" x2="532" y2="302" class="d-axis"></line><text x="532" y="316">500</text>
+      <line x1="615" y1="296" x2="615" y2="302" class="d-axis"></line><text x="615" y="316">600</text>
+    </g>
+    <text x="365" y="334" class="d-sub" text-anchor="middle">milliseconds since the first click</text>
+  </svg>
+  <figcaption>
+    <b>The threshold has a ceiling but no floor.</b> Windows and macOS decide "double-click" by one rule: did a second click arrive within the threshold, about 500&nbsp;ms by default. There is no lower bound, because when the rule was written a second click could only come from a finger. A mouse button is a mechanical switch, and a worn one bounces on release &mdash; sending a second, entirely electrical click a handful of milliseconds later. That bounce sits comfortably inside the window, so the operating system faithfully reports a double-click, and a single click opens a file twice or drops a dragged item. This is exactly what the test above measures: the gap between clicks. Anything under roughly 30&nbsp;ms was not made by your hand, and a run of them means the switch, not your settings, is the problem.
+  </figcaption>
+</figure>
+<!-- DIAGRAM_DOUBLECLICK:END -->
 
     <h2>If you're seeing misfires</h2>
     <ol>

@@ -67,7 +67,59 @@ gtag("consent", "default", {
       "isPartOf": {
         "@id": "https://hardwaretesthub.net/#website"
       },
-      "inLanguage": "es"
+      "inLanguage": "es",
+      "mainEntity": {
+        "@id": "https://hardwaretesthub.net/#person"
+      },
+      "about": {
+        "@id": "https://hardwaretesthub.net/#person"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://hardwaretesthub.net/#person",
+      "name": "Jackson Tran",
+      "url": "https://hardwaretesthub.net/about",
+      "mainEntityOfPage": {
+        "@id": "https://hardwaretesthub.net/about#webpage"
+      },
+      "alternateName": "Tran Ha Lam",
+      "jobTitle": "Desarrollador, Hardware Test Hub",
+      "description": "Jackson Tran es estudiante de Informática en la Queensland University of Technology y el desarrollador de Hardware Test Hub. Escribió las herramientas de prueba de ratón, teclado, touchpad y pantalla que funcionan en el sitio. Estas guías salen del mismo trabajo: averiguar por qué un dispositivo de entrada se comporta mal, desde el rebote de los contactos y los huecos de sondeo hasta los controladores y las opciones de accesibilidad.",
+      "email": "em.sun2019@gmail.com",
+      "sameAs": [
+        "https://github.com/jacksontran2806-png"
+      ],
+      "affiliation": {
+        "@type": "EducationalOrganization",
+        "name": "Queensland University of Technology",
+        "url": "https://www.qut.edu.au/"
+      },
+      "knowsAbout": [
+        "Computer keyboards",
+        "Computer mice",
+        "Trackpads",
+        "Input device troubleshooting",
+        "Mechanical keyboard switches"
+      ],
+      "worksFor": {
+        "@id": "https://hardwaretesthub.net/#organization"
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://hardwaretesthub.net/#organization",
+      "name": "Hardware Test Hub",
+      "url": "https://hardwaretesthub.net/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://hardwaretesthub.net/icon-512.png",
+        "width": 512,
+        "height": 512
+      },
+      "founder": {
+        "@id": "https://hardwaretesthub.net/#person"
+      }
     },
     {
       "@type": "BreadcrumbList",
@@ -135,11 +187,32 @@ gtag("consent", "default", {
     <h2>Qué hay aquí</h2>
     <p>Pruebas de mouse, teclado y touchpad para lo básico (clics, teclas y gestos), además de herramientas más específicas para fallos de doble clic, regularidad del scroll, rollover del teclado, velocidad de clic y tiempo de reacción. Cada página de herramienta explica también qué está midiendo y qué hacer si algo parece ir mal, y la sección de guías (por ahora en inglés) cubre a fondo las soluciones más habituales.</p>
 
+    <h2>Quién está detrás de esto</h2>
+    <p>Hardware Test Hub lo desarrolla y lo mantiene una sola persona: yo, Jackson Tran (Tran Ha Lam), estudiante de Informática en la <a href="https://www.qut.edu.au/" rel="nofollow noopener" target="_blank">Queensland University of Technology</a>. Escribí el código de todas las herramientas del sitio y todas las guías de la <a href="/es#guides">sección de guías</a>. No hay equipo editorial, ni artículos de terceros, ni nada copiado de otro sitio. Si una página está mal, el error es mío, y la <a href="/es/contact">página de contacto</a> es la forma más rápida de avisarme.</p>
+    <p>Construyo estas herramientas porque yo mismo las necesito. Casi todo lo que está escrito aquí empezó como un problema en mi propio escritorio: un interruptor que repetía letras, una rueda que desplazaba hacia atrás, un teclado que perdía la tercera tecla pulsada a la vez.</p>
+
+    <h2>Lo que estas herramientas no pueden hacer</h2>
+    <p>Conviene ser claro con los límites, porque cambian cómo deberías leer un resultado. Una página web está al final de la cadena de entrada: solo ve el evento que le entrega el navegador, después de que el firmware del teclado, el protocolo USB y el sistema operativo hayan intervenido. Por eso estas herramientas pueden decirte si una pulsación <em>sobrevivió</em> ese recorrido, y medir su tiempo con precisión, pero no pueden mirar dentro del teclado o del ratón.</p>
+    <p>En la práctica: una tecla que se registra aquí está bien a nivel eléctrico, y una que no puede ser el interruptor, la controladora, el cable, un controlador de software o una opción de accesibilidad. Además, el navegador retiene algunas cosas a propósito &mdash; ciertas combinaciones las reserva el sistema operativo y nunca llegan a una página web, y la tasa de sondeo solo se puede <em>estimar</em> a partir del espaciado de los eventos, no leer del dispositivo. Cuando un número de este sitio es una estimación y no una medición, la página lo dice.</p>
+
     <h2>El sitio y los anuncios</h2>
     <p>Hardware Test Hub es gratuito y se financia con publicidad. Consulta la <a href="/privacy-policy" hreflang="en">Política de privacidad</a> (en inglés) para conocer los detalles sobre cookies y anuncios de terceros.</p>
 
     <h2>Comentarios</h2>
     <p>¿Has encontrado un error o un comportamiento de un dispositivo que estas herramientas no explican bien? Escríbenos a través de la página de <a href="/es/contact">contacto</a>.</p>
+    <!-- AUTHOR_BIO:START -->
+<aside class="author-box">
+  <div class="author-box-head">
+    <span class="author-avatar" aria-hidden="true">JT</span>
+    <div>
+      <p class="author-name">Escrito por <span>Jackson Tran</span></p>
+      <p class="author-role">Desarrollador, Hardware Test Hub</p>
+    </div>
+  </div>
+  <p class="author-bio">Jackson Tran es estudiante de Informática en la Queensland University of Technology y el desarrollador de Hardware Test Hub. Escribió las herramientas de prueba de ratón, teclado, touchpad y pantalla que funcionan en el sitio. Estas guías salen del mismo trabajo: averiguar por qué un dispositivo de entrada se comporta mal, desde el rebote de los contactos y los huecos de sondeo hasta los controladores y las opciones de accesibilidad.</p>
+  <p class="author-links"><a href="/es/contact">Contacto</a> &middot; <a href="https://github.com/jacksontran2806-png" rel="me noopener" target="_blank">github.com</a></p>
+</aside>
+<!-- AUTHOR_BIO:END -->
   </div>
 </main>
 

@@ -238,6 +238,73 @@ gtag("consent", "default", {
   <div class="article">
     <h2>What this actually tests</h2>
     <p>Every key sends a physical position (<code>event.code</code>, like <code>KeyQ</code>) and, separately, the character your OS layout maps it to (<code>event.key</code>). This tool lights up the physical position and relabels it for the layout you pick — so you can tell a genuinely dead key apart from a layout mismatch, which is the single most common reason "half my keyboard" seems broken.</p>
+    <!-- DIAGRAM_KEYBOARD_PIPELINE:START -->
+<figure class="figure">
+  <svg viewBox="0 0 640 462" role="img" aria-labelledby="dgm-pipe-t dgm-pipe-d">
+    <title id="dgm-pipe-t">The six stages a keypress passes through, from the switch contacts to the browser KeyboardEvent this page reads, with the failure that belongs to each stage</title>
+    <desc id="dgm-pipe-d">A six-step vertical pipeline. One: the switch closes and its contacts bounce for one to five milliseconds, which when worn causes key chatter. Two: the controller scans the matrix row by row at roughly one kilohertz, which without diodes produces phantom keys. Three: firmware debounce ignores state changes for about five milliseconds, which if set too high swallows fast presses. Four: the USB HID report carries six keys in boot protocol or a full bitmap in NKRO mode, so a boot-protocol board can never report more than six keys at once. Five: the operating system applies the layout map, repeat rate and accessibility filters, which is where wrong characters and dropped presses come from. Six: the browser fires a KeyboardEvent with a code for the physical key and a key for the character, and this is the layer the tester on this page observes.</desc>
+
+    <text x="36" y="20" class="d-mono" fill="var(--accent)">PHYSICAL</text>
+    <text x="390" y="20" class="d-mono">WHAT GOES WRONG HERE</text>
+
+    <rect x="36" y="34" width="330" height="56" rx="10" fill="var(--surface-2)" stroke="var(--border)" stroke-width="1.5"></rect>
+    <circle cx="58" cy="62" r="11" fill="var(--surface)" stroke="var(--border)" stroke-width="1.5"></circle>
+    <text x="58" y="66" class="d-mono" text-anchor="middle" fill="var(--border)">1</text>
+    <text x="80" y="57" class="d-label">Switch closes</text>
+    <text x="80" y="75" class="d-sub">Contacts physically bounce for 1–5 ms</text>
+    <text x="390" y="57" class="d-sub" fill="var(--text-dim)">Worn contacts bounce past the</text>
+    <text x="390" y="74" class="d-sub" fill="var(--text-dim)">debounce window → key chatter</text>
+    <path d="M58 90 V101" stroke="var(--border)" stroke-width="1.5" fill="none"></path>
+    <path d="M54 97 L58 102 L62 97" stroke="var(--border)" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"></path>
+    <rect x="36" y="104" width="330" height="56" rx="10" fill="var(--surface-2)" stroke="var(--border)" stroke-width="1.5"></rect>
+    <circle cx="58" cy="132" r="11" fill="var(--surface)" stroke="var(--border)" stroke-width="1.5"></circle>
+    <text x="58" y="136" class="d-mono" text-anchor="middle" fill="var(--border)">2</text>
+    <text x="80" y="127" class="d-label">Controller scans the matrix</text>
+    <text x="80" y="145" class="d-sub">Each row energised in turn, ~1 kHz sweep</text>
+    <text x="390" y="127" class="d-sub" fill="var(--text-dim)">No diodes → phantom keys on</text>
+    <text x="390" y="144" class="d-sub" fill="var(--text-dim)">L-shaped 3-key combinations</text>
+    <path d="M58 160 V171" stroke="var(--border)" stroke-width="1.5" fill="none"></path>
+    <path d="M54 167 L58 172 L62 167" stroke="var(--border)" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"></path>
+    <rect x="36" y="174" width="330" height="56" rx="10" fill="var(--surface-2)" stroke="var(--border)" stroke-width="1.5"></rect>
+    <circle cx="58" cy="202" r="11" fill="var(--surface)" stroke="var(--border)" stroke-width="1.5"></circle>
+    <text x="58" y="206" class="d-mono" text-anchor="middle" fill="var(--border)">3</text>
+    <text x="80" y="197" class="d-label">Firmware debounce</text>
+    <text x="80" y="215" class="d-sub">State changes ignored ~5 ms after an edge</text>
+    <text x="390" y="197" class="d-sub" fill="var(--text-dim)">Set too high → genuinely fast</text>
+    <text x="390" y="214" class="d-sub" fill="var(--text-dim)">presses get swallowed</text>
+    <path d="M58 230 V241" stroke="var(--border)" stroke-width="1.5" fill="none"></path>
+    <path d="M54 237 L58 242 L62 237" stroke="var(--border)" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"></path>
+    <rect x="36" y="244" width="330" height="56" rx="10" fill="var(--surface-2)" stroke="var(--border)" stroke-width="1.5"></rect>
+    <circle cx="58" cy="272" r="11" fill="var(--surface)" stroke="var(--border)" stroke-width="1.5"></circle>
+    <text x="58" y="276" class="d-mono" text-anchor="middle" fill="var(--border)">4</text>
+    <text x="80" y="267" class="d-label">USB HID report</text>
+    <text x="80" y="285" class="d-sub">Boot protocol: 6 keys max; NKRO uses a bitmap</text>
+    <text x="390" y="267" class="d-sub" fill="var(--text-dim)">Boot-protocol board → only 6</text>
+    <text x="390" y="284" class="d-sub" fill="var(--text-dim)">simultaneous keys ever arrive</text>
+    <path d="M58 300 V311" stroke="var(--border)" stroke-width="1.5" fill="none"></path>
+    <path d="M54 307 L58 312 L62 307" stroke="var(--border)" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"></path>
+    <rect x="36" y="314" width="330" height="56" rx="10" fill="var(--surface-2)" stroke="var(--border)" stroke-width="1.5"></rect>
+    <circle cx="58" cy="342" r="11" fill="var(--surface)" stroke="var(--border)" stroke-width="1.5"></circle>
+    <text x="58" y="346" class="d-mono" text-anchor="middle" fill="var(--border)">5</text>
+    <text x="80" y="337" class="d-label">Operating system</text>
+    <text x="80" y="355" class="d-sub">Layout map, repeat rate, Filter &amp; Sticky Keys</text>
+    <text x="390" y="337" class="d-sub" fill="var(--text-dim)">Wrong layout → wrong character;</text>
+    <text x="390" y="354" class="d-sub" fill="var(--text-dim)">Filter Keys → presses dropped</text>
+    <path d="M58 370 V381" stroke="var(--border)" stroke-width="1.5" fill="none"></path>
+    <path d="M54 377 L58 382 L62 377" stroke="var(--border)" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"></path>
+    <rect x="36" y="384" width="330" height="56" rx="10" fill="var(--ok-bg)" stroke="var(--ok)" stroke-width="1.5"></rect>
+    <circle cx="58" cy="412" r="11" fill="var(--surface)" stroke="var(--ok)" stroke-width="1.5"></circle>
+    <text x="58" y="416" class="d-mono" text-anchor="middle" fill="var(--ok)">6</text>
+    <text x="80" y="407" class="d-label">Browser KeyboardEvent</text>
+    <text x="80" y="425" class="d-sub">event.code = physical key; event.key = character</text>
+    <text x="390" y="407" class="d-sub" fill="var(--ok)">Nothing — this is the layer</text>
+    <text x="390" y="424" class="d-sub" fill="var(--ok)">the tester on this page reads</text>
+  </svg>
+  <figcaption>
+    <b>Why the layer matters more than the symptom.</b> A keypress is not one event, it is six handoffs, and each one has its own way of failing. That is why "my key does not work" has no single fix: a dead key at stage&nbsp;1 is a cleaning or soldering job, a phantom key at stage&nbsp;2 is a limit of how the board is wired, a six-key ceiling at stage&nbsp;4 is the USB boot protocol doing exactly what it was designed to do, and a wrong character at stage&nbsp;5 is a layout setting that takes ten seconds to change. A browser-based tester reads stage&nbsp;6, the last one. That is a genuine limitation worth stating plainly: it cannot see inside your keyboard. What it can do is tell you whether a press survived all six handoffs &mdash; and because <code>event.code</code> reports the physical key while <code>event.key</code> reports the character, comparing the two separates a hardware fault from a layout problem without opening anything.
+  </figcaption>
+</figure>
+<!-- DIAGRAM_KEYBOARD_PIPELINE:END -->
 
     <h2>If a key doesn't respond</h2>
     <ol>

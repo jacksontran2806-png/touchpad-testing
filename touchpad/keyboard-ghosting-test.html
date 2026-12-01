@@ -214,6 +214,121 @@ gtag("consent", "default", {
   <div class="article">
     <h2>What "ghosting" actually means</h2>
     <p>Most keyboards wire keys in a grid so a handful of wires can cover a hundred-plus keys. Press three keys that happen to share the same rows and columns, and the electronics can't tell them apart from a fourth key that was never pressed — that phantom fourth press is a "ghost key." Cheaper boards prevent this with a small blocklist of known-bad combos (key <strong>blocking</strong>): safer, but it means a key you're genuinely pressing just doesn't register. Full <strong>N-key rollover (NKRO)</strong> keyboards wire around the problem entirely, usually via USB with a different reporting protocol.</p>
+    <!-- DIAGRAM_GHOSTING:START -->
+<figure class="figure">
+  <svg viewBox="0 0 640 360" role="img" aria-labelledby="dgm-ghost-t dgm-ghost-d">
+    <title id="dgm-ghost-t">How a keyboard matrix without diodes invents a fourth keypress, and how one diode per switch stops it</title>
+    <desc id="dgm-ghost-d">Two three-by-three key matrices. In the left matrix three keys are held: row 1 column 1, row 1 column 2, and row 2 column 1. When the controller energises row 2 to scan it, current sneaks through the three closed switches and reaches the column 2 sense line, so the controller reports a fourth key at row 2 column 2 that nobody pressed. In the right matrix each switch has a diode in series, which only lets current pass one way; the sneak path runs backwards through one of the diodes and is blocked, so only the three real keys are reported.</desc>
+
+    <text x="143" y="30" class="d-label" text-anchor="middle">No diodes</text>
+    <text x="143" y="46" class="d-sub" text-anchor="middle">3 keys held, 4 reported</text>
+
+    <text x="483" y="30" class="d-label" text-anchor="middle">One diode per switch</text>
+    <text x="483" y="46" class="d-sub" text-anchor="middle">3 keys held, 3 reported</text>
+
+    <g class="d-mono" text-anchor="middle">
+      <text x="85" y="74">C1</text><text x="145" y="74">C2</text><text x="205" y="74">C3</text>
+      <text x="425" y="74">C1</text><text x="485" y="74">C2</text><text x="545" y="74">C3</text>
+    </g>
+    <g class="d-mono" text-anchor="end">
+      <text x="52" y="104">R1</text><text x="52" y="164">R2</text><text x="52" y="224">R3</text>
+      <text x="392" y="104">R1</text><text x="392" y="164">R2</text><text x="392" y="224">R3</text>
+    </g>
+
+    <!-- Left matrix: row and column conductors -->
+    <g class="d-grid" stroke="var(--border)" stroke-width="1.5">
+      <line x1="60" y1="100" x2="225" y2="100"></line>
+      <line x1="60" y1="160" x2="225" y2="160"></line>
+      <line x1="60" y1="220" x2="225" y2="220"></line>
+      <line x1="85" y1="82" x2="85" y2="240"></line>
+      <line x1="145" y1="82" x2="145" y2="240"></line>
+      <line x1="205" y1="82" x2="205" y2="240"></line>
+    </g>
+
+    <!-- The sneak path: row 2 out, up C1, across R1, up C2 and into the sense pin -->
+    <path d="M60 160 L85 160 L85 100 L145 100 L145 82" fill="none" stroke="var(--warn)" stroke-width="3.5" stroke-linejoin="round" opacity="0.55"></path>
+
+    <!-- Left matrix switches. Filled = physically held. -->
+    <g stroke="var(--border)" stroke-width="1.5">
+      <circle cx="85" cy="100" r="7" class="d-accent" stroke="none"></circle>
+      <circle cx="145" cy="100" r="7" class="d-accent" stroke="none"></circle>
+      <circle cx="85" cy="160" r="7" class="d-accent" stroke="none"></circle>
+      <circle cx="205" cy="100" r="6" fill="var(--surface)"></circle>
+      <circle cx="205" cy="160" r="6" fill="var(--surface)"></circle>
+      <circle cx="85" cy="220" r="6" fill="var(--surface)"></circle>
+      <circle cx="145" cy="220" r="6" fill="var(--surface)"></circle>
+      <circle cx="205" cy="220" r="6" fill="var(--surface)"></circle>
+    </g>
+
+    <!-- The phantom: never pressed, still reported -->
+    <circle cx="145" cy="160" r="9" fill="var(--warn-bg)" stroke="var(--warn)" stroke-width="2.5" stroke-dasharray="3 2"></circle>
+    <path d="M145 178 L145 196 L218 196" fill="none" stroke="var(--warn)" stroke-width="1.5"></path>
+    <text x="222" y="200" class="d-sub" fill="var(--warn)">phantom key</text>
+
+    <text x="60" y="258" class="d-mono" fill="var(--warn)">scanning R2 &#8594; C2 reads closed</text>
+
+    <!-- Right matrix: row and column conductors -->
+    <g class="d-grid" stroke="var(--border)" stroke-width="1.5">
+      <line x1="400" y1="100" x2="565" y2="100"></line>
+      <line x1="400" y1="160" x2="565" y2="160"></line>
+      <line x1="400" y1="220" x2="565" y2="220"></line>
+      <line x1="425" y1="82" x2="425" y2="240"></line>
+      <line x1="485" y1="82" x2="485" y2="240"></line>
+      <line x1="545" y1="82" x2="545" y2="240"></line>
+    </g>
+
+    <!-- Diode symbols: triangle points the only direction current may flow -->
+    <g fill="var(--text-dim)">
+      <path d="M418 94 L432 94 L425 106 Z"></path>
+      <path d="M478 94 L492 94 L485 106 Z"></path>
+      <path d="M538 94 L552 94 L545 106 Z"></path>
+      <path d="M418 154 L432 154 L425 166 Z"></path>
+      <path d="M478 154 L492 154 L485 166 Z"></path>
+      <path d="M538 154 L552 154 L545 166 Z"></path>
+      <path d="M418 214 L432 214 L425 226 Z"></path>
+      <path d="M478 214 L492 214 L485 226 Z"></path>
+      <path d="M538 214 L552 214 L545 226 Z"></path>
+    </g>
+
+    <g stroke="var(--border)" stroke-width="1.5">
+      <circle cx="425" cy="100" r="7" class="d-accent" stroke="none"></circle>
+      <circle cx="485" cy="100" r="7" class="d-accent" stroke="none"></circle>
+      <circle cx="425" cy="160" r="7" class="d-accent" stroke="none"></circle>
+    </g>
+
+    <!-- The same sneak path, blocked where it would have to run against a diode -->
+    <path d="M400 160 L425 160 L425 112" fill="none" stroke="var(--warn)" stroke-width="3.5" stroke-linejoin="round" opacity="0.45"></path>
+    <g stroke="var(--warn)" stroke-width="2.5" stroke-linecap="round">
+      <line x1="418" y1="113" x2="432" y2="127"></line>
+      <line x1="432" y1="113" x2="418" y2="127"></line>
+    </g>
+    <path d="M438 120 L470 120" fill="none" stroke="var(--warn)" stroke-width="1.5"></path>
+    <text x="474" y="124" class="d-sub" fill="var(--warn)">blocked</text>
+
+    <circle cx="485" cy="160" r="9" fill="var(--surface)" stroke="var(--ok)" stroke-width="2.5"></circle>
+    <path d="M480 160 L484 165 L491 155" fill="none" stroke="var(--ok)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+    <path d="M485 178 L485 196 L556 196" fill="none" stroke="var(--ok)" stroke-width="1.5"></path>
+    <text x="560" y="200" class="d-sub" fill="var(--ok)">stays open</text>
+
+    <text x="400" y="258" class="d-mono" fill="var(--ok)">scanning R2 &#8594; C2 reads open</text>
+
+    <!-- Legend -->
+    <g>
+      <circle cx="66" cy="296" r="7" class="d-accent"></circle>
+      <text x="80" y="300" class="d-sub">key physically held down</text>
+      <circle cx="268" cy="296" r="6" fill="var(--surface)" stroke="var(--border)" stroke-width="1.5"></circle>
+      <text x="282" y="300" class="d-sub">key not pressed</text>
+      <path d="M418 290 L432 290 L425 302 Z" fill="var(--text-dim)"></path>
+      <text x="442" y="300" class="d-sub">diode: current one way only</text>
+    </g>
+    <line x1="60" y1="318" x2="580" y2="318" class="d-grid"></line>
+    <text x="60" y="340" class="d-mono">Any three keys forming an L &#8212; the phantom completes the rectangle.</text>
+  </svg>
+  <figcaption>
+    <b>Why "ghosting" is wiring, not software.</b> Keyboards do not run a wire to every key; they wire them as a grid and scan it one row at a time, which is how 104 keys reach a controller on 20-odd pins. The flaw is that a closed switch conducts in both directions. Hold three keys that form three corners of a rectangle in the grid and current can detour through all three, arriving at a sense line the controller is about to read &mdash; so it reports the fourth corner too. Adding one diode per switch forces current one way and kills the detour; that is all "NKRO" or "anti-ghosting" hardware really means. If a board lacks the diodes, no driver, firmware setting, or operating system can fix it, which is why the test above either passes or does not.
+  </figcaption>
+</figure>
+<!-- DIAGRAM_GHOSTING:END -->
 
     <h2>What to do with your result</h2>
     <ol>

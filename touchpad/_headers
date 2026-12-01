@@ -30,6 +30,15 @@
 /js/*
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
 
+# Search-engine ownership verification stubs. These are two-word pages that
+# exist only so a crawler can confirm who owns the domain, and they must be
+# served byte-for-byte as the search engine wrote them — so the noindex goes
+# in a header rather than a meta tag inside the file. Without this they are
+# indexable thin content: real URLs with almost no text on them.
+/yandex_*.html
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: public, max-age=3600
+
 # Crawler files: short cache so edits are picked up quickly.
 /robots.txt
   Cache-Control: public, max-age=3600

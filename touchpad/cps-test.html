@@ -239,6 +239,25 @@ gtag("consent", "default", {
       <li>A wired mouse and a browser without heavy background tabs open will read slightly more accurately than a laggy setup.</li>
     </ol>
 
+    <h2>What counts as a click</h2>
+    <p>This matters more than it sounds, because "a click" means three different things depending on which event you listen to, and the choice sets the ceiling on what any CPS test can report.</p>
+    <p>The test counts <code>click</code> events on the button. A <code>click</code> only fires when a press <em>and</em> its release both land on the same element &mdash; which is the right choice here, because it is also the rule every game and every piece of software applies. If you press down on the button and drag off it before releasing, no click is counted, exactly as no in-game action would fire. Counting <code>mousedown</code> instead would read higher and reward sloppier movement, but the number would no longer correspond to anything your computer would actually have done.</p>
+    <p>The clock is the same <code>performance.now()</code> monotonic timer the other tools use, with the countdown driven by <code>requestAnimationFrame</code> so it stays in step with the display. Your score is simply the click count divided by the chosen window &mdash; a 5-second run with 47 clicks is 9.40&nbsp;CPS. Nothing is extrapolated or smoothed, which is why a short run reads higher than a long one for almost everybody: 1 second rewards a burst, 10 seconds measures stamina.</p>
+
+    <h3>The hardware ceiling nobody mentions</h3>
+    <p>Your fingers are usually not the first limit you hit. Three other things cap the number:</p>
+    <ul>
+      <li><strong>Firmware debounce.</strong> A mouse button ignores state changes for a few milliseconds after each edge, to stop contact bounce being read as extra clicks. At a typical 5&nbsp;ms that puts a hard ceiling near 200&nbsp;CPS &mdash; far above human range, so it rarely bites. But mice with a conservative 15&nbsp;ms debounce cap out around 66&nbsp;CPS, and some budget mice are slower still.</li>
+      <li><strong>Report rate.</strong> A 125&nbsp;Hz mouse only speaks once every 8&nbsp;ms. Two genuine clicks closer together than that can share a single report, and whether both survive depends on how the firmware packs them.</li>
+      <li><strong>The browser's own event loop.</strong> Events are queued and delivered on the main thread. If something else on the page is busy, delivery is delayed &mdash; not usually dropped, but the timing of the last click in a run can shift by a frame.</li>
+    </ul>
+    <p>For a human clicking with one finger, none of these are the binding constraint; 6 to 9&nbsp;CPS is a normal range and 12 is genuinely fast. They matter the moment a technique enters the picture.</p>
+
+    <h3>Why butterfly and drag clicking read so high</h3>
+    <p>Butterfly clicking alternates two fingers on the same button, so each finger clicks at a comfortable rate and the button sees the sum &mdash; it is a real doubling, and it registers as real clicks. Drag clicking is different and more interesting: you drag a fingertip across the button so that it stutters, and the switch's contacts bounce as it goes. Those bounces are electrically indistinguishable from presses, so a single motion can register 20 or 30 clicks.</p>
+    <p>Which means drag clicking deliberately provokes the exact fault that the <a href="/mouse-double-click-test">double-click test</a> on this site is built to detect, and that the <a href="/blog/mouse/mouse-double-clicking-fix">double-clicking guide</a> treats as a worn switch. The same contact bounce is a bug when it opens your file twice and a technique when it inflates a CPS score. It is also why it wears switches out quickly, and why competitive servers tend to ban it &mdash; the clicks are real, but no finger made them.</p>
+    <p>If you want to know which side of that line your own score sits on, the click log on the <a href="/mouse-double-click-test">double-click test</a> shows the gap between consecutive clicks in milliseconds. Human clicks, even fast ones, land 60 to 150&nbsp;ms apart. Anything clustered under 30&nbsp;ms came from the switch, not from you.</p>
+
     <h2>FAQ</h2>
     <div class="faq-accordion">
       <details class="faq-item">
