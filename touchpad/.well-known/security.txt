@@ -1,0 +1,10 @@
+# https://securitytxt.org/ (RFC 9116)
+# Found a vulnerability in Hardware Test Hub? Email the address below.
+# The site is static HTML/CSS/JS on Cloudflare Workers with no backend,
+# no accounts and no stored user data — the tests run entirely in your
+# browser and send nothing anywhere.
+
+Contact: mailto:em.sun2019@gmail.com
+Expires: 2027-12-01T00:00:00.000Z
+Preferred-Languages: en
+Canonical: https://hardwaretesthub.net/.well-known/security.txt

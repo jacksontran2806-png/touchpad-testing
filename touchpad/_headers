@@ -1,9 +1,23 @@
 # Security headers on everything.
+#
+# HSTS tells browsers to refuse plain HTTP for this host for a year, which
+# closes the one-request window a 301 redirect leaves open (the first hit is
+# still sent in the clear and can be intercepted). Safe here because every
+# route already redirects to HTTPS and Cloudflare issues the certificate.
+#
+# Deliberately NO `preload`. Preloading ships the domain inside browser
+# binaries and takes months to undo — it is close to irreversible, and it is
+# not worth that for the marginal gain over a one-year max-age.
+#
+# Set here rather than in the Cloudflare dashboard (SSL/TLS > Edge
+# Certificates > HSTS) so it lives in version control with everything else.
+# Do not enable it in both places or the header is sent twice.
 /*
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: geolocation=(), microphone=(), camera=(), interest-cohort=()
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
 
 # HTML: always revalidate, so a deploy is visible immediately.
 /
@@ -51,4 +65,7 @@
 /sitemap.xml
   Cache-Control: public, max-age=3600
 /ads.txt
+  Cache-Control: public, max-age=3600
+/.well-known/security.txt
+  Content-Type: text/plain; charset=utf-8
   Cache-Control: public, max-age=3600
