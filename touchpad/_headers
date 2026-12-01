@@ -35,7 +35,13 @@
 # served byte-for-byte as the search engine wrote them — so the noindex goes
 # in a header rather than a meta tag inside the file. Without this they are
 # indexable thin content: real URLs with almost no text on them.
-/yandex_*.html
+#
+# The pattern has NO .html suffix on purpose. `html_handling:
+# drop-trailing-slash` in wrangler.jsonc 307-redirects /yandex_x.html to the
+# extensionless /yandex_x, and a header rule written as `/yandex_*.html` only
+# ever lands on the redirect — the 200 that crawlers actually index came back
+# without it. `/yandex_*` covers both the redirect and its destination.
+/yandex_*
   X-Robots-Tag: noindex, nofollow
   Cache-Control: public, max-age=3600
 
