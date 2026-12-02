@@ -178,6 +178,26 @@ Geometry for the data-driven figures (`diagram-polling`, `diagram-scroll`, `diag
 
 Styling for both the byline and the figures is at the end of `css/style.css`, under the `.author-box` and `.figure` headings.
 
+## Asset cache busting
+
+`build.js` rewrites every page's stylesheet and script URL to carry a short
+content hash: `/css/style.css?v=63c9f377`. The files themselves are never
+renamed — only the URL in the HTML changes, and only when the bytes change.
+
+This exists because of a real failure. `_headers` caches `/css/*` and `/js/*`
+for a day with a week of stale-while-revalidate, while HTML revalidates on
+every request. Deploy markup that depends on new CSS and a returning visitor
+gets the new HTML against yesterday's stylesheet. That is exactly what
+happened when content images were added: the `<img>` tags arrived, the rules
+sizing them did not, and the images rendered at full natural size and
+overflowed the page for anyone who had visited before.
+
+Nothing to maintain — the hash is recomputed from the file on every build, the
+rewrite is idempotent (re-running replaces the hash rather than appending a
+second), and the `_headers` globs still match because query strings play no
+part in path matching. The bare `/css/style.css` in `partials/head-common.html`
+is the unstamped source and should stay that way.
+
 ## Published vs modified dates
 
 `seo-data.js` keeps two maps, and they mean different things:

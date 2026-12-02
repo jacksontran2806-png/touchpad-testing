@@ -36,9 +36,11 @@
   Cache-Control: public, max-age=0, must-revalidate
 
 # CSS/JS: cached for a day, then served stale for a week while revalidating in
-# the background. NOT `immutable` — these filenames carry no content hash, so a
-# long immutable cache would strand visitors on old JS after a deploy. See
-# DEPLOYMENT.md if you ever add a build step that hashes filenames.
+# the background. Safe to cache this long because build.js stamps a content
+# hash onto the URLs it writes into every page (/css/style.css?v=<hash>), so a
+# changed file is a changed URL and no visitor is left on a stale copy.
+# Still NOT `immutable`: the filenames themselves are unhashed, so anything
+# linking the bare /css/style.css must still be able to revalidate.
 /images/*
   Cache-Control: public, max-age=31536000, immutable
 /css/*

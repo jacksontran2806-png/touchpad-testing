@@ -189,6 +189,42 @@ function applyAuthorBox(rel, html) {
   );
 }
 
+// Cache-busting for the two unhashed assets.
+//
+// _headers caches /css/* and /js/* for a day with a week of
+// stale-while-revalidate, because the filenames never change. That is right
+// for bandwidth and wrong for deploys: a returning visitor keeps the old
+// stylesheet while already receiving the new HTML. Shipping markup that needs
+// CSS the browser will not fetch for another 24 hours is how content-image
+// styling went missing and images rendered at full size, overflowing the page.
+//
+// So the URL carries a short content hash: /css/style.css?v=ab12cd34. Same
+// file, same `_headers` rule (query strings do not affect path matching), but
+// the URL changes the moment the bytes do, which retires every cached copy
+// immediately — browser and edge alike.
+const crypto = require("crypto");
+
+function assetHash(rel) {
+  const full = path.join(ROOT, rel);
+  if (!fs.existsSync(full)) return null;
+  return crypto.createHash("sha256").update(fs.readFileSync(full)).digest("hex").slice(0, 8);
+}
+
+const ASSET_VERSIONS = [
+  { url: "/css/style.css", hash: assetHash("css/style.css") },
+  { url: "/js/app.js", hash: assetHash("js/app.js") },
+].filter((a) => a.hash);
+
+function applyAssetVersions(html) {
+  for (const { url, hash } of ASSET_VERSIONS) {
+    // Matches the bare URL and any previously stamped one, so re-running the
+    // build replaces the old hash rather than appending a second.
+    const re = new RegExp(`(["'])${url.replace(/[.]/g, "\\.")}(\\?v=[a-f0-9]+)?\\1`, "g");
+    html = html.replace(re, `$1${url}?v=${hash}$1`);
+  }
+  return html;
+}
+
 let changedCount = 0;
 
 for (const rel of TARGET_GLOBS) {
@@ -210,6 +246,7 @@ for (const rel of TARGET_GLOBS) {
 
   output = applyLanguageLinks(rel, output);
   output = applyAuthorBox(rel, output);
+  output = applyAssetVersions(output);
 
   if (output !== original) {
     fs.writeFileSync(filePath, output);
