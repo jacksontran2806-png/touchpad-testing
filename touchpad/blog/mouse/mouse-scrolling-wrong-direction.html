@@ -60,7 +60,7 @@ gtag("consent", "default", {
       "description": "Scroll down and the page goes up? Here's how to reverse it on Windows 11 and 10, plus the hardware causes — a dirty encoder or an unpowered USB hub.",
       "url": "https://hardwaretesthub.net/blog/mouse/mouse-scrolling-wrong-direction",
       "mainEntityOfPage": "https://hardwaretesthub.net/blog/mouse/mouse-scrolling-wrong-direction",
-      "datePublished": "2026-09-03",
+      "datePublished": "2026-12-02",
       "dateModified": "2026-09-03",
       "image": "https://hardwaretesthub.net/og-image.png",
       "author": {
@@ -206,6 +206,12 @@ gtag("consent", "default", {
       <p>First, see exactly which direction your wheel is sending.</p>
       <a class="btn" href="/mouse-scroll-test">Run the scroll test →</a>
     </div>
+
+    <figure class="figure is-image">
+      <img src="/images/scroll-test-deltas.webp" width="1600" height="766" loading="lazy" decoding="async"
+           alt="The scroll test live readout after 2154 scroll events, showing Last deltaY of 1.0, Last deltaX of 0.0, and an event log of consistent dy 1.0 / dx 0.0 entries with one dx of minus 1.0.">
+      <figcaption><b>What the browser actually receives.</b> The sign of <code>deltaY</code> is the direction, and it is the thing to check before changing any setting: scrolling one way should produce consistently positive numbers and the other way consistently negative. The step size matters too &mdash; the even run of <code>1.0</code> values here is a healthy encoder. A dirty one produces wildly uneven numbers, or flips sign mid-scroll, which is the case where the setting is not the problem.</figcaption>
+    </figure>
 
     <h2>1. Reverse the Windows scroll setting</h2>
     <p>Open <strong>Settings</strong> (<strong>Win + I</strong>) → <strong>Bluetooth &amp; devices → Mouse</strong>. Under the <strong>Scrolling</strong> section, change the <strong>Scrolling direction</strong> drop-down to <strong>"Down motion scrolls down."</strong> This is the fix for the vast majority of cases — it's a setting, not a hardware fault, and it takes effect immediately with no restart needed.</p>

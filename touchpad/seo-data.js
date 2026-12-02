@@ -145,7 +145,7 @@ module.exports = {
     "blog/mouse/mouse-sensor-blinking-cursor-frozen.html": "2026-09-23",
     "terms-and-conditions.html": "2026-09-14",
     "disclaimer.html": "2026-09-14",
-    "blog/mouse/mouse-scrolling-wrong-direction.html": "2026-09-03",
+    "blog/mouse/mouse-scrolling-wrong-direction.html": "2026-12-02",
     "blog/mouse/mouse-light-on-cursor-not-moving.html": "2026-09-03",
     "blog/keyboard/keyboard-typing-multiple-letters.html": "2026-09-14",
     "blog/keyboard/wasd-arrow-keys-swapped.html": "2026-09-14",
