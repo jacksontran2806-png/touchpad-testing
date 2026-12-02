@@ -61,7 +61,7 @@ gtag("consent", "default", {
       "url": "https://hardwaretesthub.net/blog/keyboard/keyboard-not-working",
       "mainEntityOfPage": "https://hardwaretesthub.net/blog/keyboard/keyboard-not-working",
       "datePublished": "2026-08-27",
-      "dateModified": "2026-09-04",
+      "dateModified": "2026-12-02",
       "image": "https://hardwaretesthub.net/og-image.png",
       "author": {
         "@id": "https://hardwaretesthub.net/#person"
@@ -209,6 +209,11 @@ gtag("consent", "default", {
 
     <h2>1. Wrong layout selected, not a broken key</h2>
     <p>If certain keys produce the wrong letter — especially Y/Z, Q/A, or M — the OS keyboard layout probably doesn't match your physical keyboard. On Windows, check <strong>Settings → Time &amp; Language → Language &amp; region → keyboard layout</strong>. On Mac, check <strong>System Settings → Keyboard → Input Sources</strong>. This is the single most common cause of "half my keyboard is broken."</p>
+    <figure class="figure is-image">
+      <img src="/images/keyboard-test-keys-registered.webp" width="1272" height="1450" loading="lazy" decoding="async"
+           alt="The keyboard test with 21 keys registered and turned green, the typed text shown below, and a live readout giving Last key as Shift and event.code as ShiftLeft.">
+      <figcaption><b>How to tell a layout problem from a dead key.</b> Keys turn green as they register, so anything still grey never reached the browser at all &mdash; that is a hardware question, not a layout one. The readout underneath is what separates the two cases: <code>event.code</code> reports the physical key you pressed (here <code>ShiftLeft</code>) while <code>Last key</code> reports the character it produced. If a key registers but the character is wrong, the switch is fine and the layout is not.</figcaption>
+    </figure>
 
     <h2>2. Check the connection</h2>
     <p>For USB keyboards, try a different port — some ports lose power under load. For Bluetooth or a wireless dongle, re-pair it and swap the battery. A keyboard that connects but reports nothing is almost always a connection issue, not a dead board.</p>

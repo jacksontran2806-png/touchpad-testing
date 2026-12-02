@@ -61,7 +61,7 @@ gtag("consent", "default", {
       "url": "https://hardwaretesthub.net/blog/trackpad/mac-trackpad-not-working",
       "mainEntityOfPage": "https://hardwaretesthub.net/blog/trackpad/mac-trackpad-not-working",
       "datePublished": "2026-08-27",
-      "dateModified": "2026-09-04",
+      "dateModified": "2026-12-02",
       "image": "https://hardwaretesthub.net/og-image.png",
       "author": {
         "@id": "https://hardwaretesthub.net/#person"
@@ -209,6 +209,11 @@ gtag("consent", "default", {
 
     <h2>1. Check for a stuck or misbehaving external mouse</h2>
     <p>If a Bluetooth or USB mouse is connected — even a dead one still paired — macOS can get confused about which pointing device has priority, and the trackpad can appear unresponsive. Unpair or physically disconnect any other pointing device, then test the trackpad again.</p>
+    <figure class="figure is-image">
+      <img src="/images/trackpad-test-gestures.webp" width="1600" height="796" loading="lazy" decoding="async"
+           alt="The trackpad test on a Mac with all eight checks detected: cursor movement, click, right-click, double-click, click and drag, vertical scroll, horizontal scroll and pinch to zoom. The readout below reports pointer type as mouse.">
+      <figcaption><b>A fully working Mac trackpad.</b> All eight gestures registered, which rules the hardware out and points at a setting instead. Note the readout: pointer type says <strong>mouse</strong>, not touch, even though this was a trackpad &mdash; macOS interprets your gestures and hands the browser ordinary mouse input, so that reading is correct and expected rather than a sign anything is wrong.</figcaption>
+    </figure>
 
     <h2>2. Look for actual debris under the trackpad</h2>
     <p>Crumbs, sand, or a stray hair caught at the very edge of the trackpad — especially near the top, where it hinges — can stop physical clicks from registering, even though the tracking surface itself responds fine. Shut down the Mac, tilt it at an angle, and gently tap the case to dislodge anything trapped under the edge.</p>

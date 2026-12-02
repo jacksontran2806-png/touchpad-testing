@@ -1775,3 +1775,51 @@ button.swatch:focus-visible { outline: 2px solid var(--accent); outline-offset: 
   color: inherit;
   letter-spacing: inherit;
 }
+
+/* ---------------------------------------------------------------------------
+   Content images
+   Screenshots and photos inside a guide. Always give the <img> real width and
+   height attributes. With `width: 100%` and `height: auto` below, the browser
+   derives the aspect ratio from those attributes by itself and reserves the
+   space before the file arrives, so the page does not jump as it loads (that
+   jump is Cumulative Layout Shift, a Core Web Vitals metric). No
+   `aspect-ratio` declaration is needed for that, and `attr()` would not work
+   here anyway — outside `content`, it is still barely supported.
+   --------------------------------------------------------------------------- */
+
+.article img,
+.figure img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+}
+
+/* A screenshot with its own caption. Reuses the .figure shell the diagrams
+   use, so captions look the same whether the thing above them is an SVG or
+   a PNG. Use .figure.is-image to drop the inner padding for a flush image. */
+.figure.is-image {
+  padding: 0;
+  overflow: hidden;
+}
+
+.figure.is-image img {
+  border: none;
+  border-radius: 0;
+}
+
+.figure.is-image figcaption {
+  margin: 0;
+  padding: var(--space-3) var(--space-5) var(--space-4);
+  border-top: 1px solid var(--border);
+}
+
+/* An image that should not stretch past its real size on a wide screen. */
+.article img.is-narrow {
+  width: auto;
+  max-width: min(100%, 420px);
+  margin-inline: auto;
+}

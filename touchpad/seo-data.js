@@ -190,12 +190,12 @@ module.exports = {
     // The 2026-09-04 entries below were the FAQ-accordion rewrite. They were
     // baked into the pages' JSON-LD but never recorded here, so a build was
     // silently rolling them back to defaultDate — pinned now.
-    "blog/keyboard/keyboard-not-working.html": "2026-09-04",
+    "blog/keyboard/keyboard-not-working.html": "2026-12-02",
     "blog/keyboard/keyboard-key-not-working.html": "2026-09-04",
     "blog/mouse/mouse-not-working.html": "2026-09-04",
     "blog/mouse/mouse-double-clicking-fix.html": "2026-09-04",
     "blog/mouse/mouse-scroll-not-working.html": "2026-09-04",
-    "blog/trackpad/mac-trackpad-not-working.html": "2026-09-04",
+    "blog/trackpad/mac-trackpad-not-working.html": "2026-12-02",
     "blog/trackpad/windows-touchpad-not-working.html": "2026-09-04",
     "blog/mouse/mouse-scrolling-wrong-direction.html": "2026-09-03",
     "blog/mouse/mouse-light-on-cursor-not-moving.html": "2026-09-03",
@@ -219,7 +219,7 @@ module.exports = {
     "es/about.html": "2026-12-01",
     "de/about.html": "2026-12-01",
     "blog/keyboard/keyboard-typing-multiple-letters.html": "2026-12-01",
-    "blog/keyboard/keyboard-ghosting-rollover-guide.html": "2026-12-01",
+    "blog/keyboard/keyboard-ghosting-rollover-guide.html": "2026-12-02",
     "blog/keyboard/keyboard-key-not-working.html": "2026-12-01",
     "blog/mouse/mouse-polling-rate-test.html": "2026-12-01",
     "blog/mouse/mouse-double-clicking-fix.html": "2026-12-02",

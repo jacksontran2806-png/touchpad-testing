@@ -229,6 +229,11 @@ gtag("consent", "default", {
 
     <h2>1. Confirm it&rsquo;s the switch, not your OS settings</h2>
     <p>Both Windows and macOS have a double-click speed setting, and it&rsquo;s the first thing most people reach for &mdash; so rule it out now rather than wondering about it later. On <strong>Windows 11</strong>: Settings &rarr; Bluetooth &amp; devices &rarr; Mouse &rarr; Additional mouse settings &rarr; the <strong>Buttons</strong> tab. On <strong>macOS</strong>: System Settings &rarr; Mouse &rarr; Double-Click Speed. Move the slider, then go and click something once.</p>
+    <figure class="figure is-image">
+      <img src="/images/double-click-test-clean.webp" width="1600" height="673" loading="lazy" decoding="async"
+           alt="The double-click test showing 11 total clicks, 0 misfires, and a click log listing gaps of 439.9, 173.5, 336.2, 185.7, 363.9 and 189.1 milliseconds.">
+      <figcaption><b>What a healthy result looks like.</b> Eleven deliberate clicks, no misfires, and every gap between 173&nbsp;ms and 440&nbsp;ms &mdash; the range a hand actually produces. A worn switch shows up as gaps in the single or low double digits, sitting in the log next to normal ones like these.</figcaption>
+    </figure>
     <p>If nothing changes, that is the expected result, and it has told you something useful. That slider only controls how far apart two <em>intentional</em> clicks may be before the system stops treating them as a pair &mdash; roughly 100&nbsp;ms at the fastest end, 900&nbsp;ms at the slowest. A worn switch fires its second signal about 12&nbsp;ms after the first, which sits inside that window even on the fastest setting, so the slider has nothing to filter.</p>
     <p>What you&rsquo;re actually dealing with is the mouse&rsquo;s microswitch physically sending two electrical signals for one press. Run the <a href="/mouse-double-click-test">double-click test</a>: if it logs a second click within roughly 50&nbsp;ms of the first, that&rsquo;s far faster than any human can click on purpose, and it confirms the switch itself.</p>
 
