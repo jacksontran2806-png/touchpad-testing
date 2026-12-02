@@ -1737,3 +1737,41 @@ button.swatch:focus-visible { outline: 2px solid var(--accent); outline-offset: 
   .figure svg .d-sub { font-size: 13px; }
   .figure svg .d-mono { font-size: 12.5px; }
 }
+
+/* ---------------------------------------------------------------------------
+   Quick answer
+   A 2-3 sentence summary at the top of a guide, for readers who want the
+   conclusion before the steps. Visually quieter than .cta-box so it reads as
+   part of the article rather than as a button.
+   --------------------------------------------------------------------------- */
+
+.quick-answer {
+  margin: 0 0 var(--space-5);
+  padding: var(--space-4) var(--space-5);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  background: var(--surface-2);
+}
+
+.article .quick-answer p {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+.quick-answer strong:first-child {
+  font-family: var(--font-display);
+  color: var(--accent);
+}
+
+/* FAQ questions are real headings so they show up in the page outline and in
+   extracted answers, but they must look exactly like the bare <summary> they
+   replaced — hence the full reset rather than new type styling. <summary>
+   permits heading content, so this stays valid HTML. */
+.faq-item summary h3 {
+  display: inline;
+  margin: 0;
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+}

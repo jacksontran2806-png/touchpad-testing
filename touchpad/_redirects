@@ -9,3 +9,11 @@
 /blog/keyboard-key-not-working /blog/keyboard/keyboard-key-not-working 301
 /blog/mac-trackpad-not-working /blog/trackpad/mac-trackpad-not-working 301
 /blog/windows-touchpad-not-working /blog/trackpad/windows-touchpad-not-working 301
+
+# 2026-12-02: merged into mouse-double-clicking-fix to stop the two posts
+# competing for the same queries. All three forms are listed so an old link
+# lands in a single 301 — without the bare and .html rows, Cloudflare's
+# clean-URL handling 307s them first and the hop becomes 307 -> 301.
+/blog/mouse/mouse-double-clicking-single-click /blog/mouse/mouse-double-clicking-fix 301
+/blog/mouse/mouse-double-clicking-single-click/ /blog/mouse/mouse-double-clicking-fix 301
+/blog/mouse/mouse-double-clicking-single-click.html /blog/mouse/mouse-double-clicking-fix 301

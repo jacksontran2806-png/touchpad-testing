@@ -28,7 +28,6 @@ touchpad/
   js/app.js                           one file, every tool — each IIFE no-ops if its DOM isn't on the page
   blog/mouse/mouse-not-working.html
   blog/mouse/mouse-double-clicking-fix.html
-  blog/mouse/mouse-double-clicking-single-click.html
   blog/mouse/mouse-scroll-not-working.html
   blog/mouse/mouse-scrolling-wrong-direction.html
   blog/mouse/mouse-light-on-cursor-not-moving.html
