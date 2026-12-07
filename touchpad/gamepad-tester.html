@@ -126,14 +126,6 @@ gtag("consent", "default", {
         },
         {
           "@type": "Question",
-          "name": "Can I fix stick drift for free?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Often you can reduce it. Reconnect and recalibrate, raise the in-game deadzone, and clean around the stick with compressed air. If it keeps getting worse, check your warranty before opening the controller."
-          }
-        },
-        {
-          "@type": "Question",
           "name": "Why is there no vibration button?",
           "acceptedAnswer": {
             "@type": "Answer",
@@ -330,22 +322,8 @@ gtag("consent", "default", {
   </div>
 
   <div class="article">
-    <h2>How to check for stick drift in your browser</h2>
-    <p>Connect the controller and press any button so the page can see it. Then press <strong>Drift check</strong> and let go of both sticks for three seconds. The page reports how far each stick sat from dead centre. Under 0.05 is fine, 0.05 to 0.15 is minor drift, and 0.15 or more is likely drift. Those cutoffs are my own rough guide, not a standard, so judge them against what you see in games. A cursor or camera that creeps on its own is the real symptom.</p>
-
-    <h2>How to connect your controller</h2>
-    <ul>
-      <li><strong>Xbox.</strong> Use a USB cable, an Xbox Wireless Adapter, or Bluetooth. Newer Xbox controllers support Bluetooth; some older ones need the cable or the adapter.</li>
-      <li><strong>PlayStation (DualShock 4, DualSense).</strong> Use a USB cable, or pair over Bluetooth by holding the PS button and the Share or Create button together until the light bar flashes.</li>
-      <li><strong>Switch Pro Controller.</strong> Use a USB cable, or hold the small sync button on top to pair over Bluetooth. Support is patchier than for the other two. If the page doesn't see it, try the cable, or look at Steam's controller settings.</li>
-    </ul>
-    <p>The Gamepad API works in current Chrome, Edge, Firefox and Safari on a computer. If the page still can't see the controller after a button press, unplug it and reconnect it, and close other apps that might be holding it. Controller utilities and game launchers can do that. This page needs a secure (https) connection.</p>
-
-    <h2>What drift looks like in the test</h2>
-    <p>At rest, a healthy stick sits at 0.000 on both axes or very close to it. With drift, the dot rests off-centre, the readouts show steady non-zero numbers, and the drift check reports a larger offset. The test can only tell you how far off the stick is, not why. For the causes and the fixes in order, from recalibrating and raising the deadzone to cleaning, firmware and warranty, read the <a href="/blog/gaming/controller-stick-drift-fix">stick drift guide</a>.</p>
-
-    <h2>How to read the trigger and button results</h2>
-    <p>Triggers are analog, so each bar should rise smoothly from 0% to 100% as you squeeze and drop back to 0% on release. A trigger that rests above 0% can make a game think you're half-pressing it, and one that never reaches 100% may be worn. Buttons light up while held. Labels follow your controller: Xbox, PlayStation or Switch names, based on its ID string. A Switch Pro Controller swaps the A/B and X/Y positions, so the bottom face button shows as B. Pressing a stick in lights it on the drawing, and the sticks move as you push them. Extra buttons such as back paddles only show up if your controller and its software report them as separate buttons. Many controllers remap them to ordinary buttons instead, so they'll light those. If the controller doesn't use the standard layout, the page lists raw axis and button numbers instead. Those are positions, not names.</p>
+    <h2>What this tests</h2>
+    <p>The page reads your controller through the browser&rsquo;s Gamepad API and shows every button, both sticks, both triggers and vibration as you use them. Connect by USB or Bluetooth, then press any button so the browser can see it. For the stick drift check, press <strong>Drift check</strong> and let go of both sticks for three seconds. Under 0.05 is fine, 0.05 to 0.15 is minor and 0.15 or more is likely drift; those cutoffs are my own rough guide, not a standard. If the numbers are high, the <a href="/blog/gaming/controller-stick-drift-fix">stick drift guide</a> covers the causes and the fixes.</p>
 
     <h2>FAQ</h2>
     <div class="faq-accordion">
@@ -359,12 +337,6 @@ gtag("consent", "default", {
         <summary>How much stick drift is normal?</summary>
         <div class="faq-answer">
           <p>A tiny offset is normal, which is why games have deadzones. As a rough guide, under 0.05 is fine and 0.15 or more is likely a problem. Those numbers are this page's own rule of thumb, not an industry standard.</p>
-        </div>
-      </details>
-      <details class="faq-item">
-        <summary>Can I fix stick drift for free?</summary>
-        <div class="faq-answer">
-          <p>Often you can reduce it. Reconnect and recalibrate, raise the in-game deadzone, and clean around the stick with compressed air. If it keeps getting worse, check your warranty before opening the controller.</p>
         </div>
       </details>
       <details class="faq-item">
