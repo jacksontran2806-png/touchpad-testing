@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- HEAD_COMMON:START -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0e0f13">
+<meta property="og:site_name" content="Hardware Test Hub">
+<meta property="og:locale" content="en_US">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Fonts load without blocking first paint: fetched as a non-applying
+     print stylesheet, then switched to all once it arrives. The noscript
+     copy keeps them working with JS disabled. -->
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=IBM+Plex+Mono:wght@500;600&display=swap" media="print" onload="this.media='all';this.onload=null">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=IBM+Plex+Mono:wght@500;600&display=swap"></noscript>
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/css/style.css?v=076b0ad7">
+<!-- HEAD_COMMON:END -->
+<title>Controller Stick Drift: How to Confirm It and Fix It</title>
+<meta name="description" content="Controller stick drift, confirmed in 3 seconds and fixed in order: recalibrate, raise the deadzone, clean, update firmware, then warranty or repair.">
+<link rel="canonical" href="https://hardwaretesthub.net/blog/gaming/controller-stick-drift-fix">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://hardwaretesthub.net/blog/gaming/controller-stick-drift-fix">
+<meta property="og:title" content="Controller Stick Drift: How to Confirm It and Fix It">
+<meta property="og:description" content="Controller stick drift, confirmed in 3 seconds and fixed in order: recalibrate, raise the deadzone, clean, update firmware, then warranty or repair.">
+<meta property="og:image" content="https://hardwaretesthub.net/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<!-- ADSENSE:START -->
+<meta name="google-adsense-account" content="ca-pub-1082746041497676">
+<!-- Google Consent Mode v2 defaults. Must run BEFORE the adsbygoogle tag
+     below, so ads and measurement start in the denied state and only move to
+     granted if the visitor accepts in the cookie banner (js/app.js). -->
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag() { dataLayer.push(arguments); }
+gtag("consent", "default", {
+  ad_storage: "denied",
+  ad_user_data: "denied",
+  ad_personalization: "denied",
+  analytics_storage: "denied",
+  wait_for_update: 500
+});
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1082746041497676" crossorigin="anonymous"></script>
+<!-- ADSENSE:END -->
+<!-- SCHEMA:START -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://hardwaretesthub.net/blog/gaming/controller-stick-drift-fix#article",
+      "headline": "Controller Stick Drift: How to Confirm It and Fix It",
+      "name": "Controller Stick Drift: How to Confirm It and Fix It",
+      "description": "Controller stick drift, confirmed in 3 seconds and fixed in order: recalibrate, raise the deadzone, clean, update firmware, then warranty or repair.",
+      "url": "https://hardwaretesthub.net/blog/gaming/controller-stick-drift-fix",
+      "mainEntityOfPage": "https://hardwaretesthub.net/blog/gaming/controller-stick-drift-fix",
+      "datePublished": "2026-12-07",
+      "dateModified": "2026-12-07",
+      "image": "https://hardwaretesthub.net/og-image.png",
+      "author": {
+        "@id": "https://hardwaretesthub.net/#person"
+      },
+      "publisher": {
+        "@id": "https://hardwaretesthub.net/#organization"
+      },
+      "isPartOf": {
+        "@id": "https://hardwaretesthub.net/#website"
+      },
+      "inLanguage": "en-US"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://hardwaretesthub.net/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Guides",
+          "item": "https://hardwaretesthub.net/#guides"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Controller Stick Drift: How to Confirm It and Fix It",
+          "item": "https://hardwaretesthub.net/blog/gaming/controller-stick-drift-fix"
+        }
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://hardwaretesthub.net/#person",
+      "name": "Jackson Tran",
+      "url": "https://hardwaretesthub.net/about",
+      "mainEntityOfPage": {
+        "@id": "https://hardwaretesthub.net/about#webpage"
+      },
+      "alternateName": "Tran Ha Lam",
+      "jobTitle": "Developer, Hardware Test Hub",
+      "description": "Jackson Tran is an IT student at Queensland University of Technology and the developer behind Hardware Test Hub, including the browser-based mouse, keyboard, trackpad and display testers the site runs on. These guides come out of the same work — tracing why an input device misbehaves, from switch bounce and polling gaps to driver and accessibility settings.",
+      "email": "em.sun2019@gmail.com",
+      "sameAs": [
+        "https://github.com/jacksontran2806-png"
+      ],
+      "affiliation": {
+        "@type": "EducationalOrganization",
+        "name": "Queensland University of Technology",
+        "url": "https://www.qut.edu.au/"
+      },
+      "knowsAbout": [
+        "Computer keyboards",
+        "Computer mice",
+        "Trackpads",
+        "Input device troubleshooting",
+        "Mechanical keyboard switches"
+      ],
+      "worksFor": {
+        "@id": "https://hardwaretesthub.net/#organization"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://hardwaretesthub.net/blog/gaming/controller-stick-drift-fix#faq",
+      "isPartOf": {
+        "@id": "https://hardwaretesthub.net/blog/gaming/controller-stick-drift-fix#article"
+      },
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is a little stick drift normal?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A tiny offset is normal, which is why games ship with deadzones. It counts as drift when it is large enough to move a camera or cursor on its own. The gamepad tester’s rough guide is under 0.05 fine, 0.15 or more likely a problem, and those numbers are its own rule of thumb, not a standard."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does recalibrating fix stick drift?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sometimes it re-centres a stick that settled badly, and it costs nothing, so try it first. It cannot repair a worn sensor, so if the offset comes back after a restart, move on to the deadzone, cleaning and warranty steps."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can cleaning fix stick drift?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "If the cause is dust or grime around the base, yes. Compressed air and a little isopropyl alcohol on a swab are the usual approach. If the stick is worn out, cleaning will not help, and the drift check will still show the same offset afterwards."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is raising the deadzone a real fix?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It hides drift rather than repairing it. The controller still reports the offset, and the game ignores it. You lose a little precision near the centre, so keep the deadzone only as large as it needs to be."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does my controller drift in one game but not another?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Games set their own deadzones. A game with a very small one shows a small offset that a more forgiving game hides. If the gamepad tester shows a steady offset, the controller is drifting everywhere, and some games just cover it better."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- SCHEMA:END -->
+</head>
+<body>
+
+<!-- HEADER:START -->
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="/"><span class="dot"></span>Hardware Test Hub</a>
+    <input type="checkbox" id="nav-toggle" class="nav-toggle-input">
+    <label for="nav-toggle" class="nav-toggle" aria-label="Menu">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+    </label>
+    <nav class="site-nav">
+      <a href="/#mouse">Mouse</a>
+      <a href="/#keyboard-tools">Keyboard</a>
+      <a href="/#gaming">Gaming</a>
+      <a href="/#guides">Guides</a>
+      <a href="/about">About</a>
+      <!-- LANG_SWITCH:START -->
+      <div class="lang-switch">
+        <a href="/blog/gaming/controller-stick-drift-fix" hreflang="en" lang="en" title="English" aria-current="true">EN</a>
+        <a href="/es" hreflang="es" lang="es" title="Español">ES</a>
+        <a href="/de" hreflang="de" lang="de" title="Deutsch">DE</a>
+      </div>
+      <!-- LANG_SWITCH:END -->
+    </nav>
+  </div>
+</header>
+<!-- HEADER:END -->
+
+<main>
+  <article class="article">
+    <div class="kicker">Troubleshooting</div>
+    <h1>Controller Stick Drift: How to Confirm It and Fix It</h1>
+    <div class="meta">Updated December 2026 &middot; 6 min read</div>
+
+    <div class="quick-answer">
+      <p><strong>Quick answer:</strong> Stick drift means a stick reports movement while you are not touching it, so a camera turns or a cursor creeps by itself. Wear inside the stick and dust around its base are the usual causes. Confirm it first, then work down this list: recalibrate, raise the in-game deadzone, clean around the stick, update the firmware, and only then look at warranty, repair or replacement. The first two cost nothing and often hide the problem completely.</p>
+    </div>
+
+    <p>A character that walks on its own, a camera that slowly spins in a menu, a cursor that slides across the screen the moment you pick the controller up. Before you blame the game, check whether the controller itself is reporting movement.</p>
+
+    <div class="cta-box">
+      <p>Let go of both sticks and measure the offset.</p>
+      <a class="btn" href="/gamepad-tester">Run the gamepad tester &rarr;</a>
+    </div>
+
+    <h2>1. Confirm it&rsquo;s the controller, not the game</h2>
+    <p>Open the <a href="/gamepad-tester">gamepad tester</a>, connect the controller, press any button so the browser can see it, then run the drift check and keep your hands off both sticks for three seconds. The page reports how far each stick sat from dead centre. As a rough guide, under 0.05 is fine, 0.05 to 0.15 is minor, and 0.15 or more is likely drift. Those cutoffs are the site&rsquo;s own rule of thumb, not an industry standard, so judge them against what you see in games.</p>
+    <p>If the tester shows both sticks sitting near zero but a game still creeps, the controller is probably fine. Look at that game&rsquo;s own deadzone and input settings, and at any remapping layer such as Steam Input. If the tester shows a steady offset on one stick, the controller is reporting it before any game gets involved. A reading above 0.5 usually means the stick was being held, so run the check again with it fully released.</p>
+
+    <h2>2. Reconnect and recalibrate</h2>
+    <p>Unplug the controller or turn it off, wait a few seconds, and connect it again. A stick that was calibrated against a bad resting position at connection can settle correctly on a fresh start. Then re-run the drift check.</p>
+    <p>For calibration itself, Windows has a legacy &ldquo;Set up USB game controllers&rdquo; panel (search for it in the Start menu), with a Calibrate button under the controller&rsquo;s properties. It was built for older controllers, and many modern pads, Xbox ones in particular, may offer little or nothing there. Steam&rsquo;s controller settings have calibration and deadzone options for many pads and are usually the better place to look. Be realistic about what this does: recalibrating can re-centre a stick, but it cannot repair a worn part.</p>
+
+    <h2>3. Raise the deadzone</h2>
+    <p>A deadzone is a small area around the centre of the stick that the game ignores. Games set their own, and the ones that use a very small one are the ones where drift shows first. If the tester reports an offset of 0.08, a deadzone a little above 8% is enough to hide it.</p>
+    <p>Set it in the game if the option exists, or in Steam&rsquo;s controller settings for every game at once. The cost is some fine control near the centre, because small pushes below the deadzone stop registering. Keep it as small as hides the drift. This is a workaround, not a repair, but it can keep a controller usable for a long time.</p>
+
+    <h2>4. Clean around the stick</h2>
+    <p>Dust and grime around the base can stop a stick springing back to centre. Switch the controller off and unplug it. Use short bursts of compressed air around the base while you rotate the stick through its full circle. If there is sticky residue, put a little isopropyl alcohol (90% or higher) on a cotton swab, run it around the base, rotate the stick, and let everything dry fully before use. Never pour liquid in, and do not open the case unless you accept that it may void the warranty.</p>
+    <p>Cleaning helps when the cause is dirt. It does nothing for a stick that has simply worn out, which is why it sits fourth, not first.</p>
+
+    <h2>5. Update the firmware</h2>
+    <p>Use the maker&rsquo;s own tool: the Xbox Accessories app for Xbox controllers, and the support site or app for other brands. Firmware seldom cures physical drift, but it is quick, free and occasionally changes how a controller calibrates itself, so it is worth a few minutes.</p>
+
+    <h2>6. Warranty, repair or replace</h2>
+    <p>Check the warranty before you open anything. Some makers have run free repair programmes for known drift problems in the past, so search your controller&rsquo;s name plus &ldquo;drift repair&rdquo; before paying for anything. Policies differ by maker and region, and I cannot tell you what covers yours.</p>
+    <p>If you are comfortable with a soldering iron, replacement stick modules exist for many controllers, and a few, such as Sony&rsquo;s DualSense Edge, are designed with replaceable stick modules. If you would rather not repair it, replace the controller. Controllers advertised with Hall effect sticks measure stick position with magnets rather than a part that rubs on a track, so they are less prone to this kind of wear. Less prone is not immune, so treat that as a reason to look, not a guarantee.</p>
+
+    <h2>Why drift happens</h2>
+    <p>Each stick sits on sensors that measure how far it is pushed on two axes. In many controllers, those sensors have a part that rubs on a track, and that contact wears over time. As it wears, the reading at rest shifts away from the true centre, and the controller reports a small constant push. Dust and grime add friction and can keep the stick from returning all the way to its centre. A weakened spring or worn stick base can do the same.</p>
+    <p>That is why the tester can only tell you how far off the stick is, not which of these is responsible. The cheap, reversible fixes come first for that reason.</p>
+
+    <div class="cta-box">
+      <p>Tried a fix? Check that the offset is actually smaller.</p>
+      <a class="btn" href="/gamepad-tester">Re-run the drift check &rarr;</a>
+    </div>
+
+    <h2>FAQ</h2>
+
+    <div class="faq-accordion">
+      <details class="faq-item">
+        <summary><h3>Is a little stick drift normal?</h3></summary>
+        <div class="faq-answer">
+          <p>A tiny offset is normal, which is why games ship with deadzones. It counts as drift when it is large enough to move a camera or cursor on its own. The gamepad tester&rsquo;s rough guide is under 0.05 fine, 0.15 or more likely a problem, and those numbers are its own rule of thumb, not a standard.</p>
+        </div>
+      </details>
+      <details class="faq-item">
+        <summary><h3>Does recalibrating fix stick drift?</h3></summary>
+        <div class="faq-answer">
+          <p>Sometimes it re-centres a stick that settled badly, and it costs nothing, so try it first. It cannot repair a worn sensor, so if the offset comes back after a restart, move on to the deadzone, cleaning and warranty steps.</p>
+        </div>
+      </details>
+      <details class="faq-item">
+        <summary><h3>Can cleaning fix stick drift?</h3></summary>
+        <div class="faq-answer">
+          <p>If the cause is dust or grime around the base, yes. Compressed air and a little isopropyl alcohol on a swab are the usual approach. If the stick is worn out, cleaning will not help, and the drift check will still show the same offset afterwards.</p>
+        </div>
+      </details>
+      <details class="faq-item">
+        <summary><h3>Is raising the deadzone a real fix?</h3></summary>
+        <div class="faq-answer">
+          <p>It hides drift rather than repairing it. The controller still reports the offset, and the game ignores it. You lose a little precision near the centre, so keep the deadzone only as large as it needs to be.</p>
+        </div>
+      </details>
+      <details class="faq-item">
+        <summary><h3>Why does my controller drift in one game but not another?</h3></summary>
+        <div class="faq-answer">
+          <p>Games set their own deadzones. A game with a very small one shows a small offset that a more forgiving game hides. If the gamepad tester shows a steady offset, the controller is drifting everywhere, and some games just cover it better.</p>
+        </div>
+      </details>
+    </div>
+
+    <!-- AUTHOR_BIO:START -->
+<aside class="author-box">
+  <div class="author-box-head">
+    <span class="author-avatar" aria-hidden="true">JT</span>
+    <div>
+      <p class="author-name">Written by <span>Jackson Tran</span></p>
+      <p class="author-role">Developer, Hardware Test Hub</p>
+    </div>
+  </div>
+  <p class="author-bio">Jackson Tran is an IT student at Queensland University of Technology and the developer behind Hardware Test Hub, including the browser-based mouse, keyboard, trackpad and display testers the site runs on. These guides come out of the same work — tracing why an input device misbehaves, from switch bounce and polling gaps to driver and accessibility settings.</p>
+  <p class="author-links"><a href="/about">More about the author</a> &middot; <a href="/contact">Contact</a> &middot; <a href="https://github.com/jacksontran2806-png" rel="me noopener" target="_blank">github.com</a></p>
+</aside>
+<!-- AUTHOR_BIO:END -->
+  </article>
+
+  <section class="help-section">
+    <h2>Related tools</h2>
+    <div class="help-cards">
+      <a class="help-card" href="/gamepad-tester">
+        <h3>Gamepad Tester</h3>
+        <p>Measure the drift, then check every button.</p>
+      </a>
+      <a class="help-card" href="/reaction-time-test">
+        <h3>Reaction Time Test</h3>
+        <p>See how fast you really react.</p>
+      </a>
+      <a class="help-card" href="/cps-test">
+        <h3>CPS Test</h3>
+        <p>Time your clicks per second.</p>
+      </a>
+    </div>
+  </section>
+</main>
+
+<!-- FOOTER:START -->
+<footer class="site-footer">
+  <div>
+    <a href="/">Home</a>
+    <a href="/#mouse">Mouse</a>
+    <a href="/#keyboard-tools">Keyboard</a>
+    <a href="/#gaming">Gaming</a>
+    <a href="/screen-test">Screen Test</a>
+    <a href="/#guides">Guides</a>
+    <a href="/about">About</a>
+    <a href="/contact">Contact</a>
+    <a href="/sitemap">Sitemap</a>
+    <a href="/privacy-policy">Privacy Policy</a>
+    <a href="/cookies-policy">Cookies</a>
+    <a href="/terms-and-conditions">Terms</a>
+    <a href="/disclaimer">Disclaimer</a>
+  </div>
+  <div style="margin-top:8px;">&copy; <span id="year"></span> Hardware Test Hub</div>
+</footer>
+
+<div class="cookie-banner" id="cookie-banner" role="dialog" aria-live="polite" aria-label="Cookie consent" hidden>
+  <p>We use cookies for basic traffic measurement and to serve ads through Google AdSense. The tests themselves run in your browser and send nothing anywhere. See our <a href="/cookies-policy">Cookies Policy</a>.</p>
+  <div class="cookie-actions">
+    <button type="button" class="btn btn-secondary" id="cookie-decline">Decline</button>
+    <button type="button" class="btn" id="cookie-accept">Accept</button>
+  </div>
+</div>
+<!-- FOOTER:END -->
+
+<script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+<script src="/js/app.js?v=38c17842"></script>
+</body>
+</html>

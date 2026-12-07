@@ -20,17 +20,17 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/css/style.css?v=076b0ad7">
 <!-- HEAD_COMMON:END -->
-<title>Gamepad Tester — Check Controller Stick Drift Online</title>
-<meta name="description" content="Free online gamepad tester for Xbox, PlayStation and Switch controllers. Check stick drift, triggers, buttons and vibration right in your browser.">
+<title>Gamepad Tester — Test Buttons, Sticks & Vibration Online</title>
+<meta name="description" content="Free online gamepad tester for Xbox, PlayStation and Switch controllers. Test buttons, sticks, triggers and vibration live in your browser.">
 <link rel="canonical" href="https://hardwaretesthub.net/gamepad-tester">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://hardwaretesthub.net/gamepad-tester">
-<meta property="og:title" content="Gamepad Tester — Check Controller Stick Drift Online">
-<meta property="og:description" content="Free online gamepad tester for Xbox, PlayStation and Switch controllers. Check stick drift, triggers, buttons and vibration right in your browser.">
+<meta property="og:title" content="Gamepad Tester — Test Buttons, Sticks & Vibration Online">
+<meta property="og:description" content="Free online gamepad tester for Xbox, PlayStation and Switch controllers. Test buttons, sticks, triggers and vibration live in your browser.">
 <meta property="og:image" content="https://hardwaretesthub.net/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Gamepad Tester — Check Controller Stick Drift Online">
-<meta name="twitter:description" content="Free online gamepad tester for Xbox, PlayStation and Switch controllers. Check stick drift, triggers, buttons and vibration right in your browser.">
+<meta name="twitter:title" content="Gamepad Tester — Test Buttons, Sticks & Vibration Online">
+<meta name="twitter:description" content="Free online gamepad tester for Xbox, PlayStation and Switch controllers. Test buttons, sticks, triggers and vibration live in your browser.">
 <meta name="twitter:image" content="https://hardwaretesthub.net/og-image.png">
 <!-- ADSENSE:START -->
 <meta name="google-adsense-account" content="ca-pub-1082746041497676">
@@ -59,7 +59,7 @@ gtag("consent", "default", {
       "@type": "WebApplication",
       "@id": "https://hardwaretesthub.net/gamepad-tester#app",
       "name": "Gamepad Tester",
-      "description": "Free online gamepad tester for Xbox, PlayStation and Switch controllers. Check stick drift, triggers, buttons and vibration right in your browser.",
+      "description": "Free online gamepad tester for Xbox, PlayStation and Switch controllers. Test buttons, sticks, triggers and vibration live in your browser.",
       "url": "https://hardwaretesthub.net/gamepad-tester",
       "applicationCategory": "UtilitiesApplication",
       "operatingSystem": "Windows, macOS, Linux, Android, iOS",
@@ -341,17 +341,8 @@ gtag("consent", "default", {
     </ul>
     <p>The Gamepad API works in current Chrome, Edge, Firefox and Safari on a computer. If the page still can't see the controller after a button press, unplug it and reconnect it, and close other apps that might be holding it. Controller utilities and game launchers can do that. This page needs a secure (https) connection.</p>
 
-    <h2>What drift looks like in the test, and what causes it</h2>
-    <p>At rest, a healthy stick sits at 0.000 on both axes or very close to it. With drift, the dot rests off-centre, the readouts show steady non-zero numbers, and the drift check reports a larger offset. Drift is usually wear inside the stick, dust or debris around its base, or a calibration that has wandered. The test can't tell which. It only tells you how far off the stick is.</p>
-
-    <h2>How to fix drift, easiest first</h2>
-    <ol>
-      <li><strong>Restart and recalibrate.</strong> Unplug the controller, reconnect it, and run the check again. Windows has a calibration option in its game controller settings, and Steam has one for supported pads.</li>
-      <li><strong>Raise the deadzone in the game.</strong> The drift check tells you roughly how large a deadzone would hide your offset. It costs a little precision near centre, but it's free and safe.</li>
-      <li><strong>Clean around the stick.</strong> Blow compressed air around the base while rotating the stick through its full circle. Dust is a common cause of a stick that doesn't return to centre.</li>
-      <li><strong>Update the firmware.</strong> Use the maker's own app, such as the Xbox Accessories app for Xbox controllers.</li>
-      <li><strong>Warranty, repair or replace.</strong> If it still drifts, check whether the controller is under warranty before anything else. Opening the case can void it. Replacement stick modules exist for people who are comfortable repairing electronics, but a warranty claim or a new controller is the safer route.</li>
-    </ol>
+    <h2>What drift looks like in the test</h2>
+    <p>At rest, a healthy stick sits at 0.000 on both axes or very close to it. With drift, the dot rests off-centre, the readouts show steady non-zero numbers, and the drift check reports a larger offset. The test can only tell you how far off the stick is, not why. For the causes and the fixes in order, from recalibrating and raising the deadzone to cleaning, firmware and warranty, read the <a href="/blog/gaming/controller-stick-drift-fix">stick drift guide</a>.</p>
 
     <h2>How to read the trigger and button results</h2>
     <p>Triggers are analog, so each bar should rise smoothly from 0% to 100% as you squeeze and drop back to 0% on release. A trigger that rests above 0% can make a game think you're half-pressing it, and one that never reaches 100% may be worn. Buttons light up while held. Labels follow your controller: Xbox, PlayStation or Switch names, based on its ID string. A Switch Pro Controller swaps the A/B and X/Y positions, so the bottom face button shows as B. Pressing a stick in lights it on the drawing, and the sticks move as you push them. Extra buttons such as back paddles only show up if your controller and its software report them as separate buttons. Many controllers remap them to ordinary buttons instead, so they'll light those. If the controller doesn't use the standard layout, the page lists raw axis and button numbers instead. Those are positions, not names.</p>
@@ -394,6 +385,10 @@ gtag("consent", "default", {
   <section class="help-section">
     <h2>Related tools</h2>
     <div class="help-cards">
+      <a class="help-card" href="/blog/gaming/controller-stick-drift-fix">
+        <h3>Controller stick drift</h3>
+        <p>What the numbers mean and how to fix a drifting stick.</p>
+      </a>
       <a class="help-card" href="/reaction-time-test">
         <h3>Reaction Time Test</h3>
         <p>Click the instant you see the color change.</p>
