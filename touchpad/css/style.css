@@ -2030,15 +2030,15 @@ button.gp-btn:disabled { opacity: 0.5; cursor: default; }
 .ck-list input:checked + span { color: var(--text-dim); text-decoration: line-through; }
 .ck-list input:focus-visible, .ck-actions .btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 @media print {
-  body { background: #fff; }
-  .site-header, .site-footer, .cookie-banner, .help-section, .cta-box, .ck-actions, .adsbygoogle, ins, iframe { display: none !important; }
-  .article > *:not(.print-area) { display: none !important; }
-  .article { max-width: none; padding: 0; }
-  .print-area { border: 0; padding: 0; margin: 0; background: #fff; }
-  .print-area h2 { font-size: 1.3rem; }
-  .ck-groups { display: block; column-count: 2; column-gap: 28px; }
-  .ck-group { break-inside: avoid; margin-bottom: 14px; }
-  .ck-list input { -webkit-appearance: none; appearance: none; border: 1.5px solid #000; border-radius: 3px; background: #fff; }
-  .ck-list input:checked + span { text-decoration: none; color: #000; }
-  .ck-intro { color: #000; }
+  .print-checklist { background: #fff; }
+  .print-checklist .site-header, .print-checklist .site-footer, .print-checklist .cookie-banner, .print-checklist .help-section, .print-checklist .cta-box, .print-checklist .ck-actions, .print-checklist .adsbygoogle, .print-checklist ins, .print-checklist iframe { display: none !important; }
+  .print-checklist .article > *:not(.print-area) { display: none !important; }
+  .print-checklist .article { max-width: none; padding: 0; }
+  .print-checklist .print-area { border: 0; padding: 0; margin: 0; background: #fff; }
+  .print-checklist .print-area h2 { font-size: 1.3rem; }
+  .print-checklist .ck-groups { display: block; column-count: 2; column-gap: 28px; }
+  .print-checklist .ck-group { break-inside: avoid; margin-bottom: 14px; }
+  .print-checklist .ck-list input { -webkit-appearance: none; appearance: none; border: 1.5px solid #000; border-radius: 3px; background: #fff; }
+  .print-checklist .ck-list input:checked + span { text-decoration: none; color: #000; }
+  .print-checklist .ck-intro { color: #000; }
 }
