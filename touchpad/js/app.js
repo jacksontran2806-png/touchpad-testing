@@ -1222,6 +1222,12 @@
     const svg = el("gp-svg");
     const parts = $$("[data-btn]", svg);
     const labelEls = $$("[data-label]", svg);
+    const CAP_TRAVEL = 17; // well radius 38 minus cap radius 19, with a little slack
+    function moveCap(g, x, y) {
+      if (!g) return;
+      const m = Math.sqrt(x * x + y * y), k = m > 1 ? 1 / m : 1;
+      g.setAttribute("transform", "translate(" + (x * k * CAP_TRAVEL).toFixed(2) + " " + (y * k * CAP_TRAVEL).toFixed(2) + ")");
+    }
     const stickEls = {};
     $$("[data-stick]", svg).forEach(function (g) { stickEls[g.getAttribute("data-stick")] = g; });
 
@@ -1541,8 +1547,11 @@
         const xyL = GM.fmtAxis(lx) + ", " + GM.fmtAxis(ly), xyR = GM.fmtAxis(rx) + ", " + GM.fmtAxis(ry);
         el("gp-lxy").textContent = xyL; el("gp-rxy").textContent = xyR;
         el("gp-v-ls").textContent = xyL; el("gp-v-rs").textContent = xyR;
-        if (stickEls.l) stickEls.l.setAttribute("transform", "translate(" + (lx * 12).toFixed(1) + " " + (ly * 12).toFixed(1) + ")");
-        if (stickEls.r) stickEls.r.setAttribute("transform", "translate(" + (rx * 12).toFixed(1) + " " + (ry * 12).toFixed(1) + ")");
+        // The drawn cap follows the raw reading every frame, no smoothing.
+        // Square-gated pads report corners beyond 1, so the vector is capped
+        // at the rim to keep the cap inside its well.
+        moveCap(stickEls.l, lx, ly);
+        moveCap(stickEls.r, rx, ry);
 
         for (let i = 0; i < parts.length; i++) {
           const idx = Number(parts[i].getAttribute("data-btn")), b = pad.buttons[idx];
