@@ -254,6 +254,17 @@ gtag("consent", "default", {
     <p>Each stick sits on sensors that measure how far it is pushed on two axes. In many controllers, those sensors have a part that rubs on a track, and that contact wears over time. As it wears, the reading at rest shifts away from the true centre, and the controller reports a small constant push. Dust and grime add friction and can keep the stick from returning all the way to its centre. A weakened spring or worn stick base can do the same.</p>
     <p>That is why the tester can only tell you how far off the stick is, not which of these is responsible. The cheap, reversible fixes come first for that reason.</p>
 
+    <h2>Connecting your controller to the tester</h2>
+    <ul>
+      <li><strong>Xbox.</strong> Use a USB cable, an Xbox Wireless Adapter, or Bluetooth. Newer Xbox controllers support Bluetooth; some older ones need the cable or the adapter.</li>
+      <li><strong>PlayStation (DualShock 4, DualSense).</strong> Use a USB cable, or pair over Bluetooth by holding the PS button and the Share or Create button together until the light bar flashes.</li>
+      <li><strong>Switch Pro Controller.</strong> Use a USB cable, or hold the small sync button on top to pair over Bluetooth. Support is patchier than for the other two, so if the page does not see it, try the cable or look at Steam&rsquo;s controller settings.</li>
+    </ul>
+    <p>The Gamepad API works in current Chrome, Edge, Firefox and Safari on a computer. If the page still cannot see the controller after a button press, unplug it and reconnect it, and close other apps that might be holding it, such as controller utilities and game launchers. The tester needs a secure (https) connection.</p>
+
+    <h2>Reading the trigger and button results</h2>
+    <p>Triggers are analog, so each bar should rise smoothly from 0% to 100% as you squeeze and drop back to 0% on release. A trigger that rests above 0% can make a game think you are half-pressing it, and one that never reaches 100% may be worn. Buttons light up while held, with Xbox, PlayStation or Switch names based on the controller&rsquo;s ID string. A Switch Pro Controller swaps the A/B and X/Y positions, so the bottom face button shows as B. Extra buttons such as back paddles only show up if the controller and its software report them as separate buttons; many remap them to ordinary buttons instead. If the controller does not use the standard layout, the page lists raw axis and button numbers, which are positions, not names.</p>
+
     <div class="cta-box">
       <p>Tried a fix? Check that the offset is actually smaller.</p>
       <a class="btn" href="/gamepad-tester">Re-run the drift check &rarr;</a>
