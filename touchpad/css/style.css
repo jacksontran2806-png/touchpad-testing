@@ -1965,7 +1965,8 @@ button.gp-btn:disabled { opacity: 0.5; cursor: default; }
 .gp-svg .gp-well { fill: #fff; stroke: #cfdcec; stroke-width: 3; }
 .gp-svg .gp-home { fill: #fff; stroke: #aab6c9; stroke-width: 1.5; }
 .gp-svg .gp-part.is-down .gp-home { fill: var(--accent); stroke: var(--accent); }
-.gp-svg .gp-t-face { font-size: 9px; fill: #111827; }
+.gp-svg .gp-txt { fill: #111827; font: 600 9px var(--font-mono); text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+.gp-svg .gp-t-face { font-size: 9px; }
 .gp-svg .gp-fill { fill: var(--accent); stroke: none; transform-box: fill-box; transform-origin: bottom; transform: scaleY(0); opacity: 0.85; pointer-events: none; }
 .gp-svg .gp-part.is-down .gp-shape { fill: var(--accent); stroke: var(--accent); }
 .gp-svg .gp-part.is-down .gp-txt { fill: #fff; }
