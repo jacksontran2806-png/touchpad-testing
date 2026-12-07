@@ -214,6 +214,7 @@ const ASSET_VERSIONS = [
   { url: "/css/style.css", hash: assetHash("css/style.css") },
   { url: "/js/app.js", hash: assetHash("js/app.js") },
   { url: "/js/polling-math.js", hash: assetHash("js/polling-math.js") },
+  { url: "/js/gamepad-math.js", hash: assetHash("js/gamepad-math.js") },
 ].filter((a) => a.hash);
 
 function applyAssetVersions(html) {

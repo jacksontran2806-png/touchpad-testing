@@ -174,6 +174,7 @@ module.exports = {
     "de/about.html": "2026-10-04",
     "de/contact.html": "2026-10-04",
     "mouse-polling-rate-test.html": "2026-12-07",
+    "gamepad-tester.html": "2026-12-07",
     "screen-test.html": "2026-10-04",
     "es/screen-test.html": "2026-10-04",
     "de/screen-test.html": "2026-10-04",
@@ -238,6 +239,7 @@ module.exports = {
     "keyboard-ghosting-test.html": { section: "Keyboard" },
     "cps-test.html": { section: "Gaming" },
     "reaction-time-test.html": { section: "Gaming" },
+    "gamepad-tester.html": { section: "Gaming" },
     "screen-test.html": { section: "Display" },
   },
 
@@ -252,6 +254,7 @@ module.exports = {
     "keyboard-ghosting-test",
     "cps-test",
     "reaction-time-test",
+    "gamepad-tester",
     "screen-test",
   ],
 }

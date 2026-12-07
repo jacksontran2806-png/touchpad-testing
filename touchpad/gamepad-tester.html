@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- HEAD_COMMON:START -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0e0f13">
+<meta property="og:site_name" content="Hardware Test Hub">
+<meta property="og:locale" content="en_US">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Fonts load without blocking first paint: fetched as a non-applying
+     print stylesheet, then switched to all once it arrives. The noscript
+     copy keeps them working with JS disabled. -->
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=IBM+Plex+Mono:wght@500;600&display=swap" media="print" onload="this.media='all';this.onload=null">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=IBM+Plex+Mono:wght@500;600&display=swap"></noscript>
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/css/style.css?v=076b0ad7">
+<!-- HEAD_COMMON:END -->
+<title>Gamepad Tester — Check Controller Stick Drift Online</title>
+<meta name="description" content="Free online gamepad tester for Xbox, PlayStation and Switch controllers. Check stick drift, triggers, buttons and vibration right in your browser.">
+<link rel="canonical" href="https://hardwaretesthub.net/gamepad-tester">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://hardwaretesthub.net/gamepad-tester">
+<meta property="og:title" content="Gamepad Tester — Check Controller Stick Drift Online">
+<meta property="og:description" content="Free online gamepad tester for Xbox, PlayStation and Switch controllers. Check stick drift, triggers, buttons and vibration right in your browser.">
+<meta property="og:image" content="https://hardwaretesthub.net/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Gamepad Tester — Check Controller Stick Drift Online">
+<meta name="twitter:description" content="Free online gamepad tester for Xbox, PlayStation and Switch controllers. Check stick drift, triggers, buttons and vibration right in your browser.">
+<meta name="twitter:image" content="https://hardwaretesthub.net/og-image.png">
+<!-- ADSENSE:START -->
+<meta name="google-adsense-account" content="ca-pub-1082746041497676">
+<!-- Google Consent Mode v2 defaults. Must run BEFORE the adsbygoogle tag
+     below, so ads and measurement start in the denied state and only move to
+     granted if the visitor accepts in the cookie banner (js/app.js). -->
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag() { dataLayer.push(arguments); }
+gtag("consent", "default", {
+  ad_storage: "denied",
+  ad_user_data: "denied",
+  ad_personalization: "denied",
+  analytics_storage: "denied",
+  wait_for_update: 500
+});
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1082746041497676" crossorigin="anonymous"></script>
+<!-- ADSENSE:END -->
+<!-- SCHEMA:START -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://hardwaretesthub.net/gamepad-tester#app",
+      "name": "Gamepad Tester",
+      "description": "Free online gamepad tester for Xbox, PlayStation and Switch controllers. Check stick drift, triggers, buttons and vibration right in your browser.",
+      "url": "https://hardwaretesthub.net/gamepad-tester",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Windows, macOS, Linux, Android, iOS",
+      "browserRequirements": "Requires JavaScript",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "publisher": {
+        "@id": "https://hardwaretesthub.net/#organization"
+      },
+      "isPartOf": {
+        "@id": "https://hardwaretesthub.net/#website"
+      },
+      "inLanguage": "en-US"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://hardwaretesthub.net/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Gaming",
+          "item": "https://hardwaretesthub.net/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Gamepad Tester",
+          "item": "https://hardwaretesthub.net/gamepad-tester"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://hardwaretesthub.net/gamepad-tester#faq",
+      "isPartOf": {
+        "@id": "https://hardwaretesthub.net/gamepad-tester#app"
+      },
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Why doesn't my controller show up?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Press a button on it first. Browsers don't expose a controller to a page until it's pressed. If it still doesn't appear, unplug and reconnect it, try another cable or USB port, close apps that may be using it, and make sure the page is open over https in an up-to-date browser."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How much stick drift is normal?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A tiny offset is normal, which is why games have deadzones. As a rough guide, under 0.05 is fine and 0.15 or more is likely a problem. Those numbers are this page's own rule of thumb, not an industry standard."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I fix stick drift for free?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Often you can reduce it. Reconnect and recalibrate, raise the in-game deadzone, and clean around the stick with compressed air. If it keeps getting worse, check your warranty before opening the controller."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why is there no vibration button?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The button only appears when your browser and controller both report vibration support. Not every browser exposes it, and some controllers can't be vibrated over every connection. Chrome and Edge are the most likely to offer it."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does this test send my controller data anywhere?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Everything runs in your browser, and nothing about your controller is uploaded."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- SCHEMA:END -->
+</head>
+<body>
+
+<!-- HEADER:START -->
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="/"><span class="dot"></span>Hardware Test Hub</a>
+    <input type="checkbox" id="nav-toggle" class="nav-toggle-input">
+    <label for="nav-toggle" class="nav-toggle" aria-label="Menu">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+    </label>
+    <nav class="site-nav">
+      <a href="/#mouse">Mouse</a>
+      <a href="/#keyboard-tools">Keyboard</a>
+      <a href="/#gaming">Gaming</a>
+      <a href="/#guides">Guides</a>
+      <a href="/about">About</a>
+      <!-- LANG_SWITCH:START -->
+      <div class="lang-switch">
+        <a href="/gamepad-tester" hreflang="en" lang="en" title="English" aria-current="true">EN</a>
+        <a href="/es" hreflang="es" lang="es" title="Español">ES</a>
+        <a href="/de" hreflang="de" lang="de" title="Deutsch">DE</a>
+      </div>
+      <!-- LANG_SWITCH:END -->
+    </nav>
+  </div>
+</header>
+<!-- HEADER:END -->
+
+<main>
+  <div class="tool-head">
+    <div class="kicker">Gaming</div>
+    <h1>Gamepad Tester</h1>
+    <p>Plug in or pair a controller, press any button, and check its sticks, triggers, buttons and vibration live. There's a three-second stick drift check built in.</p>
+  </div>
+
+  <div class="tool-wrap">
+    <div class="gp-dash" id="gp-dash">
+      <section class="gp-card gp-main" aria-label="Controller">
+        <header class="gp-head">
+          <span class="gp-ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12a4 4 0 0 1 3.9 4.9l-.8 3.5a2.4 2.4 0 0 1-4 1.2L15 15.5H9l-2.1 2.1a2.4 2.4 0 0 1-4-1.2l-.8-3.5A4 4 0 0 1 6 8z"></path><path d="M8 10.5v3M6.5 12h3"></path></svg></span>
+          <h2>Gamepad tester</h2>
+          <span class="gp-pill" id="gp-status">Not connected</span>
+        </header>
+        <div class="gp-slots">
+          <div class="gp-tabs" id="gp-tabs" role="group" aria-label="Controller slot"><button type="button" class="gp-tab" data-slot="0" aria-pressed="false">P1</button><button type="button" class="gp-tab" data-slot="1" aria-pressed="false">P2</button><button type="button" class="gp-tab" data-slot="2" aria-pressed="false">P3</button><button type="button" class="gp-tab" data-slot="3" aria-pressed="false">P4</button></div>
+          <span class="gp-hint" id="gp-hint">Press any button</span>
+          <button type="button" class="reset-btn" id="gp-reset">Reset</button>
+        </div>
+        <dl class="gp-info" id="gp-info" hidden>
+          <div><dt>ID</dt><dd id="gp-id">—</dd></div>
+          <div><dt>Mapping</dt><dd id="gp-mapping">—</dd></div>
+          <div><dt>Inputs</dt><dd id="gp-counts">—</dd></div>
+          <div><dt>Labels</dt><dd id="gp-layout">—</dd></div>
+        </dl>
+        <div class="gp-stage">
+          <svg class="gp-svg" id="gp-svg" viewBox="-150 -14 780 314" role="img" aria-labelledby="gp-svg-t">
+            <title id="gp-svg-t">Controller outline. Each button lights up while you hold it, the triggers fill as you squeeze, and the sticks move with your thumbs. Live values are listed beside the drawing and in the panels.</title>
+            <g class="gp-lead"><path d="M-2 16H86"></path><path d="M482 16H394"></path><path d="M-2 112H96"></path><path d="M482 178H330"></path></g>
+            <g class="gp-lbl"><text x="-146" y="10">LT · Left trigger</text><text x="-146" y="30" class="gp-val" id="gp-v-lt">—</text>
+              <text x="626" y="10" text-anchor="end">RT · Right trigger</text><text x="626" y="30" text-anchor="end" class="gp-val" id="gp-v-rt">—</text>
+              <text x="-146" y="106">Left stick</text><text x="-146" y="126" class="gp-val" id="gp-v-ls">—</text>
+              <text x="626" y="172" text-anchor="end">Right stick</text><text x="626" y="192" text-anchor="end" class="gp-val" id="gp-v-rs">—</text></g>
+            <g class="gp-part" data-btn="6"><rect class="gp-shape" x="86" y="2" width="76" height="28" rx="10"></rect><rect class="gp-fill" data-trig="6" x="86" y="2" width="76" height="28" rx="10"></rect><text class="gp-txt" x="124" y="17" data-label="6">LT</text></g>
+            <g class="gp-part" data-btn="7"><rect class="gp-shape" x="318" y="2" width="76" height="28" rx="10"></rect><rect class="gp-fill" data-trig="7" x="318" y="2" width="76" height="28" rx="10"></rect><text class="gp-txt" x="356" y="17" data-label="7">RT</text></g>
+            <g class="gp-part" data-btn="4"><rect class="gp-shape" x="68" y="36" width="110" height="20" rx="10"></rect><text class="gp-txt" x="123" y="47" data-label="4">LB</text></g>
+            <g class="gp-part" data-btn="5"><rect class="gp-shape" x="302" y="36" width="110" height="20" rx="10"></rect><text class="gp-txt" x="357" y="47" data-label="5">RB</text></g>
+            <path class="gp-body" d="M122 70 C165 56 315 56 358 70 C410 86 452 170 452 236 C452 272 421 286 395 275 C365 262 345 216 324 208 L156 208 C135 216 115 262 85 275 C59 286 28 272 28 236 C28 170 70 86 122 70 Z"></path>
+            <g class="gp-part" data-btn="16"><circle class="gp-shape" cx="240" cy="92" r="12"></circle><text class="gp-txt gp-t-sm" x="240" y="92" data-label="16">Home</text></g>
+            <g class="gp-part" data-btn="8"><circle class="gp-shape" cx="205" cy="112" r="8"></circle><text class="gp-txt gp-t-sm" x="205" y="130" data-label="8">View</text></g>
+            <g class="gp-part" data-btn="9"><circle class="gp-shape" cx="275" cy="112" r="8"></circle><text class="gp-txt gp-t-sm" x="275" y="130" data-label="9">Menu</text></g>
+            <g class="gp-part" data-btn="10"><circle class="gp-well" cx="125" cy="112" r="30"></circle><g data-stick="l"><circle class="gp-shape gp-cap" cx="125" cy="112" r="19"></circle><circle class="gp-cap-ring" cx="125" cy="112" r="10"></circle></g></g>
+            <g class="gp-part" data-btn="11"><circle class="gp-well" cx="300" cy="178" r="30"></circle><g data-stick="r"><circle class="gp-shape gp-cap" cx="300" cy="178" r="19"></circle><circle class="gp-cap-ring" cx="300" cy="178" r="10"></circle></g></g>
+            <g class="gp-part" data-btn="12"><rect class="gp-shape" x="177" y="150" width="16" height="19"></rect></g>
+            <g class="gp-part" data-btn="13"><rect class="gp-shape" x="177" y="187" width="16" height="19"></rect></g>
+            <g class="gp-part" data-btn="14"><rect class="gp-shape" x="159" y="169" width="19" height="18"></rect></g>
+            <g class="gp-part" data-btn="15"><rect class="gp-shape" x="192" y="169" width="19" height="18"></rect></g>
+            <g class="gp-part" data-btn="3"><circle class="gp-shape" cx="355" cy="84" r="14"></circle><text class="gp-txt" x="355" y="84" data-label="3">Y</text></g>
+            <g class="gp-part" data-btn="1"><circle class="gp-shape" cx="381" cy="110" r="14"></circle><text class="gp-txt" x="381" y="110" data-label="1">B</text></g>
+            <g class="gp-part" data-btn="0"><circle class="gp-shape" cx="355" cy="136" r="14"></circle><text class="gp-txt" x="355" y="136" data-label="0">A</text></g>
+            <g class="gp-part" data-btn="2"><circle class="gp-shape" cx="329" cy="110" r="14"></circle><text class="gp-txt" x="329" y="110" data-label="2">X</text></g>
+          </svg>
+        </div>
+        <p class="gp-empty-note" id="gp-empty">Browsers keep a controller hidden from web pages until you press a button on it. That's deliberate, so a site can't quietly detect your hardware. If nothing appears after a button press, unplug it and plug it back in, or re-pair it.</p>
+        <ol class="gp-steps">
+          <li><span>1</span>USB or Bluetooth</li>
+          <li><span>2</span>Press any button</li>
+          <li><span>3</span>Buttons light up</li>
+        </ol>
+        <div class="gp-prog">
+          <div class="gp-prog-head"><span>Buttons <em>One press counts as tested</em></span><strong id="gp-tested">0 / 17</strong></div>
+          <ol class="gp-segs" id="gp-segs"></ol>
+        </div>
+      </section>
+
+      <div class="gp-side">
+        <section class="gp-card gp-dark gp-sticks" aria-label="Sticks">
+          <header class="gp-head"><h2>Sticks</h2><span class="gp-pill" id="gp-stick-pill">Not tested</span></header>
+          <div class="gp-stick-pair">
+            <div class="gp-stick" data-std-only>
+              <div class="gp-stick-head"><span>Left</span><span class="gp-xy" id="gp-lxy">—</span></div>
+              <canvas class="gp-canvas" id="gp-stick-l" role="img" aria-label="Live position of the left stick. The numbers above show the same values."></canvas>
+              <dl class="gp-stats">
+                <div><dt>Error</dt><dd id="gp-l-err">—</dd></div>
+                <div><dt>Drift</dt><dd id="gp-l-drift">—</dd></div>
+              </dl>
+            </div>
+            <div class="gp-stick" data-std-only>
+              <div class="gp-stick-head"><span>Right</span><span class="gp-xy" id="gp-rxy">—</span></div>
+              <canvas class="gp-canvas" id="gp-stick-r" role="img" aria-label="Live position of the right stick. The numbers above show the same values."></canvas>
+              <dl class="gp-stats">
+                <div><dt>Error</dt><dd id="gp-r-err">—</dd></div>
+                <div><dt>Drift</dt><dd id="gp-r-drift">—</dd></div>
+              </dl>
+            </div>
+          </div>
+          <div class="gp-ctrls" data-std-only>
+            <button type="button" class="gp-btn" id="gp-drift-btn">Drift check</button>
+            <label class="gp-lbl-sm" for="gp-circ-stick">Circle test</label>
+            <select id="gp-circ-stick"><option value="l">Left</option><option value="r">Right</option></select>
+            <button type="button" class="gp-btn gp-btn-alt" id="gp-circ-btn">Start</button>
+          </div>
+          <div class="gp-dz" data-std-only>
+            <label for="gp-deadzone">Deadzone ring</label>
+            <input type="range" id="gp-deadzone" min="0" max="0.5" step="0.01" value="0.10">
+            <output for="gp-deadzone" id="gp-deadzone-val">0.10</output>
+          </div>
+          <p class="gp-note" id="gp-stick-status" aria-live="polite">Drift check: let go of both sticks for three seconds. Circle test: push a stick to its rim and rotate it all the way around.</p>
+          <div id="gp-drift-result" aria-live="polite"></div>
+          <p class="gp-note gp-note-dim">Rough guides, not a standard: drift under 0.05 is fine, 0.05 to 0.15 is minor, 0.15 or more is likely. Circle error is the average gap from a perfect circle.</p>
+        </section>
+
+        <section class="gp-card gp-triggers" aria-label="Triggers" data-std-only>
+          <header class="gp-head"><h2>Triggers</h2><span class="gp-pill" id="gp-trig-pill">Not tested</span></header>
+          <div class="gp-trig-pair">
+            <div class="gp-trig">
+              <div class="gp-trig-name">LT · Left</div>
+              <div class="gp-trig-val" id="gp-lt-val">—</div>
+              <div class="gp-vbar" id="gp-lt" role="meter" aria-label="Left trigger" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="gp-vfill" id="gp-lt-fill"></span></div>
+              <div class="gp-trig-peak">Peak <b id="gp-lt-peak">0%</b></div>
+            </div>
+            <div class="gp-trig">
+              <div class="gp-trig-name">RT · Right</div>
+              <div class="gp-trig-val" id="gp-rt-val">—</div>
+              <div class="gp-vbar" id="gp-rt" role="meter" aria-label="Right trigger" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="gp-vfill" id="gp-rt-fill"></span></div>
+              <div class="gp-trig-peak">Peak <b id="gp-rt-peak">0%</b></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="gp-card gp-raw" aria-label="Raw data">
+          <header class="gp-head"><h2>Raw data</h2></header>
+          <p class="gp-note gp-na-note" id="gp-raw-note" hidden>This controller doesn't use the standard layout, so the drawing and panels can't name its inputs. Move or press things and watch which numbers change.</p>
+          <div class="gp-raw-btns" id="gp-raw-btns"></div>
+          <div class="gp-raw-axes" id="gp-raw-axes"></div>
+        </section>
+
+        <section class="gp-card gp-rumble" aria-label="Rumble">
+          <header class="gp-head"><h2>Rumble</h2></header>
+          <div class="gp-grips">
+            <button type="button" class="gp-grip" id="gp-grip-l" disabled><b>Left grip</b><span>Low-frequency</span><span>Heavy, slow</span></button>
+            <button type="button" class="gp-grip" id="gp-grip-r" disabled><b>Right grip</b><span>High-frequency</span><span>Light, fast</span></button>
+          </div>
+          <div class="gp-presets">
+            <button type="button" class="gp-preset" data-rumble="heavy" disabled>Heavy</button>
+            <button type="button" class="gp-preset" data-rumble="light" disabled>Light</button>
+            <button type="button" class="gp-preset" data-rumble="burst" disabled>Burst</button>
+            <button type="button" class="gp-preset" data-rumble="pulse" disabled>Pulse</button>
+          </div>
+          <p class="gp-note" id="gp-rumble-note">Connect a controller to test rumble.</p>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <div class="article">
+    <h2>How to check for stick drift in your browser</h2>
+    <p>Connect the controller and press any button so the page can see it. Then press <strong>Drift check</strong> and let go of both sticks for three seconds. The page reports how far each stick sat from dead centre. Under 0.05 is fine, 0.05 to 0.15 is minor drift, and 0.15 or more is likely drift. Those cutoffs are my own rough guide, not a standard, so judge them against what you see in games. A cursor or camera that creeps on its own is the real symptom.</p>
+
+    <h2>How to connect your controller</h2>
+    <ul>
+      <li><strong>Xbox.</strong> Use a USB cable, an Xbox Wireless Adapter, or Bluetooth. Newer Xbox controllers support Bluetooth; some older ones need the cable or the adapter.</li>
+      <li><strong>PlayStation (DualShock 4, DualSense).</strong> Use a USB cable, or pair over Bluetooth by holding the PS button and the Share or Create button together until the light bar flashes.</li>
+      <li><strong>Switch Pro Controller.</strong> Use a USB cable, or hold the small sync button on top to pair over Bluetooth. Support is patchier than for the other two. If the page doesn't see it, try the cable, or look at Steam's controller settings.</li>
+    </ul>
+    <p>The Gamepad API works in current Chrome, Edge, Firefox and Safari on a computer. If the page still can't see the controller after a button press, unplug it and reconnect it, and close other apps that might be holding it. Controller utilities and game launchers can do that. This page needs a secure (https) connection.</p>
+
+    <h2>What drift looks like in the test, and what causes it</h2>
+    <p>At rest, a healthy stick sits at 0.000 on both axes or very close to it. With drift, the dot rests off-centre, the readouts show steady non-zero numbers, and the drift check reports a larger offset. Drift is usually wear inside the stick, dust or debris around its base, or a calibration that has wandered. The test can't tell which. It only tells you how far off the stick is.</p>
+
+    <h2>How to fix drift, easiest first</h2>
+    <ol>
+      <li><strong>Restart and recalibrate.</strong> Unplug the controller, reconnect it, and run the check again. Windows has a calibration option in its game controller settings, and Steam has one for supported pads.</li>
+      <li><strong>Raise the deadzone in the game.</strong> The drift check tells you roughly how large a deadzone would hide your offset. It costs a little precision near centre, but it's free and safe.</li>
+      <li><strong>Clean around the stick.</strong> Blow compressed air around the base while rotating the stick through its full circle. Dust is a common cause of a stick that doesn't return to centre.</li>
+      <li><strong>Update the firmware.</strong> Use the maker's own app, such as the Xbox Accessories app for Xbox controllers.</li>
+      <li><strong>Warranty, repair or replace.</strong> If it still drifts, check whether the controller is under warranty before anything else. Opening the case can void it. Replacement stick modules exist for people who are comfortable repairing electronics, but a warranty claim or a new controller is the safer route.</li>
+    </ol>
+
+    <h2>How to read the trigger and button results</h2>
+    <p>Triggers are analog, so each bar should rise smoothly from 0% to 100% as you squeeze and drop back to 0% on release. A trigger that rests above 0% can make a game think you're half-pressing it, and one that never reaches 100% may be worn. Buttons light up while held. Labels follow your controller: Xbox, PlayStation or Switch names, based on its ID string. A Switch Pro Controller swaps the A/B and X/Y positions, so the bottom face button shows as B. Pressing a stick in lights it on the drawing, and the sticks move as you push them. Extra buttons such as back paddles only show up if your controller and its software report them as separate buttons. Many controllers remap them to ordinary buttons instead, so they'll light those. If the controller doesn't use the standard layout, the page lists raw axis and button numbers instead. Those are positions, not names.</p>
+
+    <h2>FAQ</h2>
+    <div class="faq-accordion">
+      <details class="faq-item">
+        <summary>Why doesn't my controller show up?</summary>
+        <div class="faq-answer">
+          <p>Press a button on it first. Browsers don't expose a controller to a page until it's pressed. If it still doesn't appear, unplug and reconnect it, try another cable or USB port, close apps that may be using it, and make sure the page is open over https in an up-to-date browser.</p>
+        </div>
+      </details>
+      <details class="faq-item">
+        <summary>How much stick drift is normal?</summary>
+        <div class="faq-answer">
+          <p>A tiny offset is normal, which is why games have deadzones. As a rough guide, under 0.05 is fine and 0.15 or more is likely a problem. Those numbers are this page's own rule of thumb, not an industry standard.</p>
+        </div>
+      </details>
+      <details class="faq-item">
+        <summary>Can I fix stick drift for free?</summary>
+        <div class="faq-answer">
+          <p>Often you can reduce it. Reconnect and recalibrate, raise the in-game deadzone, and clean around the stick with compressed air. If it keeps getting worse, check your warranty before opening the controller.</p>
+        </div>
+      </details>
+      <details class="faq-item">
+        <summary>Why is there no vibration button?</summary>
+        <div class="faq-answer">
+          <p>The button only appears when your browser and controller both report vibration support. Not every browser exposes it, and some controllers can't be vibrated over every connection. Chrome and Edge are the most likely to offer it.</p>
+        </div>
+      </details>
+      <details class="faq-item">
+        <summary>Does this test send my controller data anywhere?</summary>
+        <div class="faq-answer">
+          <p>No. Everything runs in your browser, and nothing about your controller is uploaded.</p>
+        </div>
+      </details>
+    </div>
+  </div>
+
+  <section class="help-section">
+    <h2>Related tools</h2>
+    <div class="help-cards">
+      <a class="help-card" href="/reaction-time-test">
+        <h3>Reaction Time Test</h3>
+        <p>Click the instant you see the color change.</p>
+      </a>
+      <a class="help-card" href="/cps-test">
+        <h3>CPS Test</h3>
+        <p>Time your clicks-per-second.</p>
+      </a>
+      <a class="help-card" href="/keyboard-test">
+        <h3>Keyboard Test</h3>
+        <p>Check every key registers.</p>
+      </a>
+    </div>
+  </section>
+</main>
+
+<!-- FOOTER:START -->
+<footer class="site-footer">
+  <div>
+    <a href="/">Home</a>
+    <a href="/#mouse">Mouse</a>
+    <a href="/#keyboard-tools">Keyboard</a>
+    <a href="/#gaming">Gaming</a>
+    <a href="/screen-test">Screen Test</a>
+    <a href="/#guides">Guides</a>
+    <a href="/about">About</a>
+    <a href="/contact">Contact</a>
+    <a href="/sitemap">Sitemap</a>
+    <a href="/privacy-policy">Privacy Policy</a>
+    <a href="/cookies-policy">Cookies</a>
+    <a href="/terms-and-conditions">Terms</a>
+    <a href="/disclaimer">Disclaimer</a>
+  </div>
+  <div style="margin-top:8px;">&copy; <span id="year"></span> Hardware Test Hub</div>
+</footer>
+
+<div class="cookie-banner" id="cookie-banner" role="dialog" aria-live="polite" aria-label="Cookie consent" hidden>
+  <p>We use cookies for basic traffic measurement and to serve ads through Google AdSense. The tests themselves run in your browser and send nothing anywhere. See our <a href="/cookies-policy">Cookies Policy</a>.</p>
+  <div class="cookie-actions">
+    <button type="button" class="btn btn-secondary" id="cookie-decline">Decline</button>
+    <button type="button" class="btn" id="cookie-accept">Accept</button>
+  </div>
+</div>
+<!-- FOOTER:END -->
+
+<script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+<script src="/js/gamepad-math.js?v=e30d7f34"></script>
+<script src="/js/app.js?v=38c17842"></script>
+</body>
+</html>
