@@ -1958,12 +1958,13 @@ button.gp-btn:disabled { opacity: 0.5; cursor: default; }
 
 /* controller drawing */
 .gp-svg { display: block; width: 100%; height: auto; }
-.gp-svg .gp-body { fill: var(--surface); stroke: #aab2c5; stroke-width: 3; }
-.gp-svg .gp-shape { fill: var(--surface); stroke: #aab2c5; stroke-width: 2; }
-.gp-svg .gp-well { fill: var(--surface-2); stroke: #aab2c5; stroke-width: 2; }
-.gp-svg .gp-cap-ring { fill: none; stroke: #aab2c5; stroke-width: 2; pointer-events: none; }
-.gp-svg .gp-txt { fill: var(--text-dim); font: 600 12px var(--font-mono); text-anchor: middle; dominant-baseline: central; pointer-events: none; }
-.gp-svg .gp-t-sm { font-size: 7px; }
+.gp-svg .gp-shadow { fill: #e8ecf8; stroke: none; }
+.gp-svg .gp-body { fill: #fff; stroke: #c9d7ea; stroke-width: 2; }
+.gp-svg .gp-crease { fill: none; stroke: #eceff4; stroke-width: 1.5; }
+.gp-svg .gp-shape { fill: #fff; stroke: #111827; stroke-width: 2; }
+.gp-svg .gp-well { fill: #fff; stroke: #cfdcec; stroke-width: 3; }
+.gp-svg .gp-home { fill: #fff; stroke: #aab6c9; stroke-width: 1.5; }
+.gp-svg .gp-part.is-down .gp-home { fill: var(--accent); stroke: var(--accent); }
 .gp-svg .gp-fill { fill: var(--accent); stroke: none; transform-box: fill-box; transform-origin: bottom; transform: scaleY(0); opacity: 0.85; pointer-events: none; }
 .gp-svg .gp-part.is-down .gp-shape { fill: var(--accent); stroke: var(--accent); }
 .gp-svg .gp-part.is-down .gp-txt { fill: #fff; }

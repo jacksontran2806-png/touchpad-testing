@@ -1222,7 +1222,7 @@
     const svg = el("gp-svg");
     const parts = $$("[data-btn]", svg);
     const labelEls = $$("[data-label]", svg);
-    const CAP_TRAVEL = 17; // well radius 38 minus cap radius 19, with a little slack
+    const CAP_TRAVEL = 8; // ring radius 26 minus cap radius 17, less the ring stroke
     function moveCap(g, x, y) {
       if (!g) return;
       const m = Math.sqrt(x * x + y * y), k = m > 1 ? 1 / m : 1;
