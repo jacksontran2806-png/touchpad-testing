@@ -939,6 +939,238 @@
   })();
 
   /* ============================================================
+     MOUSE POLLING-RATE TEST
+     Times the gap between movement reports from event.timeStamp and turns
+     it into Hz. All the arithmetic lives in js/polling-math.js (pure, unit
+     tested); this block only wires events, readouts and the canvas chart.
+     English page only, so it does not use the STRINGS tables.
+     ============================================================ */
+  (function pollingRateTest() {
+    const zone = document.getElementById("pr-zone");
+    const canvas = document.getElementById("pr-chart");
+    const PM = window.PollingMath;
+    if (!zone || !canvas || !PM) return;
+
+    const el = function (id) { return document.getElementById(id); };
+    const curEl = el("pr-current"), avgEl = el("pr-average"), peakEl = el("pr-peak");
+    const jitterEl = el("pr-jitter"), methodEl = el("pr-method"), tipEl = el("pr-tip");
+    const progressEl = el("pr-progress"), progressTextEl = el("pr-progress-text");
+    const rateEl = el("pr-rate"), headlineEl = el("pr-headline"), bodyEl = el("pr-verdict");
+    const promptEl = el("pr-prompt"), resetBtn = el("pr-reset");
+
+    const REQUIRED_MS = 5000;     // movement needed before a result is shown
+    const WINDOW_MS = 250;        // "current Hz" smoothing window
+    const CHART_MS = 8000;        // how much history the chart shows
+    const REDUCED = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    const FRAME_GAP = REDUCED ? 250 : 0; // reduced motion: redraw 4x a second
+
+    const caps = {
+      rawUpdate: "onpointerrawupdate" in window,
+      secureContext: !!window.isSecureContext,
+      coalesced: typeof PointerEvent !== "undefined" && "getCoalescedEvents" in PointerEvent.prototype
+    };
+    const method = PM.pickMethod(caps);
+    const METHOD_LABEL = {
+      raw: "Using raw pointer events",
+      coalesced: "Using coalesced pointer events",
+      plain: "Using plain mouse events (one per frame)"
+    };
+    if (methodEl) methodEl.textContent = METHOD_LABEL[method];
+
+    const chromium = PM.isChromium(navigator.userAgent, navigator.userAgentData && navigator.userAgentData.brands);
+    if (tipEl && (!chromium || method !== "raw")) {
+      tipEl.textContent = !chromium
+        ? "This isn't a Chromium-based browser. Chrome, Edge, Brave and Opera usually give the closest reading; other browsers can read lower than your mouse's real rate."
+        : "Raw pointer events need a secure (https) page in this browser, so this run is using a less direct method and may read lower.";
+      tipEl.hidden = false;
+    }
+
+    // --- state ---
+    let stats, samples, chart, lastT, activeMs, peak, lastEventAt, lastVerdictKey;
+    let rafId = 0, lastDraw = 0;
+
+    function reset() {
+      stats = PM.createStats();
+      samples = [];
+      chart = [];
+      lastT = null;
+      activeMs = 0;
+      peak = 0;
+      lastEventAt = 0;
+      lastVerdictKey = "";
+      if (promptEl) promptEl.hidden = false;
+      render(performance.now());
+      draw(performance.now());
+    }
+
+    // --- measurement ---
+    function take(ts) {
+      if (lastT !== null) {
+        const dt = ts - lastT;
+        if (PM.isUsableInterval(dt)) {
+          PM.addInterval(stats, dt);
+          samples.push({ t: ts, dt: dt });
+          activeMs += dt;
+        }
+      }
+      lastT = ts;
+    }
+
+    function onEvent(e) {
+      if (e.pointerType && e.pointerType !== "mouse") return;
+      if (method === "coalesced" && e.getCoalescedEvents) {
+        const list = e.getCoalescedEvents();
+        if (list.length) {
+          for (let i = 0; i < list.length; i++) take(list[i].timeStamp);
+        } else take(e.timeStamp);
+      } else {
+        take(e.timeStamp);
+      }
+      lastEventAt = performance.now();
+      if (promptEl && !promptEl.hidden) promptEl.hidden = true;
+      if (!rafId) rafId = requestAnimationFrame(frame);
+    }
+
+    if (method === "raw") zone.addEventListener("pointerrawupdate", onEvent);
+    else if (method === "coalesced") zone.addEventListener("pointermove", onEvent);
+    else zone.addEventListener("mousemove", onEvent);
+    // A gap across a leave/enter is the user moving elsewhere, not a report gap.
+    zone.addEventListener("pointerleave", function () { lastT = null; });
+
+    // --- readouts ---
+    function fmtHz(hz) { return hz > 0 ? String(Math.round(hz)) : "—"; }
+
+    function render(now) {
+      const cur = PM.rollingHz(samples, samples.length ? samples[samples.length - 1].t : 0, WINDOW_MS);
+      const live = lastEventAt && now - lastEventAt < WINDOW_MS ? cur : 0;
+      if (live > peak) peak = live;
+      const avg = PM.averageHz(stats);
+      if (curEl) curEl.textContent = fmtHz(live);
+      if (avgEl) avgEl.textContent = fmtHz(avg);
+      if (peakEl) peakEl.textContent = fmtHz(peak);
+      if (jitterEl) jitterEl.textContent = stats.n > 1 ? PM.stdDevMs(stats).toFixed(2) + " ms" : "—";
+
+      const done = activeMs >= REQUIRED_MS && stats.n >= 100;
+      const secs = Math.min(activeMs, REQUIRED_MS) / 1000;
+      if (progressEl) progressEl.value = secs;
+      if (progressTextEl) {
+        progressTextEl.textContent = done
+          ? "Done — keep moving if you like, or press Reset to start over."
+          : "Measuring: " + secs.toFixed(1) + " of 5 seconds of movement";
+      }
+      if (!done) {
+        if (lastVerdictKey !== "waiting") {
+          lastVerdictKey = "waiting";
+          if (rateEl) rateEl.textContent = "—";
+          if (headlineEl) headlineEl.textContent = "Your result appears after 5 seconds of movement";
+          if (bodyEl) bodyEl.textContent = "Move the mouse fast in circles inside the box above. Pauses don't count against you.";
+        }
+        return;
+      }
+      const v = PM.verdict(avg, method);
+      const key = method + ":" + v.rate;
+      if (key !== lastVerdictKey) {
+        lastVerdictKey = key;
+        if (rateEl) rateEl.textContent = v.rate ? v.rate + " Hz" : "—";
+        if (headlineEl) headlineEl.textContent = v.headline;
+        if (bodyEl) bodyEl.textContent = v.body;
+      }
+    }
+
+    // --- chart ---
+    const ctx = canvas.getContext("2d");
+    let cssW = 0, cssH = 0, dpr = 1, colors = null;
+
+    function readColors() {
+      const s = getComputedStyle(document.documentElement);
+      const get = function (name, fb) { return s.getPropertyValue(name).trim() || fb; };
+      colors = { line: get("--accent", "#2f6fed"), grid: get("--border", "#d3d9e3"), text: get("--text-dim", "#565f70"), fill: get("--accent-dim", "#e4ecff") };
+    }
+
+    function resize() {
+      dpr = window.devicePixelRatio || 1;
+      cssW = canvas.clientWidth;
+      cssH = canvas.clientHeight;
+      canvas.width = Math.max(1, Math.round(cssW * dpr));
+      canvas.height = Math.max(1, Math.round(cssH * dpr));
+      readColors();
+      draw(performance.now());
+    }
+
+    function draw(now) {
+      if (!colors) readColors();
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, cssW, cssH);
+      const left = 44, right = 10, top = 10, bottom = 22;
+      const w = cssW - left - right, h = cssH - top - bottom;
+      if (w <= 0 || h <= 0) return;
+
+      let maxHz = 0;
+      for (let i = 0; i < chart.length; i++) if (chart[i].hz > maxHz) maxHz = chart[i].hz;
+      const ceiling = PM.chartCeiling(Math.max(maxHz, 100));
+      const xOf = function (t) { return left + w * (1 - (now - t) / CHART_MS); };
+      const yOf = function (hz) { return top + h * (1 - hz / ceiling); };
+
+      ctx.font = "11px " + getComputedStyle(document.body).fontFamily;
+      ctx.lineWidth = 1;
+      ctx.strokeStyle = colors.grid;
+      ctx.fillStyle = colors.text;
+      ctx.textAlign = "right";
+      ctx.textBaseline = "middle";
+      for (let i = 0; i <= 4; i++) {
+        const hz = ceiling * i / 4;
+        const y = Math.round(yOf(hz)) + 0.5;
+        ctx.beginPath(); ctx.moveTo(left, y); ctx.lineTo(left + w, y); ctx.stroke();
+        ctx.fillText(String(Math.round(hz)), left - 6, y);
+      }
+      ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
+      ctx.fillText("8 s ago", left, cssH - 6);
+      ctx.textAlign = "right";
+      ctx.fillText("now", left + w, cssH - 6);
+
+      // One line per unbroken run of readings; idle stretches leave a gap.
+      ctx.strokeStyle = colors.line;
+      ctx.lineWidth = 2;
+      ctx.lineJoin = "round";
+      let open = false;
+      ctx.beginPath();
+      for (let i = 0; i < chart.length; i++) {
+        const p = chart[i];
+        if (p.hz <= 0) { open = false; continue; }
+        const x = xOf(p.t), y = yOf(p.hz);
+        if (open) ctx.lineTo(x, y); else { ctx.moveTo(x, y); open = true; }
+      }
+      ctx.stroke();
+    }
+
+    function frame(ts) {
+      rafId = 0;
+      const now = performance.now();
+      if (now - lastDraw >= FRAME_GAP) {
+        lastDraw = now;
+        const lastSampleT = samples.length ? samples[samples.length - 1].t : 0;
+        const hz = now - lastEventAt < WINDOW_MS ? PM.rollingHz(samples, lastSampleT, WINDOW_MS) : 0;
+        chart.push({ t: now, hz: hz });
+        while (chart.length && chart[0].t < now - CHART_MS - 500) chart.shift();
+        // Keep ten seconds of intervals for the window; totals live in stats.
+        samples = PM.trimSamples(samples, lastSampleT, 10000);
+        render(now);
+        draw(now);
+      }
+      // Keep drawing until the last reading has scrolled off the chart.
+      if (now - lastEventAt < CHART_MS + 500) rafId = requestAnimationFrame(frame);
+      else { render(now); draw(now); }
+    }
+
+    if (window.ResizeObserver) new ResizeObserver(resize).observe(canvas);
+    else window.addEventListener("resize", resize);
+
+    if (resetBtn) resetBtn.addEventListener("click", reset);
+    reset();
+    resize();
+  })();
+
+  /* ============================================================
      CLICKS-PER-SECOND (CPS) TEST
      ============================================================ */
   (function cpsTest() {
