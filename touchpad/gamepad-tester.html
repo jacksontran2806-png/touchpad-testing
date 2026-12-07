@@ -18,7 +18,7 @@
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="/css/style.css?v=076b0ad7">
+<link rel="stylesheet" href="/css/style.css?v=53d4237e">
 <!-- HEAD_COMMON:END -->
 <title>Gamepad Tester — Test Buttons, Sticks & Vibration Online</title>
 <meta name="description" content="Free online gamepad tester for Xbox, PlayStation and Switch controllers. Test buttons, sticks, triggers and vibration live in your browser.">
@@ -185,30 +185,76 @@ gtag("consent", "default", {
   <div class="tool-wrap">
     <div class="gp-dash" id="gp-dash">
       <section class="gp-card gp-main" aria-label="Controller">
-        <header class="gp-head">
+        <header class="gp-top">
           <span class="gp-ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12a4 4 0 0 1 3.9 4.9l-.8 3.5a2.4 2.4 0 0 1-4 1.2L15 15.5H9l-2.1 2.1a2.4 2.4 0 0 1-4-1.2l-.8-3.5A4 4 0 0 1 6 8z"></path><path d="M8 10.5v3M6.5 12h3"></path></svg></span>
-          <h2>Gamepad tester</h2>
+          <div class="gp-titles">
+            <h2 id="gp-name">Gamepad tester</h2>
+            <p class="gp-hint" id="gp-hint">Press any button</p>
+          </div>
           <span class="gp-pill" id="gp-status">Not connected</span>
         </header>
         <div class="gp-slots">
           <div class="gp-tabs" id="gp-tabs" role="group" aria-label="Controller slot"><button type="button" class="gp-tab" data-slot="0" aria-pressed="false">P1</button><button type="button" class="gp-tab" data-slot="1" aria-pressed="false">P2</button><button type="button" class="gp-tab" data-slot="2" aria-pressed="false">P3</button><button type="button" class="gp-tab" data-slot="3" aria-pressed="false">P4</button></div>
-          <span class="gp-hint" id="gp-hint">Press any button</span>
           <button type="button" class="reset-btn" id="gp-reset">Reset</button>
         </div>
         <dl class="gp-info" id="gp-info" hidden>
-          <div><dt>ID</dt><dd id="gp-id">—</dd></div>
           <div><dt>Mapping</dt><dd id="gp-mapping">—</dd></div>
           <div><dt>Inputs</dt><dd id="gp-counts">—</dd></div>
           <div><dt>Labels</dt><dd id="gp-layout">—</dd></div>
         </dl>
-        <div class="gp-stage">
-          <svg class="gp-svg" id="gp-svg" viewBox="-150 -14 780 314" role="img" aria-labelledby="gp-svg-t">
-            <title id="gp-svg-t">Controller outline. Each button lights up while you hold it, the triggers fill as you squeeze, and the sticks move with your thumbs. Live values are listed beside the drawing and in the panels.</title>
-            <g class="gp-lead"><path d="M-2 16H86"></path><path d="M482 16H394"></path><path d="M-2 112H96"></path><path d="M482 178H330"></path></g>
-            <g class="gp-lbl"><text x="-146" y="10">LT · Left trigger</text><text x="-146" y="30" class="gp-val" id="gp-v-lt">—</text>
-              <text x="626" y="10" text-anchor="end">RT · Right trigger</text><text x="626" y="30" text-anchor="end" class="gp-val" id="gp-v-rt">—</text>
-              <text x="-146" y="106">Left stick</text><text x="-146" y="126" class="gp-val" id="gp-v-ls">—</text>
-              <text x="626" y="172" text-anchor="end">Right stick</text><text x="626" y="192" text-anchor="end" class="gp-val" id="gp-v-rs">—</text></g>
+        <p class="gp-empty-note" id="gp-empty">Browsers keep a controller hidden from web pages until you press a button on it. That's deliberate, so a site can't quietly detect your hardware. If nothing appears after a button press, plug it in again or re-pair it, then press a button.</p>
+
+        <div class="gp-cols">
+          <div class="gp-left">
+            <div class="gp-sec-head"><span>Buttons</span><strong id="gp-tested">0 / 17</strong></div>
+            <div class="gp-raw-btns" id="gp-raw-btns"></div>
+            <ol class="gp-segs" id="gp-segs" hidden></ol>
+            <p class="gp-note gp-na-note" id="gp-raw-note" hidden>This controller doesn't use the standard layout, so the drawing and dials can't name its inputs. Move or press things and watch which numbers change.</p>
+            <div class="gp-sec-head"><span>Axes</span></div>
+            <div class="gp-raw-axes" id="gp-raw-axes"></div>
+
+            <div class="gp-dials" data-std-only>
+              <div class="gp-dial">
+                <div class="gp-dial-head"><span>Left stick</span><span class="gp-xy" id="gp-lxy">—</span></div>
+                <canvas class="gp-canvas" id="gp-stick-l" role="img" aria-label="Live position of the left stick. The numbers above show the same values."></canvas>
+                <dl class="gp-stats">
+                  <div><dt>Error</dt><dd id="gp-l-err">—</dd></div>
+                  <div><dt>Drift</dt><dd id="gp-l-drift">—</dd></div>
+                </dl>
+              </div>
+              <div class="gp-dial">
+                <div class="gp-dial-head"><span>Right stick</span><span class="gp-xy" id="gp-rxy">—</span></div>
+                <canvas class="gp-canvas" id="gp-stick-r" role="img" aria-label="Live position of the right stick. The numbers above show the same values."></canvas>
+                <dl class="gp-stats">
+                  <div><dt>Error</dt><dd id="gp-r-err">—</dd></div>
+                  <div><dt>Drift</dt><dd id="gp-r-drift">—</dd></div>
+                </dl>
+              </div>
+            </div>
+
+            <div class="gp-diag">
+              <div class="gp-sec-head"><span>Diagnostics</span><span class="gp-pill" id="gp-stick-pill">Not tested</span></div>
+              <div class="gp-ctrls" data-std-only>
+                <button type="button" class="gp-btn" id="gp-drift-btn">Drift check</button>
+                <label class="gp-lbl-sm" for="gp-circ-stick">Circle test</label>
+                <select id="gp-circ-stick"><option value="l">Left</option><option value="r">Right</option></select>
+                <button type="button" class="gp-btn gp-btn-alt" id="gp-circ-btn">Start</button>
+              </div>
+              <div class="gp-dz" data-std-only>
+                <label for="gp-deadzone">Deadzone ring</label>
+                <input type="range" id="gp-deadzone" min="0" max="0.5" step="0.01" value="0.10">
+                <output for="gp-deadzone" id="gp-deadzone-val">0.10</output>
+              </div>
+              <p class="gp-note" id="gp-stick-status" aria-live="polite">Drift check: let go of both sticks for three seconds. Circle test: push a stick to its rim and rotate it all the way around.</p>
+              <div id="gp-drift-result" aria-live="polite"></div>
+              <p class="gp-note gp-note-dim">Rough guides, not a standard: drift under 0.05 is fine, 0.05 to 0.15 is minor, 0.15 or more is likely. Circle error is the average gap from a perfect circle.</p>
+            </div>
+          </div>
+
+          <div class="gp-right">
+            <div class="gp-stage">
+              <svg class="gp-svg" id="gp-svg" viewBox="14 -8 452 304" role="img" aria-labelledby="gp-svg-t">
+            <title id="gp-svg-t">Controller outline. Each button lights up while you hold it, the triggers fill as you squeeze, and the sticks move with your thumbs. Live values are listed in the panels next to it.</title>
             <g class="gp-part" data-btn="6"><rect class="gp-shape" x="86" y="2" width="76" height="28" rx="10"></rect><rect class="gp-fill" data-trig="6" x="86" y="2" width="76" height="28" rx="10"></rect><text class="gp-txt" x="124" y="17" data-label="6">LT</text></g>
             <g class="gp-part" data-btn="7"><rect class="gp-shape" x="318" y="2" width="76" height="28" rx="10"></rect><rect class="gp-fill" data-trig="7" x="318" y="2" width="76" height="28" rx="10"></rect><text class="gp-txt" x="356" y="17" data-label="7">RT</text></g>
             <g class="gp-part" data-btn="4"><rect class="gp-shape" x="68" y="36" width="110" height="20" rx="10"></rect><text class="gp-txt" x="123" y="47" data-label="4">LB</text></g>
@@ -228,95 +274,43 @@ gtag("consent", "default", {
             <g class="gp-part" data-btn="0"><circle class="gp-shape" cx="355" cy="136" r="14"></circle><text class="gp-txt" x="355" y="136" data-label="0">A</text></g>
             <g class="gp-part" data-btn="2"><circle class="gp-shape" cx="329" cy="110" r="14"></circle><text class="gp-txt" x="329" y="110" data-label="2">X</text></g>
           </svg>
-        </div>
-        <p class="gp-empty-note" id="gp-empty">Browsers keep a controller hidden from web pages until you press a button on it. That's deliberate, so a site can't quietly detect your hardware. If nothing appears after a button press, unplug it and plug it back in, or re-pair it.</p>
-        <ol class="gp-steps">
-          <li><span>1</span>USB or Bluetooth</li>
-          <li><span>2</span>Press any button</li>
-          <li><span>3</span>Buttons light up</li>
-        </ol>
-        <div class="gp-prog">
-          <div class="gp-prog-head"><span>Buttons <em>One press counts as tested</em></span><strong id="gp-tested">0 / 17</strong></div>
-          <ol class="gp-segs" id="gp-segs"></ol>
+            </div>
+          </div>
         </div>
       </section>
 
-      <div class="gp-side">
-        <section class="gp-card gp-dark gp-sticks" aria-label="Sticks">
-          <header class="gp-head"><h2>Sticks</h2><span class="gp-pill" id="gp-stick-pill">Not tested</span></header>
-          <div class="gp-stick-pair">
-            <div class="gp-stick" data-std-only>
-              <div class="gp-stick-head"><span>Left</span><span class="gp-xy" id="gp-lxy">—</span></div>
-              <canvas class="gp-canvas" id="gp-stick-l" role="img" aria-label="Live position of the left stick. The numbers above show the same values."></canvas>
-              <dl class="gp-stats">
-                <div><dt>Error</dt><dd id="gp-l-err">—</dd></div>
-                <div><dt>Drift</dt><dd id="gp-l-drift">—</dd></div>
-              </dl>
-            </div>
-            <div class="gp-stick" data-std-only>
-              <div class="gp-stick-head"><span>Right</span><span class="gp-xy" id="gp-rxy">—</span></div>
-              <canvas class="gp-canvas" id="gp-stick-r" role="img" aria-label="Live position of the right stick. The numbers above show the same values."></canvas>
-              <dl class="gp-stats">
-                <div><dt>Error</dt><dd id="gp-r-err">—</dd></div>
-                <div><dt>Drift</dt><dd id="gp-r-drift">—</dd></div>
-              </dl>
-            </div>
-          </div>
-          <div class="gp-ctrls" data-std-only>
-            <button type="button" class="gp-btn" id="gp-drift-btn">Drift check</button>
-            <label class="gp-lbl-sm" for="gp-circ-stick">Circle test</label>
-            <select id="gp-circ-stick"><option value="l">Left</option><option value="r">Right</option></select>
-            <button type="button" class="gp-btn gp-btn-alt" id="gp-circ-btn">Start</button>
-          </div>
-          <div class="gp-dz" data-std-only>
-            <label for="gp-deadzone">Deadzone ring</label>
-            <input type="range" id="gp-deadzone" min="0" max="0.5" step="0.01" value="0.10">
-            <output for="gp-deadzone" id="gp-deadzone-val">0.10</output>
-          </div>
-          <p class="gp-note" id="gp-stick-status" aria-live="polite">Drift check: let go of both sticks for three seconds. Circle test: push a stick to its rim and rotate it all the way around.</p>
-          <div id="gp-drift-result" aria-live="polite"></div>
-          <p class="gp-note gp-note-dim">Rough guides, not a standard: drift under 0.05 is fine, 0.05 to 0.15 is minor, 0.15 or more is likely. Circle error is the average gap from a perfect circle.</p>
-        </section>
-
+      <div class="gp-more">
         <section class="gp-card gp-triggers" aria-label="Triggers" data-std-only>
-          <header class="gp-head"><h2>Triggers</h2><span class="gp-pill" id="gp-trig-pill">Not tested</span></header>
-          <div class="gp-trig-pair">
-            <div class="gp-trig">
-              <div class="gp-trig-name">LT · Left</div>
-              <div class="gp-trig-val" id="gp-lt-val">—</div>
-              <div class="gp-vbar" id="gp-lt" role="meter" aria-label="Left trigger" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="gp-vfill" id="gp-lt-fill"></span></div>
-              <div class="gp-trig-peak">Peak <b id="gp-lt-peak">0%</b></div>
-            </div>
-            <div class="gp-trig">
-              <div class="gp-trig-name">RT · Right</div>
-              <div class="gp-trig-val" id="gp-rt-val">—</div>
-              <div class="gp-vbar" id="gp-rt" role="meter" aria-label="Right trigger" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="gp-vfill" id="gp-rt-fill"></span></div>
-              <div class="gp-trig-peak">Peak <b id="gp-rt-peak">0%</b></div>
-            </div>
-          </div>
-        </section>
-
-        <section class="gp-card gp-raw" aria-label="Raw data">
-          <header class="gp-head"><h2>Raw data</h2></header>
-          <p class="gp-note gp-na-note" id="gp-raw-note" hidden>This controller doesn't use the standard layout, so the drawing and panels can't name its inputs. Move or press things and watch which numbers change.</p>
-          <div class="gp-raw-btns" id="gp-raw-btns"></div>
-          <div class="gp-raw-axes" id="gp-raw-axes"></div>
-        </section>
-
+                  <header class="gp-head"><h2>Triggers</h2><span class="gp-pill" id="gp-trig-pill">Not tested</span></header>
+                  <div class="gp-trig-pair">
+                    <div class="gp-trig">
+                      <div class="gp-trig-name">LT · Left</div>
+                      <div class="gp-trig-val" id="gp-lt-val">—</div>
+                      <div class="gp-vbar" id="gp-lt" role="meter" aria-label="Left trigger" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="gp-vfill" id="gp-lt-fill"></span></div>
+                      <div class="gp-trig-peak">Peak <b id="gp-lt-peak">0%</b></div>
+                    </div>
+                    <div class="gp-trig">
+                      <div class="gp-trig-name">RT · Right</div>
+                      <div class="gp-trig-val" id="gp-rt-val">—</div>
+                      <div class="gp-vbar" id="gp-rt" role="meter" aria-label="Right trigger" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="gp-vfill" id="gp-rt-fill"></span></div>
+                      <div class="gp-trig-peak">Peak <b id="gp-rt-peak">0%</b></div>
+                    </div>
+                  </div>
+                </section>
         <section class="gp-card gp-rumble" aria-label="Rumble">
-          <header class="gp-head"><h2>Rumble</h2></header>
-          <div class="gp-grips">
-            <button type="button" class="gp-grip" id="gp-grip-l" disabled><b>Left grip</b><span>Low-frequency</span><span>Heavy, slow</span></button>
-            <button type="button" class="gp-grip" id="gp-grip-r" disabled><b>Right grip</b><span>High-frequency</span><span>Light, fast</span></button>
-          </div>
-          <div class="gp-presets">
-            <button type="button" class="gp-preset" data-rumble="heavy" disabled>Heavy</button>
-            <button type="button" class="gp-preset" data-rumble="light" disabled>Light</button>
-            <button type="button" class="gp-preset" data-rumble="burst" disabled>Burst</button>
-            <button type="button" class="gp-preset" data-rumble="pulse" disabled>Pulse</button>
-          </div>
-          <p class="gp-note" id="gp-rumble-note">Connect a controller to test rumble.</p>
-        </section>
+                  <header class="gp-head"><h2>Rumble</h2></header>
+                  <div class="gp-grips">
+                    <button type="button" class="gp-grip" id="gp-grip-l" disabled><b>Left grip</b><span>Low-frequency</span><span>Heavy, slow</span></button>
+                    <button type="button" class="gp-grip" id="gp-grip-r" disabled><b>Right grip</b><span>High-frequency</span><span>Light, fast</span></button>
+                  </div>
+                  <div class="gp-presets">
+                    <button type="button" class="gp-preset" data-rumble="heavy" disabled>Heavy</button>
+                    <button type="button" class="gp-preset" data-rumble="light" disabled>Light</button>
+                    <button type="button" class="gp-preset" data-rumble="burst" disabled>Burst</button>
+                    <button type="button" class="gp-preset" data-rumble="pulse" disabled>Pulse</button>
+                  </div>
+                  <p class="gp-note" id="gp-rumble-note">Connect a controller to test rumble.</p>
+                </section>
       </div>
     </div>
   </div>
@@ -408,6 +402,6 @@ gtag("consent", "default", {
 
 <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
 <script src="/js/gamepad-math.js?v=e30d7f34"></script>
-<script src="/js/app.js?v=bebf7aff"></script>
+<script src="/js/app.js?v=49b70d17"></script>
 </body>
 </html>

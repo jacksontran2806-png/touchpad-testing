@@ -1253,7 +1253,7 @@
     function readColors() {
       const s = getComputedStyle(document.documentElement);
       const get = function (n, fb) { return s.getPropertyValue(n).trim() || fb; };
-      colors = { accent: get("--accent", "#2f6fed"), warn: get("--warn", "#d98c12") };
+      colors = { accent: get("--accent", "#2f6fed"), warn: get("--warn", "#d98c12"), ink: get("--text", "#1a2233") };
     }
 
     let lastSticks = { l: [0, 0], r: [0, 0] };
@@ -1263,29 +1263,28 @@
       const ctx = e.ctx;
       ctx.setTransform(e.dpr, 0, 0, e.dpr, 0, 0);
       ctx.clearRect(0, 0, e.w, e.h);
-      const cx = e.w / 2, cy = e.h / 2, R = Math.min(e.w, e.h) * 0.36;
+      const cx = e.w / 2, cy = e.h / 2, R = Math.min(e.w, e.h) * 0.4;
       const dz = Number(el("gp-deadzone").value);
-      ctx.strokeStyle = "rgba(255,255,255,0.35)";
-      ctx.lineWidth = 1;
-      ctx.save(); ctx.setLineDash([1, 3]);
+      ctx.strokeStyle = "rgba(100,112,135,0.55)";
+      ctx.lineWidth = 1.5;
       ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.stroke();
-      ctx.restore();
+      ctx.lineWidth = 1;
       for (let i = 0; i < 72; i++) {
         const a = (i / 72) * Math.PI * 2, len = i % 6 === 0 ? 8 : 4;
-        ctx.strokeStyle = i % 6 === 0 ? "rgba(255,255,255,0.45)" : "rgba(255,255,255,0.22)";
+        ctx.strokeStyle = i % 6 === 0 ? "rgba(100,112,135,0.55)" : "rgba(100,112,135,0.28)";
         ctx.beginPath();
         ctx.moveTo(cx + Math.cos(a) * (R + 4), cy + Math.sin(a) * (R + 4));
         ctx.lineTo(cx + Math.cos(a) * (R + 4 + len), cy + Math.sin(a) * (R + 4 + len));
         ctx.stroke();
       }
-      ctx.strokeStyle = "rgba(255,255,255,0.15)";
+      ctx.strokeStyle = "rgba(100,112,135,0.4)";
       ctx.beginPath(); ctx.moveTo(cx - R, cy); ctx.lineTo(cx + R, cy); ctx.moveTo(cx, cy - R); ctx.lineTo(cx, cy + R); ctx.stroke();
       if (dz > 0) {
         ctx.save(); ctx.setLineDash([4, 4]); ctx.strokeStyle = colors.warn;
         ctx.beginPath(); ctx.arc(cx, cy, R * dz, 0, Math.PI * 2); ctx.stroke(); ctx.restore();
       }
       const pts = circ && circ.stick === key ? circ.pts : traces[key];
-      ctx.fillStyle = "#6f9bff";
+      ctx.fillStyle = colors.accent;
       for (let i = 0; i < pts.length; i++) {
         ctx.globalAlpha = 0.6;
         ctx.beginPath(); ctx.arc(cx + pts[i].x * R, cy + pts[i].y * R, 1.8, 0, Math.PI * 2); ctx.fill();
@@ -1293,12 +1292,14 @@
       const trail = trails[key];
       for (let i = 0; i < trail.length; i++) {
         ctx.globalAlpha = (i + 1) / trail.length * 0.5;
-        ctx.fillStyle = "#6f9bff";
+        ctx.fillStyle = colors.accent;
         ctx.beginPath(); ctx.arc(cx + trail[i].x * R, cy + trail[i].y * R, 3, 0, Math.PI * 2); ctx.fill();
       }
       ctx.globalAlpha = 1;
-      ctx.fillStyle = GM.insideDeadzone(x, y, dz) ? "rgba(255,255,255,0.6)" : "#ffffff";
-      ctx.beginPath(); ctx.arc(cx + x * R, cy + y * R, 5, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = colors.ink;
+      ctx.globalAlpha = GM.insideDeadzone(x, y, dz) ? 0.6 : 1;
+      ctx.beginPath(); ctx.arc(cx + x * R, cy + y * R, 5.5, 0, Math.PI * 2); ctx.fill();
+      ctx.globalAlpha = 1;
     }
     function drawSticks() {
       drawStick("l", lastSticks.l[0], lastSticks.l[1]);
@@ -1331,7 +1332,7 @@
       }
       for (let i = 0; i < axes; i++) {
         const d = document.createElement("div");
-        d.innerHTML = '<span class="k">A' + i + '</span><span class="bar"><i></i></span><span class="v">—</span>';
+        d.innerHTML = '<span class="k">AXIS ' + i + '</span><span class="v">—</span><span class="bar"><i></i></span>';
         aw.appendChild(d);
         rawAxisEls.push(d);
       }
@@ -1366,7 +1367,7 @@
       standard = pad.mapping === "standard";
       const brand = GM.detectBrand(pad.id);
       totalButtons = pad.buttons.length;
-      el("gp-id").textContent = pad.id;
+      el("gp-name").textContent = pad.id.replace(/\s*\(.*$/, "").replace(/\s*Vendor:.*$/, "") || "Controller";
       el("gp-mapping").textContent = standard ? "standard" : (pad.mapping || "not reported") + " (not standard)";
       el("gp-counts").textContent = pad.axes.length + " axes, " + pad.buttons.length + " buttons";
       el("gp-layout").textContent = standard ? ({ xbox: "Xbox", playstation: "PlayStation", switch: "Nintendo Switch", generic: "Generic" })[brand] : "Raw numbering";
@@ -1384,6 +1385,7 @@
 
     function renderIdle() {
       statusEl.textContent = "Not connected"; statusEl.className = "gp-pill";
+      el("gp-name").textContent = "Gamepad tester";
       hintEl.textContent = "Press any button";
       infoEl.hidden = true; emptyEl.hidden = false;
       standard = true; totalButtons = 17;
@@ -1393,7 +1395,7 @@
       parts.forEach(function (p) { p.classList.remove("is-down"); });
       $$("[data-trig]", svg).forEach(function (f) { f.style.transform = "scaleY(0)"; });
       ["l", "r"].forEach(function (s) { if (stickEls[s]) stickEls[s].setAttribute("transform", "translate(0 0)"); });
-      ["gp-v-lt", "gp-v-rt", "gp-v-ls", "gp-v-rs", "gp-lt-val", "gp-rt-val", "gp-lxy", "gp-rxy"].forEach(function (id) { el(id).textContent = "—"; });
+      ["gp-lt-val", "gp-rt-val", "gp-lxy", "gp-rxy"].forEach(function (id) { el(id).textContent = "—"; });
       ["lt", "rt"].forEach(function (s) { el("gp-" + s + "-fill").style.height = "0"; el("gp-" + s + "-peak").textContent = "0%"; });
       el("gp-tested").textContent = "0 / 17";
       resetResults();
@@ -1530,6 +1532,7 @@
         if (rawBtnEls[i]) {
           rawBtnEls[i].lastChild.textContent = (b ? b.value : 0).toFixed(2);
           rawBtnEls[i].classList.toggle("is-down", isDown);
+          rawBtnEls[i].classList.toggle("is-tested", !!tested[i]);
         }
       }
       el("gp-tested").textContent = count + " / " + pad.buttons.length;
@@ -1546,7 +1549,6 @@
         trails.r = GM.pushTrail(trails.r, { x: rx, y: ry }, TRAIL_LEN);
         const xyL = GM.fmtAxis(lx) + ", " + GM.fmtAxis(ly), xyR = GM.fmtAxis(rx) + ", " + GM.fmtAxis(ry);
         el("gp-lxy").textContent = xyL; el("gp-rxy").textContent = xyR;
-        el("gp-v-ls").textContent = xyL; el("gp-v-rs").textContent = xyR;
         // The drawn cap follows the raw reading every frame, no smoothing.
         // Square-gated pads report corners beyond 1, so the vector is capped
         // at the rim to keep the cap inside its well.
@@ -1565,7 +1567,6 @@
           el("gp-" + t[0] + "-fill").style.height = pc + "%";
           el("gp-" + t[0]).setAttribute("aria-valuenow", String(pc));
           el("gp-" + t[0] + "-val").textContent = pc + "%";
-          el("gp-v-" + t[0]).textContent = pc + "%";
           el("gp-" + t[0] + "-peak").textContent = peaks[t[1]] + "%";
         });
         const tp = el("gp-trig-pill");
