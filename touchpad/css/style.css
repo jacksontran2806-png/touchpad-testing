@@ -2011,3 +2011,34 @@ button.gp-btn:disabled { opacity: 0.5; cursor: default; }
 @media (prefers-reduced-motion: reduce) {
   .gp-tab, .gp-vfill, .gp-canvas { transition: none; animation: none; }
 }
+
+/* --- Buying guide: contents list and printable checklist --- */
+.toc { margin: 18px 0 26px; padding: 14px 18px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); }
+.toc-title { margin: 0 0 6px; font-weight: 700; font-size: 0.9rem; }
+.toc ol { margin: 0; padding-left: 20px; display: grid; gap: 3px; }
+.toc a { text-decoration: none; }
+.toc a:hover { text-decoration: underline; }
+.print-area { margin: 34px 0; padding: 18px 20px 20px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); }
+.print-area h2 { margin-top: 0; }
+.ck-intro { margin: 0 0 12px; color: var(--text-dim); font-size: 0.92rem; }
+.ck-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
+.ck-groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px 26px; }
+.ck-group h3 { margin: 0 0 6px; font-size: 1rem; }
+.ck-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.ck-list label { display: flex; gap: 10px; align-items: flex-start; cursor: pointer; font-size: 0.92rem; line-height: 1.4; }
+.ck-list input { margin-top: 3px; width: 16px; height: 16px; flex: none; accent-color: var(--accent); }
+.ck-list input:checked + span { color: var(--text-dim); text-decoration: line-through; }
+.ck-list input:focus-visible, .ck-actions .btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+@media print {
+  body { background: #fff; }
+  .site-header, .site-footer, .cookie-banner, .help-section, .cta-box, .ck-actions, .adsbygoogle, ins, iframe { display: none !important; }
+  .article > *:not(.print-area) { display: none !important; }
+  .article { max-width: none; padding: 0; }
+  .print-area { border: 0; padding: 0; margin: 0; background: #fff; }
+  .print-area h2 { font-size: 1.3rem; }
+  .ck-groups { display: block; column-count: 2; column-gap: 28px; }
+  .ck-group { break-inside: avoid; margin-bottom: 14px; }
+  .ck-list input { -webkit-appearance: none; appearance: none; border: 1.5px solid #000; border-radius: 3px; background: #fff; }
+  .ck-list input:checked + span { text-decoration: none; color: #000; }
+  .ck-intro { color: #000; }
+}

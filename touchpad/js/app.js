@@ -2497,4 +2497,30 @@
     if (accept) accept.addEventListener("click", function () { choose("accepted"); });
     if (decline) decline.addEventListener("click", function () { choose("declined"); });
   })();
+  // Used-hardware guide: the printable checklist. Ticks persist in
+  // localStorage; private-mode and blocked-storage browsers throw on access,
+  // so every touch is wrapped and the list still works without saving.
+  (function usedChecklist() {
+    const boxes = Array.prototype.slice.call(document.querySelectorAll("input[data-ck]"));
+    if (!boxes.length) return;
+    const KEY = "hth-used-checklist";
+    let saved = {};
+    try { saved = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { saved = {}; }
+    function save() {
+      const out = {};
+      boxes.forEach(function (b) { if (b.checked) out[b.getAttribute("data-ck")] = 1; });
+      try { localStorage.setItem(KEY, JSON.stringify(out)); } catch (e) { /* ignore */ }
+    }
+    boxes.forEach(function (b) {
+      b.checked = !!saved[b.getAttribute("data-ck")];
+      b.addEventListener("change", save);
+    });
+    const printBtn = document.getElementById("ck-print");
+    const clearBtn = document.getElementById("ck-clear");
+    if (printBtn) printBtn.addEventListener("click", function () { window.print(); });
+    if (clearBtn) clearBtn.addEventListener("click", function () {
+      boxes.forEach(function (b) { b.checked = false; });
+      save();
+    });
+  })();
 })();

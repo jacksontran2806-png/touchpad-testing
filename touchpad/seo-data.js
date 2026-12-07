@@ -176,6 +176,7 @@ module.exports = {
     "mouse-polling-rate-test.html": "2026-12-07",
     "gamepad-tester.html": "2026-12-07",
     "blog/gaming/controller-stick-drift-fix.html": "2026-12-07",
+    "blog/buying/test-used-hardware-before-you-buy.html": "2026-12-07",
     "screen-test.html": "2026-10-04",
     "es/screen-test.html": "2026-10-04",
     "de/screen-test.html": "2026-10-04",

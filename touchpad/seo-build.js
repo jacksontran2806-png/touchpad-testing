@@ -426,6 +426,7 @@ const SITEMAP_SECTIONS = [
   { title: "Keyboard guides", match: (rel) => rel.startsWith("blog/keyboard/") },
   { title: "Mouse guides", match: (rel) => rel.startsWith("blog/mouse/") },
   { title: "Gaming guides", match: (rel) => rel.startsWith("blog/gaming/") },
+  { title: "Buying guides", match: (rel) => rel.startsWith("blog/buying/") },
   { title: "Trackpad guides", match: (rel) => rel.startsWith("blog/trackpad/") },
   // Translations get their own section each, listed under their own titles.
   ...i18n.LANGS.filter((l) => l !== "en").map((l) => ({
