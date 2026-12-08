@@ -939,6 +939,698 @@
   })();
 
   /* ============================================================
+     MOUSE POLLING-RATE TEST
+     Times the gap between movement reports from event.timeStamp and turns
+     it into Hz. All the arithmetic lives in js/polling-math.js (pure, unit
+     tested); this block only wires events, readouts and the canvas chart.
+     English page only, so it does not use the STRINGS tables.
+     ============================================================ */
+  (function pollingRateTest() {
+    const zone = document.getElementById("pr-zone");
+    const canvas = document.getElementById("pr-chart");
+    const PM = window.PollingMath;
+    if (!zone || !canvas || !PM) return;
+
+    const el = function (id) { return document.getElementById(id); };
+    const curEl = el("pr-current"), avgEl = el("pr-average"), peakEl = el("pr-peak");
+    const jitterEl = el("pr-jitter"), methodEl = el("pr-method"), tipEl = el("pr-tip");
+    const progressEl = el("pr-progress"), progressTextEl = el("pr-progress-text");
+    const rateEl = el("pr-rate"), headlineEl = el("pr-headline"), bodyEl = el("pr-verdict");
+    const promptEl = el("pr-prompt"), resetBtn = el("pr-reset");
+
+    const REQUIRED_MS = 5000;     // movement needed before a result is shown
+    const WINDOW_MS = 250;        // "current Hz" smoothing window
+    const CHART_MS = 8000;        // how much history the chart shows
+    const REDUCED = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    const FRAME_GAP = REDUCED ? 250 : 0; // reduced motion: redraw 4x a second
+
+    const caps = {
+      rawUpdate: "onpointerrawupdate" in window,
+      secureContext: !!window.isSecureContext,
+      coalesced: typeof PointerEvent !== "undefined" && "getCoalescedEvents" in PointerEvent.prototype
+    };
+    const method = PM.pickMethod(caps);
+    const METHOD_LABEL = {
+      raw: "Using raw pointer events",
+      coalesced: "Using coalesced pointer events",
+      plain: "Using plain mouse events (one per frame)"
+    };
+    if (methodEl) methodEl.textContent = METHOD_LABEL[method];
+
+    const chromium = PM.isChromium(navigator.userAgent, navigator.userAgentData && navigator.userAgentData.brands);
+    if (tipEl && (!chromium || method !== "raw")) {
+      tipEl.textContent = !chromium
+        ? "This isn't a Chromium-based browser. Chrome, Edge, Brave and Opera usually give the closest reading; other browsers can read lower than your mouse's real rate."
+        : "Raw pointer events need a secure (https) page in this browser, so this run is using a less direct method and may read lower.";
+      tipEl.hidden = false;
+    }
+
+    // --- state ---
+    let stats, samples, chart, lastT, activeMs, peak, lastEventAt, lastVerdictKey;
+    let rafId = 0, lastDraw = 0;
+
+    function reset() {
+      stats = PM.createStats();
+      samples = [];
+      chart = [];
+      lastT = null;
+      activeMs = 0;
+      peak = 0;
+      lastEventAt = 0;
+      lastVerdictKey = "";
+      if (promptEl) promptEl.hidden = false;
+      render(performance.now());
+      draw(performance.now());
+    }
+
+    // --- measurement ---
+    function take(ts) {
+      if (lastT !== null) {
+        const dt = ts - lastT;
+        if (PM.isUsableInterval(dt)) {
+          PM.addInterval(stats, dt);
+          samples.push({ t: ts, dt: dt });
+          activeMs += dt;
+        }
+      }
+      lastT = ts;
+    }
+
+    function onEvent(e) {
+      if (e.pointerType && e.pointerType !== "mouse") return;
+      if (method === "coalesced" && e.getCoalescedEvents) {
+        const list = e.getCoalescedEvents();
+        if (list.length) {
+          for (let i = 0; i < list.length; i++) take(list[i].timeStamp);
+        } else take(e.timeStamp);
+      } else {
+        take(e.timeStamp);
+      }
+      lastEventAt = performance.now();
+      if (promptEl && !promptEl.hidden) promptEl.hidden = true;
+      if (!rafId) rafId = requestAnimationFrame(frame);
+    }
+
+    if (method === "raw") zone.addEventListener("pointerrawupdate", onEvent);
+    else if (method === "coalesced") zone.addEventListener("pointermove", onEvent);
+    else zone.addEventListener("mousemove", onEvent);
+    // A gap across a leave/enter is the user moving elsewhere, not a report gap.
+    zone.addEventListener("pointerleave", function () { lastT = null; });
+
+    // --- readouts ---
+    function fmtHz(hz) { return hz > 0 ? String(Math.round(hz)) : "—"; }
+
+    function render(now) {
+      const cur = PM.rollingHz(samples, samples.length ? samples[samples.length - 1].t : 0, WINDOW_MS);
+      const live = lastEventAt && now - lastEventAt < WINDOW_MS ? cur : 0;
+      if (live > peak) peak = live;
+      const avg = PM.averageHz(stats);
+      if (curEl) curEl.textContent = fmtHz(live);
+      if (avgEl) avgEl.textContent = fmtHz(avg);
+      if (peakEl) peakEl.textContent = fmtHz(peak);
+      if (jitterEl) jitterEl.textContent = stats.n > 1 ? PM.stdDevMs(stats).toFixed(2) + " ms" : "—";
+
+      const done = activeMs >= REQUIRED_MS && stats.n >= 100;
+      const secs = Math.min(activeMs, REQUIRED_MS) / 1000;
+      if (progressEl) progressEl.value = secs;
+      if (progressTextEl) {
+        progressTextEl.textContent = done
+          ? "Done — keep moving if you like, or press Reset to start over."
+          : "Measuring: " + secs.toFixed(1) + " of 5 seconds of movement";
+      }
+      if (!done) {
+        if (lastVerdictKey !== "waiting") {
+          lastVerdictKey = "waiting";
+          if (rateEl) rateEl.textContent = "—";
+          if (headlineEl) headlineEl.textContent = "Your result appears after 5 seconds of movement";
+          if (bodyEl) bodyEl.textContent = "Move the mouse fast in circles inside the box above. Pauses don't count against you.";
+        }
+        return;
+      }
+      const v = PM.verdict(avg, method);
+      const key = method + ":" + v.rate;
+      if (key !== lastVerdictKey) {
+        lastVerdictKey = key;
+        if (rateEl) rateEl.textContent = v.rate ? v.rate + " Hz" : "—";
+        if (headlineEl) headlineEl.textContent = v.headline;
+        if (bodyEl) bodyEl.textContent = v.body;
+      }
+    }
+
+    // --- chart ---
+    const ctx = canvas.getContext("2d");
+    let cssW = 0, cssH = 0, dpr = 1, colors = null;
+
+    function readColors() {
+      const s = getComputedStyle(document.documentElement);
+      const get = function (name, fb) { return s.getPropertyValue(name).trim() || fb; };
+      colors = { line: get("--accent", "#2f6fed"), grid: get("--border", "#d3d9e3"), text: get("--text-dim", "#565f70"), fill: get("--accent-dim", "#e4ecff") };
+    }
+
+    function resize() {
+      dpr = window.devicePixelRatio || 1;
+      cssW = canvas.clientWidth;
+      cssH = canvas.clientHeight;
+      canvas.width = Math.max(1, Math.round(cssW * dpr));
+      canvas.height = Math.max(1, Math.round(cssH * dpr));
+      readColors();
+      draw(performance.now());
+    }
+
+    function draw(now) {
+      if (!colors) readColors();
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, cssW, cssH);
+      const left = 44, right = 10, top = 10, bottom = 22;
+      const w = cssW - left - right, h = cssH - top - bottom;
+      if (w <= 0 || h <= 0) return;
+
+      let maxHz = 0;
+      for (let i = 0; i < chart.length; i++) if (chart[i].hz > maxHz) maxHz = chart[i].hz;
+      const ceiling = PM.chartCeiling(Math.max(maxHz, 100));
+      const xOf = function (t) { return left + w * (1 - (now - t) / CHART_MS); };
+      const yOf = function (hz) { return top + h * (1 - hz / ceiling); };
+
+      ctx.font = "11px " + getComputedStyle(document.body).fontFamily;
+      ctx.lineWidth = 1;
+      ctx.strokeStyle = colors.grid;
+      ctx.fillStyle = colors.text;
+      ctx.textAlign = "right";
+      ctx.textBaseline = "middle";
+      for (let i = 0; i <= 4; i++) {
+        const hz = ceiling * i / 4;
+        const y = Math.round(yOf(hz)) + 0.5;
+        ctx.beginPath(); ctx.moveTo(left, y); ctx.lineTo(left + w, y); ctx.stroke();
+        ctx.fillText(String(Math.round(hz)), left - 6, y);
+      }
+      ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
+      ctx.fillText("8 s ago", left, cssH - 6);
+      ctx.textAlign = "right";
+      ctx.fillText("now", left + w, cssH - 6);
+
+      // One line per unbroken run of readings; idle stretches leave a gap.
+      ctx.strokeStyle = colors.line;
+      ctx.lineWidth = 2;
+      ctx.lineJoin = "round";
+      let open = false;
+      ctx.beginPath();
+      for (let i = 0; i < chart.length; i++) {
+        const p = chart[i];
+        if (p.hz <= 0) { open = false; continue; }
+        const x = xOf(p.t), y = yOf(p.hz);
+        if (open) ctx.lineTo(x, y); else { ctx.moveTo(x, y); open = true; }
+      }
+      ctx.stroke();
+    }
+
+    function frame(ts) {
+      rafId = 0;
+      const now = performance.now();
+      if (now - lastDraw >= FRAME_GAP) {
+        lastDraw = now;
+        const lastSampleT = samples.length ? samples[samples.length - 1].t : 0;
+        const hz = now - lastEventAt < WINDOW_MS ? PM.rollingHz(samples, lastSampleT, WINDOW_MS) : 0;
+        chart.push({ t: now, hz: hz });
+        while (chart.length && chart[0].t < now - CHART_MS - 500) chart.shift();
+        // Keep ten seconds of intervals for the window; totals live in stats.
+        samples = PM.trimSamples(samples, lastSampleT, 10000);
+        render(now);
+        draw(now);
+      }
+      // Keep drawing until the last reading has scrolled off the chart.
+      if (now - lastEventAt < CHART_MS + 500) rafId = requestAnimationFrame(frame);
+      else { render(now); draw(now); }
+    }
+
+    if (window.ResizeObserver) new ResizeObserver(resize).observe(canvas);
+    else window.addEventListener("resize", resize);
+
+    if (resetBtn) resetBtn.addEventListener("click", reset);
+    reset();
+    resize();
+  })();
+
+  /* ============================================================
+     GAMEPAD TESTER
+     Polls navigator.getGamepads() every frame (the API is poll-based, and
+     browsers only expose a pad after a button press). Arithmetic and labels
+     live in js/gamepad-math.js; this block wires the DOM and canvases.
+     English page only, so it does not use the STRINGS tables.
+     ============================================================ */
+  (function gamepadTester() {
+    const dash = document.getElementById("gp-dash");
+    const GM = window.GamepadMath;
+    if (!dash || !GM) return;
+    const el = function (id) { return document.getElementById(id); };
+    const $$ = function (sel, root) { return Array.prototype.slice.call((root || dash).querySelectorAll(sel)); };
+    const statusEl = el("gp-status"), hintEl = el("gp-hint"), tabsEl = el("gp-tabs"), infoEl = el("gp-info"), emptyEl = el("gp-empty");
+    const stageEl = $$(".gp-stage")[0];
+    const REDUCED = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    const TRAIL_LEN = REDUCED ? 0 : 18;
+    const DRIFT_MS = 3000;
+
+    if (!navigator.getGamepads) {
+      statusEl.textContent = "Not supported";
+      hintEl.textContent = "This browser doesn't support the Gamepad API, so it can't see controllers. Try Chrome, Edge or Firefox.";
+      return;
+    }
+
+    // --- state ---
+    let selected = null, padKey = "", tabsKey = "", rafId = 0;
+    let tested = {}, peaks = { 6: 0, 7: 0 };
+    let trails = { l: [], r: [] };
+    let drift = null;                       // { start, l: [], r: [] } while running
+    let driftRes = { l: null, r: null };
+    let circ = null;                        // { stick, pts } while running
+    let traces = { l: [], r: [] };          // traced points, kept after stopping
+    let circRes = { l: null, r: null };
+    let totalButtons = 17, standard = true;
+    let segEls = [], rawBtnEls = [], rawAxisEls = [];
+    let colors = null;
+
+    function connected() {
+      const out = [];
+      const list = navigator.getGamepads() || [];
+      for (let i = 0; i < list.length; i++) if (list[i] && list[i].connected) out.push(list[i]);
+      return out;
+    }
+    function currentPad() {
+      return connected().filter(function (p) { return p.index === selected; })[0] || null;
+    }
+
+    // --- the controller drawing ---
+    const svg = el("gp-svg");
+    const parts = $$("[data-btn]", svg);
+    const labelEls = $$("[data-label]", svg);
+    const CAP_TRAVEL = 8; // ring radius 26 minus cap radius 17, less the ring stroke
+    function moveCap(g, x, y) {
+      if (!g) return;
+      const m = Math.sqrt(x * x + y * y), k = m > 1 ? 1 / m : 1;
+      g.setAttribute("transform", "translate(" + (x * k * CAP_TRAVEL).toFixed(2) + " " + (y * k * CAP_TRAVEL).toFixed(2) + ")");
+    }
+    const stickEls = {};
+    $$("[data-stick]", svg).forEach(function (g) { stickEls[g.getAttribute("data-stick")] = g; });
+
+    // --- stick canvases (dark panel) ---
+    const canvases = {};
+    function setupCanvas(key, id) {
+      const c = el(id);
+      if (!c) return;
+      const entry = { c: c, ctx: c.getContext("2d"), w: 0, h: 0, dpr: 1 };
+      canvases[key] = entry;
+      const size = function () {
+        entry.dpr = window.devicePixelRatio || 1;
+        entry.w = c.clientWidth; entry.h = c.clientHeight;
+        c.width = Math.max(1, Math.round(entry.w * entry.dpr));
+        c.height = Math.max(1, Math.round(entry.h * entry.dpr));
+        readColors();
+        drawSticks();
+      };
+      size();
+      if (window.ResizeObserver) new ResizeObserver(size).observe(c);
+      else window.addEventListener("resize", size);
+    }
+    function readColors() {
+      const s = getComputedStyle(document.documentElement);
+      const get = function (n, fb) { return s.getPropertyValue(n).trim() || fb; };
+      colors = { accent: get("--accent", "#2f6fed"), warn: get("--warn", "#d98c12"), ink: get("--text", "#1a2233") };
+    }
+
+    let lastSticks = { l: [0, 0], r: [0, 0] };
+    function drawStick(key, x, y) {
+      const e = canvases[key];
+      if (!e || !colors) return;
+      const ctx = e.ctx;
+      ctx.setTransform(e.dpr, 0, 0, e.dpr, 0, 0);
+      ctx.clearRect(0, 0, e.w, e.h);
+      const cx = e.w / 2, cy = e.h / 2, R = Math.min(e.w, e.h) * 0.4;
+      const dz = Number(el("gp-deadzone").value);
+      ctx.strokeStyle = "rgba(100,112,135,0.55)";
+      ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.stroke();
+      ctx.lineWidth = 1;
+      for (let i = 0; i < 72; i++) {
+        const a = (i / 72) * Math.PI * 2, len = i % 6 === 0 ? 8 : 4;
+        ctx.strokeStyle = i % 6 === 0 ? "rgba(100,112,135,0.55)" : "rgba(100,112,135,0.28)";
+        ctx.beginPath();
+        ctx.moveTo(cx + Math.cos(a) * (R + 4), cy + Math.sin(a) * (R + 4));
+        ctx.lineTo(cx + Math.cos(a) * (R + 4 + len), cy + Math.sin(a) * (R + 4 + len));
+        ctx.stroke();
+      }
+      ctx.strokeStyle = "rgba(100,112,135,0.4)";
+      ctx.beginPath(); ctx.moveTo(cx - R, cy); ctx.lineTo(cx + R, cy); ctx.moveTo(cx, cy - R); ctx.lineTo(cx, cy + R); ctx.stroke();
+      if (dz > 0) {
+        ctx.save(); ctx.setLineDash([4, 4]); ctx.strokeStyle = colors.warn;
+        ctx.beginPath(); ctx.arc(cx, cy, R * dz, 0, Math.PI * 2); ctx.stroke(); ctx.restore();
+      }
+      const pts = circ && circ.stick === key ? circ.pts : traces[key];
+      ctx.fillStyle = colors.accent;
+      for (let i = 0; i < pts.length; i++) {
+        ctx.globalAlpha = 0.6;
+        ctx.beginPath(); ctx.arc(cx + pts[i].x * R, cy + pts[i].y * R, 1.8, 0, Math.PI * 2); ctx.fill();
+      }
+      const trail = trails[key];
+      for (let i = 0; i < trail.length; i++) {
+        ctx.globalAlpha = (i + 1) / trail.length * 0.5;
+        ctx.fillStyle = colors.accent;
+        ctx.beginPath(); ctx.arc(cx + trail[i].x * R, cy + trail[i].y * R, 3, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+      ctx.fillStyle = colors.ink;
+      ctx.globalAlpha = GM.insideDeadzone(x, y, dz) ? 0.6 : 1;
+      ctx.beginPath(); ctx.arc(cx + x * R, cy + y * R, 5.5, 0, Math.PI * 2); ctx.fill();
+      ctx.globalAlpha = 1;
+    }
+    function drawSticks() {
+      drawStick("l", lastSticks.l[0], lastSticks.l[1]);
+      drawStick("r", lastSticks.r[0], lastSticks.r[1]);
+    }
+    setupCanvas("l", "gp-stick-l");
+    setupCanvas("r", "gp-stick-r");
+
+    // --- building the per-pad pieces ---
+    function buildSegments(brand, count, std) {
+      const ol = el("gp-segs");
+      ol.textContent = "";
+      segEls = [];
+      for (let i = 0; i < count; i++) {
+        const li = document.createElement("li");
+        li.textContent = GM.shortLabel(brand, i, std);
+        ol.appendChild(li);
+        segEls.push(li);
+      }
+    }
+    function buildRaw(buttons, axes) {
+      const bw = el("gp-raw-btns"), aw = el("gp-raw-axes");
+      bw.textContent = ""; aw.textContent = "";
+      rawBtnEls = []; rawAxisEls = [];
+      for (let i = 0; i < buttons; i++) {
+        const d = document.createElement("div");
+        d.innerHTML = "B" + i + "<b>—</b>";
+        bw.appendChild(d);
+        rawBtnEls.push(d);
+      }
+      for (let i = 0; i < axes; i++) {
+        const d = document.createElement("div");
+        d.innerHTML = '<span class="k">AXIS ' + i + '</span><span class="v">—</span><span class="bar"><i></i></span>';
+        aw.appendChild(d);
+        rawAxisEls.push(d);
+      }
+    }
+    function setStdOnly(on) {
+      $$("[data-std-only]").forEach(function (n) { n.classList.toggle("gp-na", !on); });
+      stageEl.classList.toggle("is-raw", !on);
+      el("gp-raw-note").hidden = on;
+    }
+
+    function resetResults() {
+      tested = {}; peaks = { 6: 0, 7: 0 };
+      trails = { l: [], r: [] }; traces = { l: [], r: [] };
+      driftRes = { l: null, r: null }; circRes = { l: null, r: null };
+      drift = null; circ = null;
+      el("gp-drift-btn").disabled = false;
+      el("gp-circ-btn").textContent = "Start";
+      el("gp-drift-result").textContent = "";
+      el("gp-stick-status").textContent = "Drift check: let go of both sticks for three seconds. Circle test: push a stick to its rim and rotate it all the way around.";
+      ["l", "r"].forEach(function (s) {
+        setStat(el("gp-" + s + "-err"), "—", ""); setStat(el("gp-" + s + "-drift"), "—", "");
+      });
+      el("gp-stick-pill").textContent = "Not tested"; el("gp-stick-pill").className = "gp-pill";
+      el("gp-trig-pill").textContent = "Not tested"; el("gp-trig-pill").className = "gp-pill";
+    }
+    function setStat(node, text, level) {
+      node.textContent = text;
+      node.className = level ? "is-" + level : "";
+    }
+
+    function buildForPad(pad) {
+      standard = pad.mapping === "standard";
+      const brand = GM.detectBrand(pad.id);
+      totalButtons = pad.buttons.length;
+      el("gp-name").textContent = pad.id.replace(/\s*\(.*$/, "").replace(/\s*Vendor:.*$/, "") || "Controller";
+      el("gp-mapping").textContent = standard ? "standard" : (pad.mapping || "not reported") + " (not standard)";
+      el("gp-counts").textContent = pad.axes.length + " axes, " + pad.buttons.length + " buttons";
+      el("gp-layout").textContent = standard ? ({ xbox: "Xbox", playstation: "PlayStation", switch: "Nintendo Switch", generic: "Generic" })[brand] : "Raw numbering";
+      infoEl.hidden = false;
+      emptyEl.hidden = true;
+      labelEls.forEach(function (t) {
+        t.textContent = standard ? GM.shortLabel(brand, Number(t.getAttribute("data-label")), true) : t.textContent;
+      });
+      buildSegments(brand, pad.buttons.length, standard);
+      buildRaw(pad.buttons.length, pad.axes.length);
+      setStdOnly(standard);
+      resetResults();
+      updateRumbleUI(pad);
+    }
+
+    function renderIdle() {
+      statusEl.textContent = "Not connected"; statusEl.className = "gp-pill";
+      el("gp-name").textContent = "Gamepad tester";
+      hintEl.textContent = "Press any button";
+      infoEl.hidden = true; emptyEl.hidden = false;
+      standard = true; totalButtons = 17;
+      buildSegments("xbox", 17, true);
+      buildRaw(17, 4);
+      setStdOnly(true);
+      parts.forEach(function (p) { p.classList.remove("is-down"); });
+      $$("[data-trig]", svg).forEach(function (f) { f.style.transform = "scaleY(0)"; });
+      ["l", "r"].forEach(function (s) { if (stickEls[s]) stickEls[s].setAttribute("transform", "translate(0 0)"); });
+      ["gp-lt-val", "gp-rt-val", "gp-lxy", "gp-rxy"].forEach(function (id) { el(id).textContent = "—"; });
+      ["lt", "rt"].forEach(function (s) { el("gp-" + s + "-fill").style.height = "0"; el("gp-" + s + "-peak").textContent = "0%"; });
+      el("gp-tested").textContent = "0 / 17";
+      resetResults();
+      lastSticks = { l: [0, 0], r: [0, 0] };
+      drawSticks();
+      updateRumbleUI(null);
+      labelEls.forEach(function (t) { t.textContent = GM.shortLabel("xbox", Number(t.getAttribute("data-label")), true); });
+      padKey = ""; tabsKey = "";
+      syncTabs([]);
+    }
+
+    function syncTabs(list) {
+      const live = {};
+      list.forEach(function (p) { live[p.index] = true; });
+      const slots = [0, 1, 2, 3];
+      list.forEach(function (p) { if (slots.indexOf(p.index) < 0) slots.push(p.index); });
+      const key = slots.join(",") + "|" + Object.keys(live).join(",");
+      if (key !== tabsKey) {
+        tabsKey = key;
+        tabsEl.textContent = "";
+        slots.forEach(function (i) {
+          const b = document.createElement("button");
+          b.type = "button"; b.className = "gp-tab" + (live[i] ? " is-live" : "");
+          b.setAttribute("data-slot", String(i)); b.textContent = "P" + (i + 1);
+          b.disabled = !live[i];
+          tabsEl.appendChild(b);
+        });
+      }
+      $$(".gp-tab", tabsEl).forEach(function (b) {
+        b.setAttribute("aria-pressed", String(Number(b.getAttribute("data-slot")) === selected));
+      });
+    }
+
+    // --- rumble ---
+    function updateRumbleUI(pad) {
+      const ok = !!(pad && pad.vibrationActuator && pad.vibrationActuator.playEffect);
+      $$("[data-rumble], #gp-grip-l, #gp-grip-r").forEach(function (b) { b.disabled = !ok; });
+      el("gp-rumble-note").textContent = !pad ? "Connect a controller to test rumble."
+        : ok ? "Pick a motor or a pattern. A controller that can't vibrate over this connection will simply stay still."
+        : "This browser or controller doesn't report vibration support.";
+    }
+    function rumble(steps) {
+      const pad = currentPad();
+      const act = pad && pad.vibrationActuator;
+      if (!act || !act.playEffect) return;
+      let at = 0;
+      steps.forEach(function (s) {
+        setTimeout(function () {
+          try {
+            const p = act.playEffect(act.type || "dual-rumble", { startDelay: 0, duration: s.ms, strongMagnitude: s.strong, weakMagnitude: s.weak });
+            if (p && p.catch) p.catch(function () {});
+          } catch (e) { /* the pad may have gone, or rejected the effect */ }
+        }, at);
+        at += s.ms + (s.gap || 0);
+      });
+    }
+    function repeat(n, step) { const out = []; for (let i = 0; i < n; i++) out.push(typeof step === "function" ? step(i) : step); return out; }
+    const PRESETS = {
+      heavy: function () { return [{ strong: 1, weak: 0, ms: 600 }]; },
+      light: function () { return [{ strong: 0, weak: 1, ms: 600 }]; },
+      burst: function () { return repeat(3, { strong: 1, weak: 1, ms: 150, gap: 120 }); },
+      pulse: function () { return repeat(4, function (i) { return i % 2 ? { strong: 0, weak: 0.8, ms: 200, gap: 80 } : { strong: 0.8, weak: 0, ms: 200, gap: 80 }; }); }
+    };
+
+    // --- drift check and circle test ---
+    function cancelDrift(msg) {
+      if (!drift) return;
+      drift = null;
+      el("gp-drift-btn").disabled = false;
+      el("gp-stick-status").textContent = msg;
+    }
+    function startDrift() {
+      if (circ) stopCirc(true);
+      drift = { start: performance.now(), l: [], r: [] };
+      el("gp-drift-btn").disabled = true;
+      el("gp-drift-result").textContent = "";
+      el("gp-stick-status").textContent = "Let go of both sticks. Recording…";
+    }
+    function finishDrift() {
+      const d = drift; drift = null;
+      el("gp-drift-btn").disabled = false;
+      if (d.l.length < 20) { el("gp-stick-status").textContent = "Too few readings. Keep this tab in the foreground and try again."; return; }
+      el("gp-stick-status").textContent = "Drift check done. Resting offset over 3 seconds:";
+      const box = el("gp-drift-result"); box.textContent = "";
+      let worst = "fine";
+      [["l", "Left stick", d.l], ["r", "Right stick", d.r]].forEach(function (t) {
+        const off = GM.maxOffset(t[2]), v = GM.driftVerdict(off);
+        driftRes[t[0]] = v;
+        setStat(el("gp-" + t[0] + "-drift"), GM.fmtAxis(off), v.level);
+        if (v.level === "likely" || (v.level === "minor" && worst !== "likely")) worst = v.level;
+        const p = document.createElement("p");
+        p.className = "is-" + v.level;
+        p.textContent = t[1] + ": max offset " + GM.fmtAxis(off) + ". " + v.label +
+          (v.level === "minor" || v.level === "likely" ? ". A deadzone of about " + GM.deadzoneToCover(off).toFixed(2) + " would hide it." : ".");
+        box.appendChild(p);
+      });
+      const pill = el("gp-stick-pill");
+      pill.textContent = worst === "fine" ? "Looks fine" : worst === "minor" ? "Minor drift" : "Likely drift";
+      pill.className = "gp-pill " + (worst === "fine" ? "is-on" : "is-warn");
+    }
+    function stopCirc(silent) {
+      if (!circ) return;
+      const c = circ; circ = null;
+      traces[c.stick] = c.pts;
+      el("gp-circ-btn").textContent = "Start";
+      if (silent) return;
+      const r = GM.circularity(c.pts);
+      circRes[c.stick] = r;
+      setStat(el("gp-" + c.stick + "-err"), r ? r.errorPct.toFixed(1) + "%" : "—", "");
+      el("gp-stick-status").textContent = r
+        ? (c.stick === "l" ? "Left" : "Right") + " stick circle test: average error " + r.errorPct.toFixed(1) + "%, covering " + Math.round(r.coveragePct) + "% of the circle." + (r.coveragePct < 80 ? " Rotate all the way around for a fairer score." : "")
+        : "Not enough edge movement. Push the stick to its rim and rotate it all the way around.";
+    }
+
+    // --- per-frame update ---
+    function pushFrame() {
+      const list = connected();
+      if (!list.length) { selected = null; renderIdle(); rafId = 0; return; }
+      if (!list.some(function (p) { return p.index === selected; })) selected = list[0].index;
+      const pad = list.filter(function (p) { return p.index === selected; })[0];
+      const key = pad.index + "|" + pad.id + "|" + pad.mapping + "|" + pad.axes.length + "|" + pad.buttons.length;
+      if (key !== padKey) { padKey = key; buildForPad(pad); }
+      syncTabs(list);
+      statusEl.textContent = "Connected"; statusEl.className = "gp-pill is-on";
+      hintEl.textContent = list.length > 1 ? list.length + " controllers connected" : "Controller ready";
+
+      // Buttons: tested ticks and live state, shared by both layouts.
+      let count = 0;
+      for (let i = 0; i < pad.buttons.length; i++) {
+        const b = pad.buttons[i], isDown = !!(b && b.pressed);
+        if (isDown) tested[i] = true;
+        if (tested[i]) count++;
+        if (segEls[i]) { segEls[i].classList.toggle("is-tested", !!tested[i]); segEls[i].classList.toggle("is-down", isDown); }
+        if (rawBtnEls[i]) {
+          rawBtnEls[i].lastChild.textContent = (b ? b.value : 0).toFixed(2);
+          rawBtnEls[i].classList.toggle("is-down", isDown);
+          rawBtnEls[i].classList.toggle("is-tested", !!tested[i]);
+        }
+      }
+      el("gp-tested").textContent = count + " / " + pad.buttons.length;
+      for (let i = 0; i < rawAxisEls.length; i++) {
+        const v = pad.axes[i] || 0;
+        rawAxisEls[i].querySelector("i").style.left = ((Math.max(-1, Math.min(1, v)) + 1) / 2 * 100) + "%";
+        rawAxisEls[i].querySelector(".v").textContent = GM.fmtAxis(v);
+      }
+
+      if (standard) {
+        const lx = pad.axes[0] || 0, ly = pad.axes[1] || 0, rx = pad.axes[2] || 0, ry = pad.axes[3] || 0;
+        lastSticks = { l: [lx, ly], r: [rx, ry] };
+        trails.l = GM.pushTrail(trails.l, { x: lx, y: ly }, TRAIL_LEN);
+        trails.r = GM.pushTrail(trails.r, { x: rx, y: ry }, TRAIL_LEN);
+        const xyL = GM.fmtAxis(lx) + ", " + GM.fmtAxis(ly), xyR = GM.fmtAxis(rx) + ", " + GM.fmtAxis(ry);
+        el("gp-lxy").textContent = xyL; el("gp-rxy").textContent = xyR;
+        // The drawn cap follows the raw reading every frame, no smoothing.
+        // Square-gated pads report corners beyond 1, so the vector is capped
+        // at the rim to keep the cap inside its well.
+        moveCap(stickEls.l, lx, ly);
+        moveCap(stickEls.r, rx, ry);
+
+        for (let i = 0; i < parts.length; i++) {
+          const idx = Number(parts[i].getAttribute("data-btn")), b = pad.buttons[idx];
+          parts[i].classList.toggle("is-down", !!(b && b.pressed));
+          const fill = parts[i].querySelector("[data-trig]");
+          if (fill) fill.style.transform = "scaleY(" + (b ? Math.max(0, Math.min(1, b.value)) : 0) + ")";
+        }
+        [["lt", 6], ["rt", 7]].forEach(function (t) {
+          const b = pad.buttons[t[1]], v = b ? b.value : 0, pc = GM.percent(v);
+          if (pc > peaks[t[1]]) peaks[t[1]] = pc;
+          el("gp-" + t[0] + "-fill").style.height = pc + "%";
+          el("gp-" + t[0]).setAttribute("aria-valuenow", String(pc));
+          el("gp-" + t[0] + "-val").textContent = pc + "%";
+          el("gp-" + t[0] + "-peak").textContent = peaks[t[1]] + "%";
+        });
+        const tp = el("gp-trig-pill");
+        if (peaks[6] >= 95 && peaks[7] >= 95) { tp.textContent = "Full travel"; tp.className = "gp-pill is-on"; }
+        else if (peaks[6] > 0 || peaks[7] > 0) { tp.textContent = "Testing"; tp.className = "gp-pill"; }
+
+        if (drift) {
+          drift.l.push({ x: lx, y: ly }); drift.r.push({ x: rx, y: ry });
+          const left = DRIFT_MS - (performance.now() - drift.start);
+          if (left <= 0) finishDrift();
+          else el("gp-stick-status").textContent = "Let go of both sticks. " + (left / 1000).toFixed(1) + " s left…";
+        }
+        if (circ) {
+          const x = circ.stick === "l" ? lx : rx, y = circ.stick === "l" ? ly : ry;
+          if (GM.magnitude(x, y) >= 0.5 && circ.pts.length < 6000) circ.pts.push({ x: x, y: y });
+          el("gp-stick-status").textContent = "Rotating… " + circ.pts.length + " edge readings so far";
+        }
+        drawSticks();
+      }
+      rafId = requestAnimationFrame(frame);
+    }
+    function frame() {
+      // A controller can vanish mid-frame; never let one bad read end the loop.
+      try { pushFrame(); } catch (e) { rafId = requestAnimationFrame(frame); }
+    }
+    function ensureLoop() { if (!rafId) rafId = requestAnimationFrame(frame); }
+
+    // --- wiring ---
+    window.addEventListener("gamepadconnected", ensureLoop);
+    window.addEventListener("gamepaddisconnected", function (e) {
+      if (e.gamepad && e.gamepad.index === selected) {
+        cancelDrift("Controller disconnected, so the check was cancelled.");
+        stopCirc(true);
+      }
+      ensureLoop();
+    });
+    tabsEl.addEventListener("click", function (e) {
+      const b = e.target.closest ? e.target.closest(".gp-tab") : null;
+      if (!b || b.disabled) return;
+      selected = Number(b.getAttribute("data-slot")); padKey = "";
+    });
+    el("gp-reset").addEventListener("click", function () { resetResults(); });
+    el("gp-deadzone").addEventListener("input", function () { el("gp-deadzone-val").textContent = Number(el("gp-deadzone").value).toFixed(2); drawSticks(); });
+    el("gp-drift-btn").addEventListener("click", startDrift);
+    el("gp-circ-btn").addEventListener("click", function () {
+      if (circ) { stopCirc(false); return; }
+      if (drift) cancelDrift("Drift check cancelled.");
+      circ = { stick: el("gp-circ-stick").value, pts: [] };
+      traces[circ.stick] = [];
+      el("gp-circ-btn").textContent = "Stop";
+      el("gp-stick-status").textContent = "Push the stick to its rim and rotate it slowly all the way around.";
+    });
+    el("gp-grip-l").addEventListener("click", function () { rumble([{ strong: 1, weak: 0, ms: 600 }]); });
+    el("gp-grip-r").addEventListener("click", function () { rumble([{ strong: 0, weak: 1, ms: 600 }]); });
+    $$("[data-rumble]").forEach(function (b) {
+      b.addEventListener("click", function () { rumble(PRESETS[b.getAttribute("data-rumble")]()); });
+    });
+    el("gp-deadzone-val").textContent = Number(el("gp-deadzone").value).toFixed(2);
+    renderIdle();
+    // A pad already exposed before this script ran (after a page reload).
+    if (connected().length) ensureLoop();
+  })();
+
+  /* ============================================================
      CLICKS-PER-SECOND (CPS) TEST
      ============================================================ */
   (function cpsTest() {
@@ -1804,5 +2496,31 @@
 
     if (accept) accept.addEventListener("click", function () { choose("accepted"); });
     if (decline) decline.addEventListener("click", function () { choose("declined"); });
+  })();
+  // Used-hardware guide: the printable checklist. Ticks persist in
+  // localStorage; private-mode and blocked-storage browsers throw on access,
+  // so every touch is wrapped and the list still works without saving.
+  (function usedChecklist() {
+    const boxes = Array.prototype.slice.call(document.querySelectorAll("input[data-ck]"));
+    if (!boxes.length) return;
+    const KEY = "hth-used-checklist";
+    let saved = {};
+    try { saved = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { saved = {}; }
+    function save() {
+      const out = {};
+      boxes.forEach(function (b) { if (b.checked) out[b.getAttribute("data-ck")] = 1; });
+      try { localStorage.setItem(KEY, JSON.stringify(out)); } catch (e) { /* ignore */ }
+    }
+    boxes.forEach(function (b) {
+      b.checked = !!saved[b.getAttribute("data-ck")];
+      b.addEventListener("change", save);
+    });
+    const printBtn = document.getElementById("ck-print");
+    const clearBtn = document.getElementById("ck-clear");
+    if (printBtn) printBtn.addEventListener("click", function () { window.print(); });
+    if (clearBtn) clearBtn.addEventListener("click", function () {
+      boxes.forEach(function (b) { b.checked = false; });
+      save();
+    });
   })();
 })();

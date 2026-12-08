@@ -18,7 +18,7 @@
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="/css/style.css?v=63c9f377">
+<link rel="stylesheet" href="/css/style.css?v=9a93c055">
 <!-- HEAD_COMMON:END -->
 <title>Mouse Test — Check Left, Right, Middle & Side Buttons</title>
 <meta name="description" content="Free online mouse tester. Check left, right, and middle click, side buttons, scroll wheel, and drag — instantly in your browser, no download needed.">
@@ -402,6 +402,8 @@ gtag("consent", "default", {
     <h3>Movement events are batched to your frame rate</h3>
     <p>One more thing that surprises people: a 1000&nbsp;Hz mouse does not produce 1000 <code>pointermove</code> events per second. Browsers coalesce pointer movement, delivering roughly one event per animation frame &mdash; about 60 a second on a 60&nbsp;Hz display &mdash; because firing a thousand handlers a second would wreck page performance for no visual benefit. The intermediate samples are not thrown away; they are retrievable through <code>getCoalescedEvents()</code>, which exists precisely because drawing and gesture-recognition code needs the full path. This page reads the delivered events as they arrive and does not unpack them, which is all a pass/fail check needs &mdash; and it is the second reason a browser's view of polling rate is indirect rather than measured.</p>
 
+    <p>Buying used? Use our <a href="/blog/buying/test-used-hardware-before-you-buy">full checklist for testing used hardware</a> before you pay.</p>
+
     <h2>FAQ</h2>
     <div class="faq-accordion">
       <details class="faq-item">
@@ -435,6 +437,10 @@ gtag("consent", "default", {
       <a class="help-card" href="/mouse-scroll-test">
         <h3>Scroll Test</h3>
         <p>Check wheel direction and consistency.</p>
+      </a>
+      <a class="help-card" href="/mouse-polling-rate-test">
+        <h3>Polling Rate Test</h3>
+        <p>Check your polling rate in Hz.</p>
       </a>
       <a class="help-card" href="/cps-test">
         <h3>CPS Test</h3>
@@ -486,6 +492,6 @@ gtag("consent", "default", {
 <!-- FOOTER:END -->
 
 <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
-<script src="/js/app.js?v=1bb013e1"></script>
+<script src="/js/app.js?v=d5957f6e"></script>
 </body>
 </html>

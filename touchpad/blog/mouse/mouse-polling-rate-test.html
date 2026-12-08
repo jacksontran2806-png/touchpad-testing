@@ -18,15 +18,15 @@
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="/css/style.css?v=63c9f377">
+<link rel="stylesheet" href="/css/style.css?v=9a93c055">
 <!-- HEAD_COMMON:END -->
-<title>Mouse Polling Rate Explained: How to Check Yours (Hz Explained)</title>
-<meta name="description" content="125Hz, 500Hz, 1000Hz, 8000Hz — what polling rate actually changes, how to check what yours is set to, and why the highest setting is not automatically the best.">
+<title>Mouse Polling Rate Explained: What Hz Changes, What to Pick</title>
+<meta name="description" content="125Hz, 500Hz, 1000Hz, 8000Hz — what polling rate actually changes, what to set yours to, and why the highest setting is not automatically the best.">
 <link rel="canonical" href="https://hardwaretesthub.net/blog/mouse/mouse-polling-rate-test">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hardwaretesthub.net/blog/mouse/mouse-polling-rate-test">
-<meta property="og:title" content="Mouse Polling Rate Explained: How to Check Yours (Hz Explained)">
-<meta property="og:description" content="125Hz, 500Hz, 1000Hz, 8000Hz — what polling rate actually changes, how to check what yours is set to, and why the highest setting is not automatically the best.">
+<meta property="og:title" content="Mouse Polling Rate Explained: What Hz Changes, What to Pick">
+<meta property="og:description" content="125Hz, 500Hz, 1000Hz, 8000Hz — what polling rate actually changes, what to set yours to, and why the highest setting is not automatically the best.">
 <meta property="og:image" content="https://hardwaretesthub.net/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <!-- ADSENSE:START -->
@@ -56,12 +56,12 @@ gtag("consent", "default", {
       "@type": "BlogPosting",
       "@id": "https://hardwaretesthub.net/blog/mouse/mouse-polling-rate-test#article",
       "headline": "Mouse Polling Rate Explained (Hz, and What It Changes)",
-      "name": "Mouse Polling Rate Explained: How to Check Yours (Hz Explained)",
-      "description": "125Hz, 500Hz, 1000Hz, 8000Hz — what polling rate actually changes, how to check what yours is set to, and why the highest setting is not automatically the best.",
+      "name": "Mouse Polling Rate Explained: What Hz Changes, What to Pick",
+      "description": "125Hz, 500Hz, 1000Hz, 8000Hz — what polling rate actually changes, what to set yours to, and why the highest setting is not automatically the best.",
       "url": "https://hardwaretesthub.net/blog/mouse/mouse-polling-rate-test",
       "mainEntityOfPage": "https://hardwaretesthub.net/blog/mouse/mouse-polling-rate-test",
       "datePublished": "2026-09-23",
-      "dateModified": "2026-12-01",
+      "dateModified": "2026-12-07",
       "image": "https://hardwaretesthub.net/og-image.png",
       "author": {
         "@id": "https://hardwaretesthub.net/#person"
@@ -156,7 +156,7 @@ gtag("consent", "default", {
           "name": "Can I measure polling rate accurately in a browser?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Only approximately. A browser can timestamp pointer events, but it also batches and throttles them, so what you measure includes the browser's own scheduling. For a trustworthy figure, use a dedicated polling rate utility on Windows, or simply read the setting in your mouse's own software."
+            "text": "Roughly. A browser can timestamp pointer events, but it also batches them and adds its own timing, so a page can read lower than the mouse's real rate. Chromium-based browsers (Chrome, Edge, Brave, Opera) usually come closest. Our polling rate test uses the most direct events your browser offers and tells you which it picked. For a figure you can rely on, also read the setting in your mouse's own software."
           }
         },
         {
@@ -206,7 +206,7 @@ gtag("consent", "default", {
   <article class="article">
     <div class="kicker">Explainer</div>
     <h1>Mouse Polling Rate Explained (Hz, and What It Changes)</h1>
-    <div class="meta">Updated September 2026 · 6 min read</div>
+    <div class="meta">Updated December 2026 · 6 min read</div>
 
     <p>Polling rate is how many times per second your mouse tells the computer where it is. That is the whole concept. A 1000Hz mouse reports a thousand times a second, once every millisecond; a 125Hz mouse reports every eight milliseconds.</p>
 
@@ -382,9 +382,9 @@ gtag("consent", "default", {
 
     <p><strong>A hardware button.</strong> Some mice cycle polling rate with a button underneath, often the same one that changes DPI when held. Check the manual — people change this by accident and then wonder why the mouse feels different.</p>
 
-    <p><strong>Measuring it</strong> requires timing the gaps between movement reports, which needs either a dedicated utility or a browser page that timestamps every pointer event. Our <a href="/mouse-test">mouse test</a> shows movement and button behaviour live, which is what you want for diagnosing tracking problems — but for a precise Hz figure, a purpose-built polling rate utility on Windows will give you a more trustworthy number than any browser can, because the browser adds its own timing layer.</p>
+    <p><strong>Measuring it</strong> means timing the gaps between movement reports. Our <a href="/mouse-polling-rate-test">mouse polling rate test</a> does that in your browser and shows the result live. For diagnosing tracking problems, the <a href="/mouse-test">mouse test</a> shows movement and button behaviour.</p>
 
-    <p>That last point is worth being clear about: any in-browser polling measurement is approximate. The browser batches and throttles events, and what you measure includes the browser's own scheduling, not just the mouse's. Treat browser figures as a rough indication rather than a specification test.</p>
+    <p>One caveat applies to any in-browser measurement: it is an estimate. The browser batches events and adds its own timing, so a page can read lower than your mouse's real rate, most often outside Chromium-based browsers. If a number looks wrong, check it against the setting in your mouse's own software, which tells you what the mouse is configured to do.</p>
 
     <h2>Should you turn it up?</h2>
 
@@ -407,8 +407,8 @@ gtag("consent", "default", {
     <p>On a laptop running on battery, dropping to 500Hz is a sensible default. You will not notice the difference in a spreadsheet, and you get meaningfully more runtime.</p>
 
     <div class="cta-box">
-      <p>Check how your mouse actually tracks and clicks.</p>
-      <a class="btn" href="/mouse-test">Open the mouse test →</a>
+      <p>Curious what your mouse is actually doing right now?</p>
+      <a class="btn" href="/mouse-polling-rate-test">Check your polling rate →</a>
     </div>
 
     <h2>FAQ</h2>
@@ -431,8 +431,8 @@ gtag("consent", "default", {
       <details class="faq-item">
         <summary>Can I measure polling rate accurately in a browser?</summary>
         <div class="faq-answer">
-          <p>Only approximately. A browser can timestamp pointer events, but it also batches and throttles them, so what you measure includes the browser's own scheduling.</p>
-          <p>For a trustworthy figure, use a dedicated polling rate utility on Windows, or simply read the setting in your mouse's own software.</p>
+          <p>Roughly. A browser can timestamp pointer events, but it also batches them and adds its own timing, so a page can read lower than the mouse's real rate. Chromium-based browsers (Chrome, Edge, Brave, Opera) usually come closest.</p>
+          <p>Our <a href="/mouse-polling-rate-test">polling rate test</a> uses the most direct events your browser offers and tells you which it picked. For a figure you can rely on, also read the setting in your mouse's own software.</p>
         </div>
       </details>
       <details class="faq-item">
@@ -462,6 +462,10 @@ gtag("consent", "default", {
   <section class="help-section">
     <h2>Related tools and guides</h2>
     <div class="help-cards">
+      <a class="help-card" href="/mouse-polling-rate-test">
+        <h3>Polling Rate Test</h3>
+        <p>Measure your mouse's Hz live in the browser.</p>
+      </a>
       <a class="help-card" href="/mouse-test">
         <h3>Mouse Test</h3>
         <p>Watch movement and button response live.</p>
@@ -508,6 +512,6 @@ gtag("consent", "default", {
 <!-- FOOTER:END -->
 
 <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
-<script src="/js/app.js?v=1bb013e1"></script>
+<script src="/js/app.js?v=d5957f6e"></script>
 </body>
 </html>

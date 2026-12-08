@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- HEAD_COMMON:START -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0e0f13">
+<meta property="og:site_name" content="Hardware Test Hub">
+<meta property="og:locale" content="en_US">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Fonts load without blocking first paint: fetched as a non-applying
+     print stylesheet, then switched to all once it arrives. The noscript
+     copy keeps them working with JS disabled. -->
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=IBM+Plex+Mono:wght@500;600&display=swap" media="print" onload="this.media='all';this.onload=null">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=IBM+Plex+Mono:wght@500;600&display=swap"></noscript>
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/css/style.css?v=9a93c055">
+<!-- HEAD_COMMON:END -->
+<title>Mouse Polling Rate Test — Check Your Mouse Hz Online</title>
+<meta name="description" content="Free mouse polling rate test. Move your mouse and see its report rate in Hz live, with a chart, jitter and the closest standard rate from 125 to 8000 Hz.">
+<link rel="canonical" href="https://hardwaretesthub.net/mouse-polling-rate-test">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://hardwaretesthub.net/mouse-polling-rate-test">
+<meta property="og:title" content="Mouse Polling Rate Test — Check Your Mouse Hz Online">
+<meta property="og:description" content="Free mouse polling rate test. Move your mouse and see its report rate in Hz live, with a chart, jitter and the closest standard rate from 125 to 8000 Hz.">
+<meta property="og:image" content="https://hardwaretesthub.net/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Mouse Polling Rate Test — Check Your Mouse Hz Online">
+<meta name="twitter:description" content="Free mouse polling rate test. Move your mouse and see its report rate in Hz live, with a chart, jitter and the closest standard rate from 125 to 8000 Hz.">
+<meta name="twitter:image" content="https://hardwaretesthub.net/og-image.png">
+<!-- ADSENSE:START -->
+<meta name="google-adsense-account" content="ca-pub-1082746041497676">
+<!-- Google Consent Mode v2 defaults. Must run BEFORE the adsbygoogle tag
+     below, so ads and measurement start in the denied state and only move to
+     granted if the visitor accepts in the cookie banner (js/app.js). -->
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag() { dataLayer.push(arguments); }
+gtag("consent", "default", {
+  ad_storage: "denied",
+  ad_user_data: "denied",
+  ad_personalization: "denied",
+  analytics_storage: "denied",
+  wait_for_update: 500
+});
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1082746041497676" crossorigin="anonymous"></script>
+<!-- ADSENSE:END -->
+<!-- SCHEMA:START -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://hardwaretesthub.net/mouse-polling-rate-test#app",
+      "name": "Mouse Polling Rate Test",
+      "description": "Free mouse polling rate test. Move your mouse and see its report rate in Hz live, with a chart, jitter and the closest standard rate from 125 to 8000 Hz.",
+      "url": "https://hardwaretesthub.net/mouse-polling-rate-test",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Windows, macOS, Linux, Android, iOS",
+      "browserRequirements": "Requires JavaScript",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "publisher": {
+        "@id": "https://hardwaretesthub.net/#organization"
+      },
+      "isPartOf": {
+        "@id": "https://hardwaretesthub.net/#website"
+      },
+      "inLanguage": "en-US"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://hardwaretesthub.net/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Mouse & Trackpad",
+          "item": "https://hardwaretesthub.net/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Mouse Polling Rate Test",
+          "item": "https://hardwaretesthub.net/mouse-polling-rate-test"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://hardwaretesthub.net/mouse-polling-rate-test#faq",
+      "isPartOf": {
+        "@id": "https://hardwaretesthub.net/mouse-polling-rate-test#app"
+      },
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is a browser polling rate test accurate?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It's a good estimate, not a certificate. The browser sits between your mouse and the page, and it batches, rounds and sometimes drops events. In a Chromium-based browser with raw pointer events it's usually close for rates up to 1000&nbsp;Hz. A dedicated utility on your computer will be more exact."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does my result match my monitor's refresh rate?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "That means the browser is handing the page roughly one movement event per screen refresh, so you're measuring the display, not the mouse. Switch to Chrome, Edge, Brave or Opera and run it again. The page won't claim a mouse rate when it can only see one event per frame."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I need 4000 or 8000 Hz?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Probably not. 1000&nbsp;Hz is smooth for nearly everything. Higher rates mainly make sense if you have a fast display, a mouse built for it and a CPU with room to spare, because they cost processing time and, on wireless mice, battery."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is polling rate the same as DPI?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. DPI is how far the cursor moves for each inch you move the mouse. Polling rate is how often the mouse reports. They're independent, and changing one doesn't change the other."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does this test send my data anywhere?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. The measurement runs entirely in your browser and nothing about your mouse is uploaded."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- SCHEMA:END -->
+</head>
+<body>
+
+<!-- HEADER:START -->
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="/"><span class="dot"></span>Hardware Test Hub</a>
+    <input type="checkbox" id="nav-toggle" class="nav-toggle-input">
+    <label for="nav-toggle" class="nav-toggle" aria-label="Menu">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+    </label>
+    <nav class="site-nav">
+      <a href="/#mouse">Mouse</a>
+      <a href="/#keyboard-tools">Keyboard</a>
+      <a href="/#gaming">Gaming</a>
+      <a href="/#guides">Guides</a>
+      <a href="/about">About</a>
+      <!-- LANG_SWITCH:START -->
+      <div class="lang-switch">
+        <a href="/mouse-polling-rate-test" hreflang="en" lang="en" title="English" aria-current="true">EN</a>
+        <a href="/es" hreflang="es" lang="es" title="Español">ES</a>
+        <a href="/de" hreflang="de" lang="de" title="Deutsch">DE</a>
+      </div>
+      <!-- LANG_SWITCH:END -->
+    </nav>
+  </div>
+</header>
+<!-- HEADER:END -->
+
+<main>
+  <div class="tool-head">
+    <div class="kicker">Mouse &amp; Trackpad</div>
+    <h1>Mouse Polling Rate Test</h1>
+    <p>Move your mouse fast in circles inside the box for about five seconds. The page times the gap between movement reports and shows your mouse's polling rate in Hz, live.</p>
+  </div>
+
+  <div class="tool-wrap">
+    <div class="test-wrap">
+      <div class="canvas-card">
+        <div class="canvas-toolbar">
+          <h2>Test area</h2>
+          <div class="toolbar-controls">
+            <button type="button" class="reset-btn" id="pr-reset">Reset</button>
+          </div>
+        </div>
+        <div class="pr-zone" id="pr-zone" role="region" aria-label="Mouse movement test area">
+          <p class="pr-prompt" id="pr-prompt">Move your mouse here<span>Fast circles, for about 5 seconds</span></p>
+        </div>
+        <div class="pr-chart-wrap">
+          <canvas class="pr-chart" id="pr-chart" role="img" aria-label="Live chart of your mouse's polling rate in hertz over the last 8 seconds. The current values are in the results panel."></canvas>
+        </div>
+        <div class="hint-bar">
+          This test needs a mouse, so it can't be run from the keyboard. Touchscreen and pen input is ignored, but a laptop trackpad looks like a mouse to the browser and will be measured too, so plug in the mouse you want to test. Pauses are left out of every figure, so stopping to breathe won't pull your average down.
+        </div>
+        <p class="pr-note"><strong>A fair warning:</strong> a browser can read lower than your mouse's real rate, depending on the browser, your OS and how busy the computer is. Chromium-based browsers (Chrome, Edge, Brave, Opera) usually give the closest reading. Treat the number as a good estimate, not a spec sheet.</p>
+      </div>
+
+      <aside class="results-panel">
+        <h2>Results</h2>
+        <p class="pr-method" id="pr-method">Checking your browser…</p>
+        <div class="keyboard-readout">
+          <div class="kv"><span class="k">Current</span><span class="v"><span id="pr-current">—</span> Hz</span></div>
+          <div class="kv"><span class="k">Average</span><span class="v"><span id="pr-average">—</span> Hz</span></div>
+          <div class="kv"><span class="k">Peak</span><span class="v"><span id="pr-peak">—</span> Hz</span></div>
+          <div class="kv"><span class="k">Jitter</span><span class="v" id="pr-jitter">—</span></div>
+        </div>
+        <progress class="pr-progress" id="pr-progress" max="5" value="0" aria-label="Seconds of movement measured, out of 5"></progress>
+        <p class="pr-progress-text" id="pr-progress-text">Measuring: 0.0 of 5 seconds of movement</p>
+        <div class="pr-result" aria-live="polite">
+          <p class="pr-rate" id="pr-rate">—</p>
+          <p class="pr-headline" id="pr-headline">Your result appears after 5 seconds of movement</p>
+          <p class="pr-verdict" id="pr-verdict">Move the mouse fast in circles inside the box. Pauses don't count against you.</p>
+        </div>
+        <p class="pr-tip" id="pr-tip" hidden></p>
+      </aside>
+    </div>
+  </div>
+
+  <div class="article">
+    <h2>What the number means</h2>
+    <p>Polling rate is how many times per second your mouse tells the computer where it is, measured in hertz (Hz). At 125&nbsp;Hz that's one report every 8&nbsp;ms. At 1000&nbsp;Hz it's one every 1&nbsp;ms. More reports means the cursor follows your hand more closely, and fast movements look smoother.</p>
+    <p>To read your result: <strong>Average</strong> is your mouse's rate over the whole run, and the big number in the result box is the standard setting it's closest to. If it says 1000&nbsp;Hz, your mouse is very likely set to 1000&nbsp;Hz. <strong>Peak</strong> is the best short burst, and <strong>Jitter</strong> is how much the gap between reports wobbles, in milliseconds. Lower is steadier. If the match is loose, the page says so.</p>
+
+    <h2>How to run the test properly</h2>
+    <ol>
+      <li>Use the mouse itself, not a laptop trackpad. The browser can't tell them apart, so a trackpad gets measured as if it were a mouse and gives a number that says nothing about your mouse.</li>
+      <li>Use Chrome, Edge, Brave or Opera if you can. They give the browser's most direct view of your mouse.</li>
+      <li>Move fast, in big circles, across the whole box. A mouse only reports when it senses movement, so slow, tiny motions can read low.</li>
+      <li>Keep going for the full five seconds. A short burst isn't enough to average out.</li>
+      <li>Close heavy tabs, video calls and anything else chewing CPU. Browser timing suffers when the machine is busy.</li>
+      <li>To compare, change the polling rate in your mouse's own software, press Reset, and run it again. Test wired and wireless modes separately.</li>
+    </ol>
+
+    <h2>What 125, 500, 1000 and 4000+ Hz mean in practice</h2>
+    <ul>
+      <li><strong>125 Hz (8 ms).</strong> The long-standing default for basic office mice. Fine for documents and browsing. Fast flicks can feel a touch less smooth.</li>
+      <li><strong>500 Hz (2 ms).</strong> A sensible middle: noticeably tighter than 125&nbsp;Hz, and lighter on battery and CPU than the top settings.</li>
+      <li><strong>1000 Hz (1 ms).</strong> The usual standard for gaming mice, and where I'd leave most mice.</li>
+      <li><strong>2000, 4000 and 8000 Hz.</strong> Newer high-rate mice. They report more often, which can help on very fast displays and quick flicks, but there are trade-offs: more CPU work, and on a wireless mouse noticeably shorter battery life. Some older USB ports and motherboards handle them badly.</li>
+    </ul>
+    <p>Higher isn't automatically better. If you want the longer version, our <a href="/blog/mouse/mouse-polling-rate-test">polling rate guide</a> covers when raising it helps and when lowering it is the better move.</p>
+
+    <h2>Why your result might be lower than advertised</h2>
+    <ul>
+      <li><strong>The browser.</strong> Browsers batch and round movement events and add their own timing. Non-Chromium browsers often give a lower, less direct reading, and the page tells you which method it's using.</li>
+      <li><strong>The mouse isn't set to its maximum.</strong> Many mice ship at 1000&nbsp;Hz even if they can go higher.</li>
+      <li><strong>The USB port or hub.</strong> An unpowered hub or a flaky front-panel port can hurt a mouse. For high rates, plug straight into a port on the back of the computer.</li>
+      <li><strong>Wireless mode.</strong> Bluetooth typically reports slower than a 2.4&nbsp;GHz dongle, and some mice drop their rate in a battery-saving mode.</li>
+      <li><strong>Power saving.</strong> Laptop power plans and USB power management can throttle input when the machine is under load or on battery.</li>
+      <li><strong>Very high rates.</strong> Browsers deliberately round timestamps, which blurs measurements most above 4000&nbsp;Hz.</li>
+    </ul>
+
+    <h2>How to change your polling rate</h2>
+    <p>Open your mouse's own software, such as Logitech G HUB, Razer Synapse, Corsair iCUE or SteelSeries GG, and look through the performance, sensor or advanced settings for an option called polling rate or report rate. Pick a value, then come back here and press Reset to test it. Menu names change between versions, so I haven't listed exact paths. Some mice also cycle through rates with a button on the underside, and basic mice often don't let you change it at all. Check the manual.</p>
+
+    <div class="cta-box">
+      <p>Want to know what to set it to, and why?</p>
+      <a class="btn" href="/blog/mouse/mouse-polling-rate-test">Read the polling rate guide</a>
+    </div>
+
+    <h2>FAQ</h2>
+    <div class="faq-accordion">
+      <details class="faq-item">
+        <summary>Is a browser polling rate test accurate?</summary>
+        <div class="faq-answer">
+          <p>It's a good estimate, not a certificate. The browser sits between your mouse and the page, and it batches, rounds and sometimes drops events. In a Chromium-based browser with raw pointer events it's usually close for rates up to 1000&nbsp;Hz. A dedicated utility on your computer will be more exact.</p>
+        </div>
+      </details>
+      <details class="faq-item">
+        <summary>Why does my result match my monitor's refresh rate?</summary>
+        <div class="faq-answer">
+          <p>That means the browser is handing the page roughly one movement event per screen refresh, so you're measuring the display, not the mouse. Switch to Chrome, Edge, Brave or Opera and run it again. The page won't claim a mouse rate when it can only see one event per frame.</p>
+        </div>
+      </details>
+      <details class="faq-item">
+        <summary>Do I need 4000 or 8000 Hz?</summary>
+        <div class="faq-answer">
+          <p>Probably not. 1000&nbsp;Hz is smooth for nearly everything. Higher rates mainly make sense if you have a fast display, a mouse built for it and a CPU with room to spare, because they cost processing time and, on wireless mice, battery.</p>
+        </div>
+      </details>
+      <details class="faq-item">
+        <summary>Is polling rate the same as DPI?</summary>
+        <div class="faq-answer">
+          <p>No. DPI is how far the cursor moves for each inch you move the mouse. Polling rate is how often the mouse reports. They're independent, and changing one doesn't change the other.</p>
+        </div>
+      </details>
+      <details class="faq-item">
+        <summary>Does this test send my data anywhere?</summary>
+        <div class="faq-answer">
+          <p>No. The measurement runs entirely in your browser and nothing about your mouse is uploaded.</p>
+        </div>
+      </details>
+    </div>
+  </div>
+
+  <section class="help-section">
+    <h2>Related tools</h2>
+    <div class="help-cards">
+      <a class="help-card" href="/mouse-test">
+        <h3>Mouse Test</h3>
+        <p>Check every button and the scroll wheel.</p>
+      </a>
+      <a class="help-card" href="/cps-test">
+        <h3>CPS Test</h3>
+        <p>Time your clicks-per-second.</p>
+      </a>
+      <a class="help-card" href="/reaction-time-test">
+        <h3>Reaction Time Test</h3>
+        <p>Click the instant you see the color change.</p>
+      </a>
+      <a class="help-card" href="/mouse-double-click-test">
+        <h3>Double-Click Test</h3>
+        <p>Catch a worn switch firing twice on one click.</p>
+      </a>
+    </div>
+  </section>
+</main>
+
+<!-- FOOTER:START -->
+<footer class="site-footer">
+  <div>
+    <a href="/">Home</a>
+    <a href="/#mouse">Mouse</a>
+    <a href="/#keyboard-tools">Keyboard</a>
+    <a href="/#gaming">Gaming</a>
+    <a href="/screen-test">Screen Test</a>
+    <a href="/#guides">Guides</a>
+    <a href="/about">About</a>
+    <a href="/contact">Contact</a>
+    <a href="/sitemap">Sitemap</a>
+    <a href="/privacy-policy">Privacy Policy</a>
+    <a href="/cookies-policy">Cookies</a>
+    <a href="/terms-and-conditions">Terms</a>
+    <a href="/disclaimer">Disclaimer</a>
+  </div>
+  <div style="margin-top:8px;">&copy; <span id="year"></span> Hardware Test Hub</div>
+</footer>
+
+<div class="cookie-banner" id="cookie-banner" role="dialog" aria-live="polite" aria-label="Cookie consent" hidden>
+  <p>We use cookies for basic traffic measurement and to serve ads through Google AdSense. The tests themselves run in your browser and send nothing anywhere. See our <a href="/cookies-policy">Cookies Policy</a>.</p>
+  <div class="cookie-actions">
+    <button type="button" class="btn btn-secondary" id="cookie-decline">Decline</button>
+    <button type="button" class="btn" id="cookie-accept">Accept</button>
+  </div>
+</div>
+<!-- FOOTER:END -->
+
+<script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+<script src="/js/polling-math.js?v=c427972c"></script>
+<script src="/js/app.js?v=d5957f6e"></script>
+</body>
+</html>
